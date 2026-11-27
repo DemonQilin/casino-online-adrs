@@ -73,8 +73,10 @@ tasa                     = tragamonedas 6.600 / 5 s × 2 + ruleta 1.800 / 30 s �
 promedio de un día normal = 24 M operaciones ÷ 86.400 s ≈ 280 /s  →  el pico es ~11 veces el promedio
 ```
 
+**Cuánto aguanta la tasa si cambian la mezcla o el ritmo:** las tragamonedas producen el 88 % de la carga. Con un giro cada 2,5 s, el mínimo legal en el Reino Unido (F44), la tasa sube a ~5.600/s; con el 84 % de los jugadores en tragamonedas, su participación en el ingreso del casino en línea (F45), a ~4.200/s. Con cualquiera de los dos, la base sigue sin saturarse (uso ≤ 0,80 aun con el límite pesimista de 7.000/s). Solo los dos juntos con el límite pesimista la saturan (8.189 ÷ 7.000 = 1,17).
+
 **Otra dimensión que importa en este sistema (si la hay):**
-Volumen de identificadores de transacción por conservar: ~3.000 millones (24 M/día × 4 meses; supuestos S4 y S6, referencia F24). Reconsulta de listas restrictivas: ≥ 16,2 consultas/s durante ≤ 6 h, varias veces al mes, contra un proveedor externo (supuestos S3 y S19). Presupuesto de tiempo de la operación de saldo: p99 ≤ 250 ms, de los cuales ≤ 20 ms son para verificar el origen de la petición (supuestos S14 y S26).
+Dos volúmenes que se acumulan, distintos: el historial de operaciones que se conserva ≥ 6 meses, ~4.400 millones (24 M/día × 183 días; supuestos S4 y S6, referencia F1), donde la línea base busca el identificador; y el registro de identificadores de transacción que la conciliación exige por 4 meses, ~3.000 millones (24 M/día × 122 días; supuestos S4 y S6, referencia F24), que es el volumen de la táctica de ADR-3. Reconsulta de listas restrictivas: ≥ 16,2 consultas/s durante ≤ 6 h, varias veces al mes, contra un proveedor externo (supuestos S3 y S19). Presupuesto de tiempo de la operación de saldo: p99 ≤ 250 ms, de los cuales ≤ 20 ms son para verificar el origen de la petición (supuestos S14 y S26).
 
 **Proporción de lecturas y escrituras en la operación crítica:**
 1 : 1 en el camino de la respuesta (2 lecturas y 2 escrituras por operación); 2 : 1 contando la copia al sistema alterno y la extracción para Coljuegos. Toda operación escribe: 6.000 escrituras/s en 3.000 transacciones/s en el pico.
@@ -88,7 +90,7 @@ Volumen de identificadores de transacción por conservar: ~3.000 millones (24 M/
 **Componente que se satura primero:**
 La base de datos única del sitio principal, en el paso de escritura del saldo. Con la carga del pico no se satura. La dependencia que sí se satura hoy es el proveedor de listas restrictivas, en la reconsulta de cuentas (otra dimensión).
 
-**Su límite:** ~10.000 transacciones de saldo por segundo (rango 10.000–14.000) | tipo: supuesto (toma el tipo de su insumo más débil, S36; se apoya en la referencia F34) | razón o fuente: prueba pública de una base de datos relacional con carga tipo TPC-B en un servidor de 16 núcleos, 128 GB y disco local, con 500 GB de datos: 14.046 transacciones/s (F34, F35). Se descuenta un 30 % (14.046 × 0,7 = 9.832 ≈ 10.000) porque nuestros datos son 2,2 veces más grandes y la búsqueda del identificador y las lecturas de fondo usan la misma base (S36). Servidor del mismo tamaño que la prueba (S32).
+**Su límite:** ~10.000 transacciones de saldo por segundo (rango 10.000–14.000) | tipo: supuesto (toma el tipo de su insumo más débil, S36; se apoya en la referencia F34) | razón o fuente: prueba pública de una base de datos relacional con carga tipo TPC-B en un servidor de 16 núcleos, 128 GB y disco local, con 500 GB de datos: 14.046 transacciones/s (F34, F35). Se descuenta un 30 % (14.046 × 0,7 = 9.832 ≈ 10.000) porque nuestros datos son 2,2 veces más grandes y la búsqueda del identificador y las lecturas de fondo usan la misma base (S36). Servidor del mismo tamaño que la prueba (S32). Como el descuento no se midió, cada conclusión se comprueba con tres valores: 14.000 (sin descuento), 10.000 (diseño) y 7.000 (−50 %, pesimista, S47).
 Proveedor de listas: 5 consultas por segundo | tipo: referencia | razón o fuente: ritmo máximo recomendado por el personal técnico de un proveedor de listas de alcance mundial en su foro de desarrolladores (F37).
 
 **Uso con la carga del pico (carga / límite, con la cuenta):**
@@ -101,7 +103,7 @@ proveedor de listas: 350.000 cuentas ÷ 21.600 s = 16,2 consultas/s ÷ 5 /s = 3,
 ```
 
 **Hasta cuánta carga aguanta hoy la línea base (usuarios concurrentes o tasa por segundo):**
-~10.000 operaciones de saldo/s, es decir, 10.000 ÷ 0,249 ≈ 40.000 jugadores conectados, 3,3 veces el pico de 12.000 (≈ 30.000 si la ráfaga también debe caber). La reconsulta cumple las 6 h solo hasta 5 × 21.600 = 108.000 cuentas; hoy hay 350.000.
+~10.000 operaciones de saldo/s, es decir, 10.000 ÷ 0,249 ≈ 40.000 jugadores conectados, 3,3 veces el pico de 12.000 (≈ 30.000 si la ráfaga también debe caber). Con el límite entre 7.000 y 14.000, el margen va de 2,3 a 4,7: para que la base se saturara en el pico, el descuento sobre F34 tendría que ser de −79 %. Con el límite sin descuento, el primero en saturarse sería el servidor de aplicación (~44.400 jugadores), que se multiplica sin tocar ningún ADR. La reconsulta cumple las 6 h solo hasta 5 × 21.600 = 108.000 cuentas; hoy hay 350.000.
 
 **Qué le pasa al usuario cuando se supera ese límite:**
 Por encima de ~10.000 transacciones/s las respuestas se encolan. Al pasar los ~3 s de espera del proveedor, el giro del jugador termina en error: si era una apuesta, el proveedor la revierte y la jugada se anula; si era un premio, no aparece en el saldo hasta que el proveedor lo reenvía. Cada reenvío suma carga a la base ya saturada. En la reconsulta, unos 2.430 retiros quedan "en revisión" hasta ~19,4 h, varias veces al mes, y un retiro pedido al empezar la reconsulta consume casi toda la meta de 24 h antes de evaluarse.
@@ -197,17 +199,17 @@ Usaremos una libreta de operaciones de solo agregar, mantenida por tres servidor
 
 **Por qué se descartan las demás opciones (frente a la medida de la respuesta):**
 - A · Dos sitios antes de confirmar: cumple la pérdida cero y la latencia, pero incumple la disponibilidad de juego y saldo. La ida y vuelta al alterno cuesta ~10 ms de 250 ms [F39][S38] y 30 operaciones esperando a la vez: cabe. Pero con un solo enlace a 99,9 % [S39] hay 0,001 × 43.200 min = 43,2 min al mes sin enlace, exactamente el margen de 99,9 % de S13. En esos minutos se detiene el juego o se vuelve a la línea base.
-- B · Grabación local y copia posterior: incumple 0 operaciones confirmadas perdidas. Es la línea base: ~3.000 operaciones perdidas (1 s de atraso × 3.000 /s; 4.000 en la ráfaga; hasta 15.000 con 5 s) [S37] y 10 a 30 min para restablecer [S40], contra ≤ 15 min de la medida.
+- B · Grabación local y copia posterior: incumple 0 operaciones confirmadas perdidas. Es la línea base: de 3.000 a 15.000 operaciones perdidas (1 a 5 s de atraso × 3.000 /s) [F43][S37] y 10 a 30 min para restablecer [S40], contra ≤ 15 min de la medida.
 
 **T1 (TAC-01)**
 - Táctica (nombre del catálogo): Redundancia activa (Disponibilidad → Recuperarse)
 - Mecanismo concreto en este sistema (qué componente, qué dato, en qué paso de la operación crítica): el sitio principal pasa de 1 a 3 servidores de base de datos, del tamaño de S32. Cada transacción de saldo (paso 5) se anota en orden en una libreta de solo agregar que los tres reciben. El servidor que atiende responde al proveedor (paso 6) cuando al menos 2 de los 3 tienen la operación grabada en disco. El saldo de cada jugador se calcula desde esa libreta. La copia al sistema alterno (paso 7) sigue igual, leyendo la libreta.
 - Responsabilidad: previene (la pérdida de lo confirmado)
 - Métrica que mueve: operaciones de saldo confirmadas que se pierden cuando falla el servidor de base de datos
-- Valor en la línea base: ~3.000 (hasta 4.000 en la ráfaga; hasta 15.000 si la copia se atrasa 5 s)
+- Valor en la línea base: de 3.000 (1 s de atraso) a 15.000 (5 s); 4.000 en la ráfaga con 1 s
 - Valor estimado con la táctica: 0, mientras sobreviva 1 de los otros 2 servidores
 - Cómo se estimó (cálculo o razonamiento, con unidades): línea base: lo confirmado y todavía no copiado al alterno = retraso de la copia × tasa = 1 s × 3.000 operaciones/s = 3.000 (4.000/s × 1 s en la ráfaga; 5 s × 3.000/s = 15.000). Con la táctica: ninguna operación se confirma sin estar grabada en un segundo servidor; si cae uno, la otra copia la tiene.
-- Tipo de la estimación: supuesto [S37] sobre el retraso de la copia; la cuenta con la tasa es de la fase 3 [S6] | razón o fuente: S37, la línea base copia "segundos después"; el enlace usa 6 Mbit/s de su capacidad, así que el atraso lo fija el proceso de copia, no la red; 1 s es el extremo optimista y 5 s el pesimista.
+- Tipo de la estimación: referencia [F43] para el extremo de 1 s; supuesto [S37] para el de 5 s; la cuenta con la tasa es de la fase 3 [S6] | razón o fuente: F43, una copia asíncrona entre regiones llega "típicamente en menos de un segundo" con infraestructura dedicada; S37, la línea base copia con un proceso que lee lo confirmado, más lento, así que 1 s es el extremo optimista y 5 s el pesimista. La decisión no depende del valor: la medida es 0 y cualquier atraso mayor que cero incumple.
 - Costo cuantificado: dinero: 2 servidores más ≈ 2 × USD 1.002 al mes = ~USD 24.000 al año [F41], ≈ COP 96 M al año a COP 4.000 por dólar [S9], 1,3 % del presupuesto de tecnología (COP 7.300 M). Latencia: +~1 ms por operación [S40]. Red interna: 3.000/s × 350 bytes × 2 copias ≈ 2,1 MB/s ≈ 17 Mbit/s [S34][S41].
 - Atributo que paga: Eficiencia de desempeño (utilización de recursos) y Mantenibilidad (tres servidores que operar y recertificar en lugar de uno)
 
@@ -239,11 +241,11 @@ Usaremos una libreta de operaciones de solo agregar, mantenida por tres servidor
 - Nuevo límite del sistema con las tácticas de este ADR (usuarios concurrentes o tasa por segundo): ~10.000 operaciones de saldo/s, sin cambio. T1 no mueve el límite: la prueba de referencia ya confirma cada transacción después de que una réplica la recibe [F34], y la espera local suma ~1 ms [S40].
 - Cómo se calculó:
 ```
-margen sobre el pico            10.000 ÷ 3.000 = 3,3
+margen sobre el pico            10.000 ÷ 3.000 = 3,3            (de 2,3 a 4,7 con el límite entre 7.000 y 14.000)
 margen sobre la ráfaga          10.000 ÷ 4.000 = 2,5
 tolerancia a fallas             1 servidor de 3 (mayoría de 2)
 cambio de servidor              3.000 /s × 30 s = ~90.000 operaciones sin respuesta
-vuelta a p99 ≤ 250 ms           ~90.000 reenvíos ÷ (10.000 − 3.000) /s ≈ 13 s     (medida: ≤ 5 min; ~39 s si cada operación llega 3 veces)
+vuelta a p99 ≤ 250 ms           ~90.000 reenvíos ÷ (10.000 − 3.000 − 100) /s = 13,0 s   (medida: ≤ 5 min; ~52 s si cada operación llega 4 veces [F24][S46])
 ```
 - Siguiente componente que se satura: la base única, ahora el servidor de base de datos que atiende: todas las escrituras del saldo pasan por él, y los otros dos reciben la libreta pero no suman capacidad de escritura.
 - ¿Se cumple la medida de la respuesta con la carga del pico? (sí | no | depende) y por qué: sí, para la caída de un servidor.
@@ -252,13 +254,13 @@ vuelta a p99 ≤ 250 ms           ~90.000 reenvíos ÷ (10.000 − 3.000) /s ≈
   - Juego y saldo restablecidos en ≤ 15 min: ≤ 30 s; margen 15 min ÷ 0,5 min = 30 veces. Cumple.
   - 100 % de jugadas incompletas con resultado visible: las operaciones en curso sin confirmar no tienen efecto y el proveedor las revierte o reenvía [F24]. Cumple.
   - Aviso a Coljuegos ≤ 30 min: no cambia; la detección en ≤ 0,3 s adelanta el registro del inicio del evento. Cumple.
-  - p99 ≤ 250 ms a los 5 min del restablecimiento: ≈ 13 s para absorber los reenvíos (~39 s con 3 copias por operación). Cumple.
+  - p99 ≤ 250 ms a los 5 min del restablecimiento: 13,0 s para absorber los reenvíos (~52 s con 4 copias por operación). Cumple.
 
 **Consequences:**
 - Gana: la pérdida de operaciones confirmadas pasa de ~3.000 a 0, y el restablecimiento de 10–30 min a ≤ 30 s.
 - Paga: ~USD 24.000 al año por 2 servidores más (~COP 96 M, 1,3 % del presupuesto de tecnología) [F41][S9]; +~1 ms por operación; ~17 Mbit/s de red interna; hasta ~90.000 operaciones revertidas o reenviadas en cada cambio de servidor; una pausa de red de más de 300 ms dispara un cambio innecesario (~30 s sin saldo); tres servidores que operar y recertificar.
-- No resuelve: (1) la pérdida del sitio completo sigue dejando ~3.000 operaciones en riesgo, porque el alterno recibe la copia con atraso (S37); (2) mientras no se reponga el servidor caído quedan 2 de 3 y una segunda falla detiene el juego; (3) el límite de escritura sigue siendo el de un solo servidor.
-- Condición de revisión (umbral medible que obliga a revisar esta decisión): revisar si (a) el pico sostenido supera ~7.500 operaciones/s (~30.000 jugadores: es el punto donde la ráfaga deja de caber), (b) hay más de 20 cambios de servidor al mes (20 × 0,5 min = 10 min, casi una cuarta parte de los 43,2 min de S13), o (c) el atraso de la copia al alterno supera 5 s (15.000 operaciones en riesgo).
+- No resuelve: (1) la pérdida del sitio completo sigue dejando de 3.000 a 15.000 operaciones en riesgo, porque el alterno recibe la copia con atraso (F43, S37); (2) mientras no se reponga el servidor caído quedan 2 de 3 y una segunda falla detiene el juego; (3) el límite de escritura sigue siendo el de un solo servidor.
+- Condición de revisión (umbral medible que obliga a revisar esta decisión): revisar si (a) el pico sostenido supera el 75 % del límite medido de la base (~7.500 operaciones/s con el de diseño, ~30.000 jugadores: es el punto donde la ráfaga deja de caber), (b) hay más de 20 cambios de servidor al mes (20 × 0,5 min = 10 min, casi una cuarta parte de los 43,2 min de S13), o (c) el atraso de la copia al alterno supera 5 s (15.000 operaciones en riesgo).
 
 **Dónde está este ADR en la entrega:** presentación HTML, pestaña "6 · ADR" (ADR-02), y `bloque-3/06-adrs.md` §3; las fichas de las tácticas en la pestaña "5 · Tácticas" y en `bloque-3/05-tacticas-y-efecto.md` §2.1.
 
@@ -277,7 +279,7 @@ vuelta a p99 ≤ 250 ms           ~90.000 reenvíos ÷ (10.000 − 3.000) /s ≈
 Usaremos un registro de identificadores procesados dentro de la misma transacción que cambia el saldo (T1), con clave única de proveedor, jugador e identificador. Si la clave ya existe, devolveremos la respuesta guardada sin tocar el saldo; si existe con datos distintos, rechazaremos la petición y alertaremos (T2). Del traductor por proveedor tomaremos solo la traducción del protocolo: una pieza por proveedor entrega al saldo una petición común (T3). Su memoria de repetidos de 24 h no se usa.
 
 **Por qué se descartan las demás opciones (frente a la medida de la respuesta):**
-- A · Buscar en el historial: incumple 0 abonos duplicados. Es la línea base: dos copias que llegan a la vez pasan ambas la búsqueda antes de que alguna quede grabada y se aplican dos veces. Ocurre cuando la primera copia tarda más que los ~3 s del proveedor: con la base saturada o tras un cambio de servidor (hasta ~90.000 reenvíos, ADR-2). Además la búsqueda recorre ~4.400 M de registros del historial.
+- A · Buscar en el historial: incumple 0 abonos duplicados. Es la línea base: dos copias que llegan a la vez pasan ambas la búsqueda antes de que alguna quede grabada y se aplican dos veces. Ocurre cuando la primera copia tarda más que los ~3 s del proveedor: con la base saturada o tras un cambio de servidor (hasta ~90.000 reenvíos, ADR-2). Además la búsqueda recorre el historial de 6 meses, ~4.400 M de operaciones, más grande que el registro de identificadores de 4 meses (~3.000 M) que propone T1.
 - C · Traductor que filtra repetidos: parcial: no garantiza 0 duplicados. Su memoria de 24 h no ve repeticiones tardías: un proveedor puede reenviar una reversión días después, dentro de los 4 meses de conciliación [F24], y una caída del traductor borra la memoria. Su parte de traducción sí se toma (T3).
 
 **T1 (TAC-04)**
@@ -300,7 +302,7 @@ Usaremos un registro de identificadores procesados dentro de la misma transacci�
 - Valor en la línea base: 0 %: la búsqueda del paso 4c encuentra el identificador y devuelve la respuesta original sin comparar los datos. Sin alerta
 - Valor estimado con la táctica: 100 % rechazadas; alerta en ≤ 1 min (ventana de agrupación de TAC-08), frente a ≤ 5 min de la medida [S25]
 - Cómo se estimó (cálculo o razonamiento, con unidades): la comparación es exacta sobre un resumen de 32 bytes: no hay casos grises. La clave incluye al jugador, así que dos jugadores con el mismo identificador no se confunden [F26].
-- Tipo de la estimación: razonamiento sobre el mecanismo; ventana de alerta de TAC-08 [S43] | razón o fuente: S43, con el primer rechazo de un origen se abre el incidente; agrupar por minuto evita una alerta por petición y queda 5 veces por debajo del plazo de ≤ 5 min [S25][S28].
+- Tipo de la estimación: supuesto [S49] para el 100 %; supuesto [S43] para la alerta | razón o fuente: S49, el efecto de una operación sobre el saldo lo fijan solo su tipo y su monto, que son los campos del resumen; un cambio en otro campo no mueve el saldo. S43, con el primer rechazo de un origen se abre el incidente; agrupar por minuto evita una alerta por petición y queda 5 veces por debajo del plazo de ≤ 5 min [S25][S28].
 - Costo cuantificado: disco: 32 bytes por registro × 3.000 M = ~96 GB, ya contados en los ~300 GB de T1. Cómputo: un resumen por petición, microsegundos. Riesgo: si un proveedor reutiliza un identificador para otra operación del mismo jugador, una petición legítima se rechaza; cuenta dentro del ≤ 0,001 % de S27.
 - Atributo que paga: Compatibilidad (un proveedor que no respete la unicidad por jugador ve rechazos)
 
@@ -312,7 +314,7 @@ Usaremos un registro de identificadores procesados dentro de la misma transacci�
 - Valor en la línea base: la interfaz de saldo completa: el código de cada protocolo está mezclado con el del saldo
 - Valor estimado con la táctica: 1 pieza nueva y 0 cambios en la interfaz de saldo, para cada uno de los 1 o 2 proveedores nuevos al año [S11]
 - Cómo se estimó (cálculo o razonamiento, con unidades): por construcción: la interfaz de saldo solo conoce la petición común.
-- Tipo de la estimación: razonamiento sobre el mecanismo; frecuencia de proveedores nuevos [S11 · supuesto] | razón o fuente: S11, supuesto de la ficha del Bloque 2.
+- Tipo de la estimación: supuesto [S50] para los 0 cambios; supuesto [S11] para la frecuencia de proveedores nuevos | razón o fuente: S50, la integración documentada usa las mismas tres operaciones de saldo (descuento, abono y reversión) que la petición común ya representa [F24]; S11, supuesto de la ficha del Bloque 2.
 - Costo cuantificado: mantenimiento: 5 piezas que mantener y recertificar; cada cambio en una pieza pasa por el laboratorio, 2 a 4 semanas [S10]. Latencia: una llamada dentro del proceso, < 0,1 ms.
 - Atributo que paga: Mantenibilidad (más piezas, cada una con su validación)
 
@@ -370,7 +372,7 @@ Usaremos una firma por petición verificada en la pieza de cada proveedor (T1), 
 - Valor en la línea base: la interfaz de saldo completa: el código de cada protocolo está mezclado con el del saldo
 - Valor estimado con la táctica: 1 pieza nueva y 0 cambios en la interfaz de saldo, para cada uno de los 1 o 2 proveedores nuevos al año [S11]
 - Cómo se estimó (cálculo o razonamiento, con unidades): por construcción: la interfaz de saldo solo conoce la petición común.
-- Tipo de la estimación: razonamiento sobre el mecanismo; frecuencia de proveedores nuevos [S11 · supuesto] | razón o fuente: S11, supuesto de la ficha del Bloque 2.
+- Tipo de la estimación: supuesto [S50] para los 0 cambios; supuesto [S11] para la frecuencia de proveedores nuevos | razón o fuente: S50, la integración documentada usa las mismas tres operaciones de saldo (descuento, abono y reversión) que la petición común ya representa [F24]; S11, supuesto de la ficha del Bloque 2.
 - Costo cuantificado: mantenimiento: 5 piezas que mantener y recertificar; cada cambio en una pieza pasa por el laboratorio, 2 a 4 semanas [S10]. Latencia: una llamada dentro del proceso, < 0,1 ms.
 - Atributo que paga: Mantenibilidad (más piezas, cada una con su validación)
 
@@ -431,20 +433,20 @@ presupuesto de verificación     20 ms ÷ 0,05 ms = 400 veces
 ## 6. Interacción entre las tácticas
 
 **¿Alguna táctica de un ADR empeora la medida de otro escenario?** (sí | no; si sí, cuál, cuál y cuánto)
-Sí. TAC-03 (Reconfiguración, ADR-2) empeora la medida de E3 (ADR-3): cada cambio de servidor de base de datos deja hasta ~90.000 operaciones sin respuesta (3.000/s × 30 s) que los proveedores reenvían, que es exactamente el estímulo de E3. Las repetidas tardan más de 250 ms durante ~13 s (90.000 ÷ 6.900 /s) y hasta ~39 s si cada operación llega 3 veces. También empeoran, en menor medida: TAC-02 (Latido, ADR-2) por los cambios falsos de servidor (~30 s sin saldo, ~1 retiro en espera, 0,5 min de los 43,2 min mensuales); TAC-01, TAC-04, TAC-06 y TAC-07 suman +2,15 ms al tiempo del saldo (de ~41 a ~43 ms de 250 ms); y TAC-10 (ADR-1) sube el uso de la base única de 0,30 a 0,31.
+Sí. TAC-03 (Reconfiguración, ADR-2) empeora la medida de E3 (ADR-3): cada cambio de servidor de base de datos deja hasta ~90.000 operaciones sin respuesta (3.000/s × 30 s) que los proveedores reenvían, que es exactamente el estímulo de E3. Las repetidas tardan más de 250 ms durante ~13 s (90.000 ÷ 6.900 /s) y hasta ~52 s si cada operación llega 4 veces, que es lo que documenta un proveedor: 1 envío y 3 reintentos (F24, S46). También empeoran, en menor medida: TAC-02 (Latido, ADR-2) por los cambios falsos de servidor (~30 s sin saldo, ~1 retiro en espera, 0,5 min de los 43,2 min mensuales); TAC-01, TAC-04, TAC-06 y TAC-07 suman +2,15 ms al tiempo del saldo (de ~41 a ~43 ms de 250 ms); y TAC-10 (ADR-1) sube el uso de la base única de 0,30 a 0,31.
 
 **Cómo lo resolvemos o por qué lo aceptamos:**
-Los duplicados se resuelven con TAC-04 (ADR-3): el registro de identificadores va dentro de la misma transacción del saldo, así que los reenvíos devuelven la respuesta guardada y no abonan dos veces (0 duplicados). El tiempo se acepta: E3 se escribió con la base operando, y en un cambio de servidor rige E2 (p99 ≤ 250 ms a los 5 min, 300 s frente a 39 s: margen 7,7). Los cambios falsos de TAC-02 se aceptan y su frecuencia se vigila con la condición de revisión de ADR-2 (más de 20 cambios al mes). Los +2,15 ms se aceptan con un margen de 5,8 veces sobre los 250 ms. Una interacción más: TAC-05 y TAC-07 comparten el canal de alertas de TAC-08; se acepta con un tope común de 240 alertas falsas al día (S27).
+Los duplicados se resuelven con TAC-04 (ADR-3): el registro de identificadores va dentro de la misma transacción del saldo, así que los reenvíos devuelven la respuesta guardada y no abonan dos veces (0 duplicados). El tiempo se acepta: E3 se escribió con la base operando, y en un cambio de servidor rige E2 (p99 ≤ 250 ms a los 5 min, 300 s frente a 52 s: margen 5,8; harían falta 23 copias por operación para agotarlo). Los cambios falsos de TAC-02 se aceptan y su frecuencia se vigila con la condición de revisión de ADR-2 (más de 20 cambios al mes). Los +2,15 ms se aceptan con un margen de 5,8 veces sobre los 250 ms. Una interacción más: TAC-05 y TAC-07 comparten el canal de alertas de TAC-08; se acepta con un tope común de 240 alertas falsas al día (S27).
 
 ---
 
 ## 7. Resumen de límites
 
 - Carga del pico (sección 3): 3.000 operaciones de saldo por segundo (4.000 en la ráfaga), con 12.000 jugadores conectados.
-- Límite de la línea base (sección 4): ~10.000 operaciones de saldo/s, ~40.000 jugadores conectados.
+- Límite de la línea base (sección 4): ~10.000 operaciones de saldo/s, ~40.000 jugadores conectados (entre 7.000 y 14.000/s según cuánto rinda la base frente a la prueba de referencia).
 - Límite con todas las tácticas aplicadas: ~10.000 operaciones de saldo/s, ~40.000 jugadores conectados (sin cambio); la reconsulta de cuentas pasa de 108.000 a 1.080.000 cuentas en 6 h.
-- Margen sobre el pico (límite con tácticas / carga del pico): 10.000 ÷ 3.000 = 3,3 (2,5 en la ráfaga). El margen de volumen de datos es 1,8.
-- Primer componente que se satura después: la base de datos única, el servidor que atiende todas las escrituras del saldo.
+- Margen sobre el pico (límite con tácticas / carga del pico): 10.000 ÷ 3.000 = 3,3 (2,5 en la ráfaga); entre 2,3 y 4,7 con el límite entre 7.000 y 14.000. El margen de volumen de datos es 1,8.
+- Primer componente que se satura después: la base de datos única, el servidor que atiende todas las escrituras del saldo. Si la base rindiera lo que midió la prueba sin descuento (14.000/s), el primero sería el servidor de aplicación (~44.400 jugadores), que se multiplica sin tocar ningún ADR; la base no.
 - Qué haría falta para pasar ese límite (una línea; no es una decisión, es una pista para el Bloque 4): que las escrituras del saldo no pasen todas por un solo servidor de base de datos, por ejemplo repartiendo las cuentas de los jugadores entre varios grupos de servidores; pista para el Bloque 4, no una decisión.
 
 ---
@@ -455,8 +457,8 @@ Los duplicados se resuelven con TAC-04 (ADR-3): el registro de identificadores v
 - Extensión recibida: Un evento, una campaña o una alianza multiplica por 5 la tasa del pico de su operación crítica durante 2 horas. El resto del perfil de carga se mantiene.
 - Nueva carga del pico (con la cuenta): 5 × 3.000 operaciones de saldo/s = 15.000 operaciones de saldo/s durante 2 h (7.200 s), con ráfagas de 5 × 4.000 = 20.000/s. Son 15.000 × 7.200 = 108 M de operaciones, 4,5 veces un día normal, en 2 horas.
 - Táctica que se sostiene y por qué: TAC-01 (Redundancia activa), TAC-04 (Transacciones), TAC-05 (Validar entradas), TAC-06 (Usar un intermediario) y TAC-07 (Verificar integridad del mensaje), porque su garantía no depende de la capacidad libre: siguen en 0 operaciones perdidas y 0 duplicados, y la verificación suma 15.000 × 0,045 ms = 0,675 núcleos (4,2 % de 16). TAC-04 sigue evitando abonos dobles aunque los reenvíos se multipliquen.
-- Táctica que se rompe o deja de alcanzar, y en qué valor: TAC-03 (Reconfiguración, ADR-2) se rompe. Desde ~7.600 operaciones/s deja de volver a p99 ≤ 250 ms en 5 min si cada operación llega 3 veces durante un cambio de servidor (90 R ÷ (9.900 − R) ≤ 300), y a 15.000/s un cambio deja 450.000 operaciones sin respuesta con menos capacidad libre (9.900/s) que llegadas: la cola no se drena. Además la base única queda en uso 15.000 ÷ 10.000 = 1,5 y se pasa su límite de ~10.000/s; el servidor de aplicación llega a 1,05. TAC-01 no suma capacidad de escritura. A los 6 s la cola supera los ~3 s del proveedor y las jugadas se revierten; el jugador ve un error del juego y el proveedor reenvía, lo que agrava la saturación.
-- Qué cambiaríamos: admitir como máximo 7.500 operaciones/s en la puerta de saldo (Limitar la tasa de eventos) y, al llegar al tope, rechazar descuentos nuevos y seguir aceptando abonos y reversiones (Priorizar eventos). Con el tope, la base queda en 0,75 y un cambio de servidor drena en 281 s ≤ 300 s. Costo: 50 % de las jugadas rechazadas, 27 M en las 2 h (3.750 por segundo × 7.200 s). Además, un segundo servidor de aplicación (~USD 12.000 al año) y pausar la reconsulta durante el evento (2 h + 1,94 h = 3,9 h ≤ 6 h). Más servidores no basta: la base única no se multiplica sin cambiar ADR-2 y ADR-3.
+- Táctica que se rompe o deja de alcanzar, y en qué valor: TAC-03 (Reconfiguración, ADR-2) se rompe. Desde ~7.100 operaciones/s deja de volver a p99 ≤ 250 ms en 5 min, porque cada operación llega hasta 4 veces durante un cambio de servidor (F24, S46): 120 R ÷ (9.900 − R) ≤ 300 → R ≤ 7.071. y a 15.000/s un cambio deja 450.000 operaciones sin respuesta con menos capacidad libre (9.900/s) que llegadas: la cola no se drena. Además la base única queda en uso 15.000 ÷ 10.000 = 1,5 y se pasa su límite de ~10.000/s; el servidor de aplicación llega a 1,05. TAC-01 no suma capacidad de escritura. A los 6 s la cola supera los ~3 s del proveedor y las jugadas se revierten; el jugador ve un error del juego y el proveedor reenvía, lo que agrava la saturación.
+- Qué cambiaríamos: admitir en la puerta de saldo como máximo el 65 % del límite medido de la base, 6.500 operaciones/s con el de diseño (Limitar la tasa de eventos, S48), y, al llegar al tope, rechazar descuentos nuevos y seguir aceptando abonos y reversiones (Priorizar eventos). Con el tope, la base queda en 0,65 y un cambio de servidor drena en 30 × 4 × 6.500 ÷ (9.900 − 6.500) = 229 s ≤ 300 s, margen 1,3. Como el tope es proporcional al límite, ese margen es el mismo con 7.000, 10.000 o 14.000/s: no depende del descuento sobre la prueba de referencia. El límite se mide con una prueba de capacidad antes de operar y el tope se ajusta con esa medida. Costo: 57 % de las jugadas rechazadas, 30,6 M en las 2 h (4.250 por segundo × 7.200 s). Además, un segundo servidor de aplicación (~USD 12.000 al año) y pausar la reconsulta durante el evento (2 h + 1,94 h = 3,9 h ≤ 6 h). Más servidores no basta: la base única no se multiplica sin cambiar ADR-2 y ADR-3.
 - ¿Implica un ADR nuevo o reemplazar uno existente? (ninguno | nuevo | reemplaza ADR-…): nuevo (ADR-5, admisión de operaciones de saldo bajo sobrecarga); ADR-2 no se reemplaza, pero se dispara su condición de revisión (a).
 
 **Dónde está esto en la entrega:** presentación HTML, pestaña "8 · Extensión X1", y `bloque-3/08-extension.md`.
@@ -466,13 +468,13 @@ Los duplicados se resuelven con TAC-04 (ADR-3): el registro de identificadores v
 ## 10. Lo que el equipo reconoce
 
 **Números de los que menos estamos seguros, y por qué:**
-1. El límite de la base de datos, ~10.000 operaciones de saldo por segundo (F34 y S36). Sale de una prueba pública hecha en otra máquina y con otros datos. Le restamos un 30 % por criterio propio, sin medirlo. El valor real puede estar entre 10.000 y 14.000/s, o por debajo si la prueba no se parece tanto a nuestra operación. De ese número dependen el margen de 3,3 sobre el pico y la conclusión de la extensión.
-2. Cuántas veces reenvía cada proveedor una operación durante un cambio de servidor (supusimos 3). Depende de la política de reintentos de cada proveedor, que no está publicada. Con 3 copias, el sistema se recupera en ~39 s y el tope de 7.500/s de la extensión queda con un margen de apenas 1,07. Con más copias, ese margen desaparece.
+1. El límite de la base de datos, ~10.000 operaciones de saldo por segundo (F34 y S36). Sale de una prueba pública hecha en otra máquina y con otros datos. Le restamos un 30 % por criterio propio, sin medirlo. Por eso cada conclusión se comprueba también con 14.000 y con 7.000/s: la base no se satura en el pico salvo con un descuento de −79 %, y el tope de la extensión se fija como 65 % del límite medido, así que su margen no depende de este número. Lo que sí depende de él es cuál componente se satura primero: con 14.000/s sería el servidor de aplicación.
+2. Cuántas veces reenvía cada proveedor una operación durante un cambio de servidor. Un proveedor documenta 3 reintentos, es decir, hasta 4 envíos (F24); los otros cuatro no publican su política, así que 4 es un supuesto (S46). Con 4 copias el sistema se recupera en ~52 s, y harían falta 23 para incumplir. Este número es el que obligó a bajar el tope de la extensión de 7.500 a 6.500/s: con 4 copias, 7.500 incumplía (375 s frente a 300 s).
 3. El límite del proveedor de listas, 5 consultas por segundo (F37). Lo dijo el personal técnico del proveedor en su foro, no en la documentación formal, y en otra respuesta del mismo foro aparece 1/s. Con 1/s, la reconsulta en la línea base tardaría ~97 h y superaría el máximo legal de 72 h para pagar un retiro.
 
 **Lo que más discutimos como equipo y no resolvimos:**
 1. Cómo leer la extensión X1. El texto dice que el resto del perfil de carga se mantiene. Con los mismos 12.000 jugadores, cada uno tendría que hacer 1,25 operaciones por segundo, tres veces más que el juego más rápido. La lectura coherente con nuestros números es que lleguen 60.000 jugadores. Elegimos la lectura literal porque es lo que dice el enunciado, y mostramos la otra al lado, pero no sabemos cuál espera el profesor.
-2. Si la respuesta a X1 merece un ADR propio. ADR-5 (admitir solo hasta 7.500 operaciones/s) sacrifica jugadas, es decir, Adecuación funcional, que tiene 2 puntos y no está entre los atributos altos. Con nuestro propio criterio del Bloque 2 no sería un escenario crítico. Lo declaramos como ADR nuevo sin formalizarlo.
+2. Si la respuesta a X1 merece un ADR propio. ADR-5 (admitir solo hasta el 65 % del límite medido de la base, 6.500 operaciones/s) sacrifica jugadas, es decir, Adecuación funcional, que tiene 2 puntos y no está entre los atributos altos. Con nuestro propio criterio del Bloque 2 no sería un escenario crítico. Lo declaramos como ADR nuevo sin formalizarlo.
 
 **Autochequeo del equipo (marque lo que se cumple):**
 - [x] Cada número del perfil de carga dice si es dato, supuesto o referencia, y tiene razón o fuente.
@@ -490,4 +492,10 @@ Los duplicados se resuelven con TAC-04 (ADR-3): el registro de identificadores v
 
 ## 11. Inconsistencias detectadas por la IA (solo la IA diligencia; no corrija lo anterior)
 
-- Ninguna detectada
+Las cuatro primeras las señaló el profesor en su retroalimentación; las secciones 1 a 10 se actualizaron después a pedido del equipo, con el detalle en `bloque-3/correcciones-feedback/`.
+
+- **Drenaje tras un cambio de servidor (corregida el 26 de noviembre de 2026).** La sección 6 usaba 6.900/s y el ADR-2 7.000/s. Queda 6.900/s, 13,0 s con 1 copia y ~52 s con 4 copias, porque incluye los 100/s de la reconsulta (TAC-10). `correcciones-feedback/04-inconsistencias.md` §1.
+- **Volúmenes del historial y del registro (corregida el 26 de noviembre de 2026).** El ADR-3 hablaba de ~4.400 M y la sección 3 de ~3.000 M sin decir que son dos cosas distintas: el historial de 6 meses donde busca la línea base y el registro de identificadores de 4 meses de TAC-04. Ahora cada cifra lleva su nombre. `04-inconsistencias.md` §2.
+- **Tipo de la estimación (corregida el 26 de noviembre de 2026).** TAC-05 y TAC-06 decían "razonamiento sobre el mecanismo", que no es un tipo de cifra. Pasan a supuesto, con las premisas S49 y S50 escritas. `04-inconsistencias.md` §3.
+- **Copias por operación y tope de X1 (corregida el 26 de noviembre de 2026).** La fuente F24 documenta 3 reintentos, es decir, hasta 4 envíos y no 3. Con 4, el tope de 7.500/s incumple; queda en el 65 % del límite medido de la base (6.500/s), con margen 1,3. `02-limite-de-la-base.md` y `03-supuestos-sin-fuente.md`.
+- **Justificación de la línea base (corregida el 26 de noviembre de 2026).** La presentación decía que las cuatro opciones debían incumplir para que las tácticas tuvieran contra qué compararse, y la variante V3 se descartaba con el mismo argumento. Queda: cada opción es la más simple que funciona e incumple por su mecanismo; si cumpliera, la táctica sobraría. `01-linea-base-mas-simple.md`.

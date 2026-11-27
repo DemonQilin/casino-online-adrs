@@ -206,7 +206,6 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
     <button role="tab" data-tab="interaccion">7 · Interacción y límites</button>
     <button role="tab" data-tab="x1">8 · Extensión X1</button>
     <span class="sep" aria-hidden="true"></span>
-    <button role="tab" data-tab="sustentar">Para sustentar</button>
     <button role="tab" data-tab="rubrica">Autoevaluación</button>
     <button role="tab" data-tab="anexo">Supuestos y fuentes</button>
   </nav>
@@ -225,13 +224,13 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
     <div class="stats">
       <div><div class="n c-cyan">3.000<small> /s</small></div><div class="d">Tasa del pico de la operación de saldo · S6</div></div>
       <div><div class="n c-amber">~10.000<small> /s</small></div><div class="d">Límite, con y sin tácticas · F34 S36</div></div>
-      <div><div class="n">3,3<small> ×</small></div><div class="d">Margen sobre el pico (2,5 en la ráfaga; 1,8 en volumen)</div></div>
+      <div><div class="n">3,3<small> ×</small></div><div class="d">Margen sobre el pico (2,3 a 4,7 según el límite real; 2,5 en la ráfaga; 1,8 en volumen)</div></div>
       <div><div class="n c-red">1,5</div><div class="d">Uso de la base con X1 (15.000 /s)</div></div>
     </div>
     <div class="three">
       <div><h3>Lo que compran</h3><p>0 operaciones confirmadas perdidas, 0 abonos duplicados, 100 % de la batería de falsificación rechazada y el retiro evaluado en ≤ 10 ms durante la reconsulta.</p></div>
       <div><h3>Lo que cuestan</h3><p>~USD 24.000 al año por dos servidores más, ~300 GB de registro, 5 piezas que recertificar (2 a 4 semanas cada cambio) y hasta 240 alertas falsas al día.</p></div>
-      <div><h3>Lo que no resuelven</h3><p>Todas las escrituras del saldo pasan por un solo servidor. Con X1 se pasa ese límite y nace ADR-05: admitir solo hasta 7.500 operaciones/s.</p></div>
+      <div><h3>Lo que no resuelven</h3><p>Todas las escrituras del saldo pasan por un solo servidor. Con X1 se pasa ese límite y nace ADR-05: admitir solo hasta el 65 % del límite medido de la base, 6.500 operaciones/s.</p></div>
     </div>
     <div class="callout cyan">
       <h3>Tensión dominante · T2, Fiabilidad × Eficiencia de desempeño</h3>
@@ -284,7 +283,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
   <section class="panel" id="p-base" role="tabpanel" hidden>
     <div>
       <h2>La versión más simple que funcionaría</h2>
-      <p class="sub">Casino Andino no existe, así que la línea base es el sistema sin ninguna de las tácticas que se van a proponer: de cada ADR, la opción más simple del Bloque 2, más el piso que exige el reglamento en su forma más débil. Las cuatro opciones incumplen su medida; si no, las tácticas no tendrían contra qué compararse.</p>
+      <p class="sub">Casino Andino no existe, así que la línea base es el sistema sin ninguna de las tácticas que se van a proponer: de cada ADR, la opción más simple del Bloque 2, más el piso que exige el reglamento en su forma más débil. <b>Por qué estas opciones:</b> de cada ADR se tomó la opción con menos piezas que cumple el reglamento y opera. No se eligieron para incumplir: se compararon después con la medida de su escenario, y si alguna hubiera cumplido, su táctica sobraría. Las cuatro incumplen por su mecanismo; la última columna dice en qué condición cumpliría cada una.</p>
     </div>
     <div class="tblwrap"><table id="critTbl" class="wide"></table></div>
     <div class="quote">
@@ -359,7 +358,7 @@ Tasa del pico:  12.000 jugadores × 0,249 operaciones/s = 2.992 ≈ 3.000 operac
     <div class="cols-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
       <div class="callout cyan">
         <h3>Operación de saldo: la base única</h3>
-        <p>Aguanta entre ~10.000 y ~14.000 transacciones de saldo por segundo [F34][S36]; en el pico recibe 3.000/s, un uso de 0,30. <b>Con la carga del pico no se satura</b>: la línea base aguanta hasta ~40.000 jugadores conectados, 3,3 veces el pico, o ~30.000 si la ráfaga debe caber también.</p>
+        <p>Aguanta ~10.000 transacciones de saldo por segundo con el descuento de diseño [F34][S36], entre ~7.000 (−50 %, S47) y ~14.000 (sin descuento); en el pico recibe 3.000/s, un uso de 0,30. <b>Con la carga del pico no se satura</b>: la línea base aguanta hasta ~40.000 jugadores conectados, 3,3 veces el pico (2,3 a 4,7 según el límite real), o ~30.000 si la ráfaga debe caber también. Para saturarse en el pico, el descuento sobre F34 tendría que ser de −79 %.</p>
       </div>
       <div class="callout red">
         <h3>Retiro: el proveedor de listas</h3>
@@ -367,10 +366,10 @@ Tasa del pico:  12.000 jugadores × 0,249 operaciones/s = 2.992 ≈ 3.000 operac
       </div>
     </div>
     <pre class="calc">operación de saldo:  10.000 /s ÷ 0,249 /s por jugador ≈ 40.000 jugadores conectados
-                     margen sobre el pico: 10.000 ÷ 3.000 = 3,3   (14.000 ÷ 3.000 = 4,7)
+                     margen sobre el pico: 10.000 ÷ 3.000 = 3,3   (14.000 ÷ 3.000 = 4,7; 7.000 ÷ 3.000 = 2,3)
 con la ráfaga:       10.000 ÷ 1,33 = 7.500 operaciones/s sostenidas ≈ 30.000 jugadores
 reconsulta:          5 consultas/s × 21.600 s = 108.000 cuentas en 6 h; hoy hay 350.000</pre>
-    <p class="note">Por qué la base y no el servidor de aplicación (~46.000 jugadores): el servidor de aplicación se multiplica sin tocar ningún ADR; la base única no, porque todas las escrituras del saldo pasan por ella.</p>
+    <p class="note">Por qué la base y no el servidor de aplicación (~46.000 jugadores): el servidor de aplicación se multiplica sin tocar ningún ADR; la base única no, porque todas las escrituras del saldo pasan por ella. Si la base rindiera lo que midió F34 sin descuento (~56.000 jugadores), el servidor de aplicación se saturaría antes, y se resolvería comprando otro.</p>
     <div>
       <h3 style="margin-bottom:12px">Qué ve cada actor cuando se supera el límite</h3>
       <div class="tblwrap"><table id="seeTbl" class="wide"></table></div>
@@ -417,9 +416,9 @@ reconsulta:          5 consultas/s × 21.600 s = 108.000 cuentas en 6 h; hoy hay
     </div>
     <pre class="calc">I1 · cambio de servidor (TAC-03) → ESC-03
 operaciones sin respuesta en el cambio     3.000 /s × 30 s = 90.000          (ráfaga: 120.000)
-drenaje con 1 copia por operación          90.000 ÷ 6.900 /s = 13 s
-drenaje con 3 copias (estímulo de ESC-03)  270.000 ÷ 6.900 /s = 39 s
-medida vigente (ESC-02)                    p99 ≤ 250 ms a los 5 min = 300 s  → margen 7,7
+drenaje con 1 copia por operación          90.000 ÷ 6.900 /s = 13,0 s
+drenaje con 4 copias (1 + 3 reintentos)    360.000 ÷ 6.900 /s = 52 s   [F24][S46]
+medida vigente (ESC-02)                    p99 ≤ 250 ms a los 5 min = 300 s  → margen 5,8
 copias que agotan los 5 min                300 s × 6.900 /s ÷ 90.000 = 23</pre>
     <div>
       <h3 style="margin-bottom:12px">Sinergias</h3>
@@ -479,13 +478,15 @@ desde ahí falla 1 de cada 3              5.000 × 7.200 s = 36 M de operaciones
     </div>
     <div class="callout">
       <div class="kicker" style="margin-bottom:6px">ADR-05 · declarado, sin formalizar</div>
-      <h3>Admitir solo hasta 7.500 operaciones de saldo por segundo</h3>
-      <p>Más servidores no basta: el servidor de aplicación se multiplica, la base única no, porque todas las escrituras del saldo pasan por ella. La respuesta es <b>Limitar la tasa de eventos</b> en la puerta de saldo y <b>Priorizar eventos</b>: al llegar al tope se rechazan descuentos nuevos y se siguen aceptando abonos y reversiones, así no queda ningún premio sin pagar.</p>
+      <h3>Admitir solo hasta el 65 % del límite medido de la base: 6.500 operaciones de saldo por segundo</h3>
+      <p>Más servidores no basta: el servidor de aplicación se multiplica, la base única no, porque todas las escrituras del saldo pasan por ella. La respuesta es <b>Limitar la tasa de eventos</b> en la puerta de saldo y <b>Priorizar eventos</b>: al llegar al tope se rechazan descuentos nuevos y se siguen aceptando abonos y reversiones, así no queda ningún premio sin pagar. El tope es una regla, no un número: se mide el límite de la base con una prueba de capacidad antes de operar y el tope es el 65 % de esa medida [S48]. Así el margen del cambio de servidor no depende del descuento sobre la prueba de referencia.</p>
     </div>
-    <pre class="calc">tope                          7.500 operaciones/s = 3.750 jugadas/s admitidas  (demanda: 7.500 jugadas/s)
-jugadas rechazadas            50 %  →  3.750 /s × 7.200 s = 27 M en las 2 h
-uso de la base                7.500 ÷ 10.000 = 0,75
-cambio de servidor (3 copias) 675.000 ÷ (9.900 − 7.500) = 281 s ≤ 300 s   (margen 1,07)
+    <pre class="calc">tope                          0,65 × 10.000 = 6.500 operaciones/s = 3.250 jugadas/s admitidas  (demanda: 7.500 jugadas/s)
+jugadas rechazadas            57 %  →  4.250 /s × 7.200 s = 30,6 M en las 2 h
+uso de la base                6.500 ÷ 10.000 = 0,65
+cambio de servidor (4 copias) 30 × 4 × 6.500 ÷ (9.900 − 6.500) = 229 s ≤ 300 s   (margen 1,3)
+mismo margen con L = 7.000    30 × 4 × 4.550 ÷ (6.900 − 4.550) = 232 s;  con L = 14.000: 228 s
+antes, con 7.500 y 4 copias   30 × 4 × 7.500 ÷ (9.900 − 7.500) = 375 s > 300 s   (incumplía)
 reconsulta pausada            2 h + 1,94 h = 3,9 h ≤ 6 h</pre>
     <div class="tblwrap"><table id="x1Cost"></table></div>
     <div>
@@ -493,15 +494,6 @@ reconsulta pausada            2 h + 1,94 h = 3,9 h ≤ 6 h</pre>
       <div class="tblwrap"><table id="x1Adr"></table></div>
       <p class="note" style="margin-top:10px"><b>Punto débil.</b> Las fuentes documentan que un descuento sin respuesta se revierte [F24], no un código de rechazo por carga. Un rechazo en milisegundos no puede ser peor que un silencio de ~3 s, pero hay que confirmarlo con cada proveedor. Y ADR-05 sacrifica Adecuación funcional (2): con el criterio del Bloque 2 su escenario no sería crítico.</p>
     </div>
-  </section>
-
-  <!-- SUSTENTAR -->
-  <section class="panel" id="p-sustentar" role="tabpanel" hidden>
-    <div>
-      <h2>Para sustentar</h2>
-      <p class="sub">Las preguntas que anuncia el material para pregrado y las dos que más probablemente siguen. Las respuestas salen de las fases del bloque.</p>
-    </div>
-    <div id="qa"></div>
   </section>
 
   <!-- RUBRICA -->
@@ -514,6 +506,10 @@ reconsulta pausada            2 h + 1,94 h = 3,9 h ≤ 6 h</pre>
     <div class="callout cyan">
       <h3>Cómo se verificó la cadena</h3>
       <p>Se recalcularon con un script las 154 cifras derivadas de las fases 1 a 8, se rastreó cada cifra de los ADR hasta su F# o S#, se comprobó que las 28 filas del Context de los cuatro ADR aparecen textuales en sus escenarios y se cotejaron los nombres de las tácticas con el catálogo del curso. La revisión encontró 12 hallazgos (H10 a H21), ninguno de severidad alta, y todos se corrigieron.</p>
+    </div>
+    <div class="callout">
+      <h3>Correcciones por la retroalimentación del profesor (26 de noviembre de 2026)</h3>
+      <p>Cinco puntos, uno por archivo en <code>bloque-3/correcciones-feedback/</code>; los archivos de fase no se editaron. (1) La línea base se justifica como la más simple que funciona, con la condición en la que cada opción cumpliría. (2) El límite de la base se usa como rango de 7.000 a 14.000/s y el tope de ADR-05 pasa a ser el 65 % del límite medido (6.500/s, margen 1,3). (3) Las copias por operación salen de F24 (4, no 3) y S37, S5 y S6 se contrastan con F43 a F45. (4) Se unifican el drenaje (6.900/s), los dos volúmenes y los tipos de estimación. (5) Las respuestas preparadas salen de la presentación.</p>
     </div>
     <div>
       <h3 style="margin-bottom:12px">Autochequeo de la plantilla</h3>
@@ -563,7 +559,7 @@ const tg = (t, c='') => `<span class="tag ${c}">${t}</span>`;
 
 /* ---------- Regla de capacidad ---------- */
 const RMAX = 20000;
-const ZONES = [{from:0,to:10000,cls:'cap'},{from:10000,to:14000,cls:'unc'},{from:14000,to:20000,cls:'over'}];
+const ZONES = [{from:0,to:7000,cls:'cap'},{from:7000,to:14000,cls:'unc'},{from:14000,to:20000,cls:'over'}];
 const TICKS = ['0','5.000','10.000','15.000','20.000'];
 const COL = {cyan:'var(--cyan)', amber:'var(--amber)', red:'var(--red)', ink:'var(--ink)'};
 function renderRuler(el, marks){
@@ -578,14 +574,14 @@ function renderRuler(el, marks){
     <div class="r-row">${marks.filter(m => m.pos === 'bot').map(m => lbl(m,'bot')).join('')}</div>
     <div class="r-ticks"><span>${TICKS.join('</span><span>')}</span></div>
   </div></div>
-  <div class="r-legend" style="margin-top:10px"><span><i style="background:var(--z-cap)"></i>capacidad de la base</span><span><i style="background:repeating-linear-gradient(135deg,var(--z-unc1) 0 3px,var(--z-unc2) 3px 6px)"></i>rango del límite (10.000–14.000)</span><span><i style="background:var(--z-over)"></i>sobrecarga</span></div>`;
+  <div class="r-legend" style="margin-top:10px"><span><i style="background:var(--z-cap)"></i>capacidad de la base</span><span><i style="background:repeating-linear-gradient(135deg,var(--z-unc1) 0 3px,var(--z-unc2) 3px 6px)"></i>rango del límite (7.000–14.000; diseño 10.000)</span><span><i style="background:var(--z-over)"></i>sobrecarga</span></div>`;
 }
 const RULER_MAIN = [
   {v:3000, n:'3.000', t:'pico · S6', c:'cyan', pos:'top'},
   {v:10000, n:'~10.000', t:'límite · 3,3 × el pico', c:'amber', pos:'top'},
   {v:15000, n:'15.000', t:'X1 · pico × 5', c:'red', pos:'top'},
   {v:4000, n:'4.000', t:'ráfaga', c:'cyan', pos:'bot'},
-  {v:7500, n:'7.500', t:'admisión ADR-05', c:'ink', pos:'bot'},
+  {v:6500, n:'6.500', t:'admisión ADR-05', c:'ink', pos:'bot'},
   {v:14000, n:'14.000', t:'extremo alto', c:'amber', pos:'bot'}
 ];
 const RULER_BASE = [
@@ -596,12 +592,12 @@ const RULER_BASE = [
   {v:14000, n:'14.000', t:'extremo alto', c:'amber', pos:'bot'}
 ];
 const RULER_X1 = [
-  {v:7600, n:'~7.600', t:'TAC-03 se rompe', c:'red', pos:'top'},
+  {v:7100, n:'~7.100', t:'TAC-03 se rompe', c:'red', pos:'top'},
   {v:9900, n:'~9.900', t:'base saturada', c:'amber', pos:'top'},
   {v:15000, n:'15.000', t:'X1 · uso 1,5', c:'red', pos:'top'},
   {v:20000, n:'20.000', t:'ráfaga X1', c:'red', pos:'top'},
   {v:3000, n:'3.000', t:'pico de diseño', c:'cyan', pos:'bot'},
-  {v:7500, n:'7.500', t:'tope ADR-05', c:'ink', pos:'bot'},
+  {v:6500, n:'6.500', t:'tope ADR-05', c:'ink', pos:'bot'},
   {v:14200, n:'~14.200', t:'servidor de aplicación', c:'amber', pos:'bot'}
 ];
 
@@ -646,10 +642,10 @@ const CHG = [
 
 /* ---------- 2 · Línea base ---------- */
 const CRIT = [
-  ['ADR-02','B · Confirmar tras la grabación local y copiar después','<b>0 operaciones confirmadas perdidas</b>: si el servidor falla antes de copiar, se pierden las últimas ya confirmadas'],
-  ['ADR-03','A · Buscar el identificador en el historial de operaciones','<b>0 abonos duplicados</b>: dos copias simultáneas pueden pasar ambas la búsqueda'],
-  ['ADR-04','A · Clave fija y lista de direcciones de red permitidas por proveedor','<b>100 % de la batería rechazada</b>: la copia de una petición legítima con el monto modificado pasa'],
-  ['ADR-01','A · Retener los retiros hasta que termine la reconsulta','<b>Evaluación del retiro en p95 ≤ 1 s</b>: durante la reconsulta un retiro espera hasta 6 h [S19]']
+  ['ADR-02','B · Confirmar tras la grabación local y copiar después','<b>0 operaciones confirmadas perdidas</b>: confirma antes de que exista una segunda copia; si el servidor falla, se pierde lo confirmado y no copiado (3.000 a 15.000 operaciones)','Nunca: haría falta un atraso de copia cero, que es confirmar después de copiar (opciones A o C)'],
+  ['ADR-03','A · Buscar el identificador en el historial de operaciones','<b>0 abonos duplicados</b>: buscar y escribir son dos pasos; dos copias simultáneas pasan ambas la búsqueda','Si las copias nunca se solaparan: cumple en operación normal; incumple con la base saturada o tras un cambio de servidor (hasta ~90.000 reenvíos)'],
+  ['ADR-04','A · Clave fija y lista de direcciones de red permitidas por proveedor','<b>100 % de la batería rechazada</b>: la clave autentica quién envía, no qué envía; la copia legítima con el monto modificado pasa','Si el contenido no pudiera alterarse antes de llegar al operador; ESC-05 parte de que sí puede'],
+  ['ADR-01','A · Retener los retiros hasta que termine la reconsulta','<b>Evaluación del retiro en p95 ≤ 1 s</b>: durante la reconsulta (~19,4 h, fase 4) todo retiro espera','Con una sola reconsulta al mes: 19,4 h de 720 h = 2,7 %, bajo el 5 % que tolera el p95. Con 2 o más [S19] ya incumple (5,4 %)']
 ];
 const STEPS_SALDO = [
   ['Proveedor de juego (externo)','Envía la petición de descuento, abono o reversión con su protocolo y su identificador. Sin respuesta en ~3 s, la reenvía o la revierte.','5 proveedores [dato] · ~3 s [S14][F24]'],
@@ -740,8 +736,8 @@ const SEE = [
 const TACS = [
   {id:'TAC-01', n:'Redundancia activa', fam:'Disponibilidad → Recuperarse', adr:'ADR-02', resp:'Previene (la pérdida de lo confirmado)',
    mech:'El sitio principal pasa de 1 a <b>3 servidores de base de datos</b> del tamaño de S32. Cada transacción de saldo se anota en orden en una libreta de solo agregar que los tres reciben, y el servidor que atiende responde al proveedor cuando <b>al menos 2 de los 3</b> la tienen grabada en disco. La copia al alterno sigue igual, leyendo la libreta.',
-   met:'Operaciones de saldo confirmadas que se pierden cuando falla el servidor de base de datos', b:'~3.000', a:'0',
-   how:'Línea base: retraso de la copia × tasa = 1 s × 3.000 /s = 3.000 (4.000 en la ráfaga; 15.000 con 5 s). Con la táctica ninguna operación se confirma sin estar en un segundo servidor.', typ:'Supuesto [S37] sobre el retraso de la copia; tasa de la fase 3 [S6]',
+   met:'Operaciones de saldo confirmadas que se pierden cuando falla el servidor de base de datos', b:'3.000 a 15.000', a:'0',
+   how:'Línea base: retraso de la copia × tasa = 1 s × 3.000 /s = 3.000 a 5 s × 3.000 /s = 15.000. Con la táctica ninguna operación se confirma sin estar en un segundo servidor. La decisión no depende del atraso: la medida es 0 y cualquier atraso mayor que cero incumple.', typ:'Referencia [F43] para 1 s; supuesto [S37] para 5 s; tasa de la fase 3 [S6]',
    cost:'~USD 24.000 al año por 2 servidores (2 × USD 1.002 al mes) [F41], ~COP 96 M, 1,3 % del presupuesto de tecnología. +~1 ms por operación [S40]. ~17 Mbit/s de red interna.', pays:'Eficiencia de desempeño y Mantenibilidad'},
   {id:'TAC-02', n:'Latido (heartbeat)', fam:'Disponibilidad → Detectar fallas', adr:'ADR-02', resp:'Detecta',
    mech:'El servidor de base de datos que atiende envía una señal a los otros dos varias veces por segundo. Si un servidor deja de recibirla durante un intervalo aleatorio de <b>150 a 300 ms</b>, declara caído al que atendía.',
@@ -761,12 +757,12 @@ const TACS = [
   {id:'TAC-05', n:'Validar entradas', fam:'Seguridad → Resistir ataques', adr:'ADR-03', resp:'Detecta y resiste',
    mech:'Cuando la clave ya existe en el registro de TAC-04, la transacción compara el resumen guardado (tipo y monto) con el de la petición nueva. Iguales: devuelve la respuesta guardada. Distintos: <b>rechaza la petición</b> sin tocar el saldo y deja un evento en el canal de alertas de TAC-08.',
    met:'Peticiones con la misma clave y datos distintos que se rechazan, y tiempo hasta la alerta', b:'0 %', a:'100 %, alerta ≤ 1 min',
-   how:'La comparación es exacta sobre un resumen de 32 bytes: no hay casos grises. La clave incluye al jugador [F26].', typ:'Razonamiento sobre el mecanismo; ventana de alerta [S43]',
+   how:'La comparación es exacta sobre un resumen de 32 bytes: no hay casos grises. La clave incluye al jugador [F26].', typ:'Supuesto [S49] para el 100 %; supuesto [S43] para la alerta',
    cost:'~96 GB, dentro de los ~300 GB de TAC-04. Si un proveedor reutiliza un identificador para otra operación del mismo jugador, una petición legítima se rechaza (dentro del ≤ 0,001 % de S27).', pays:'Compatibilidad'},
   {id:'TAC-06', n:'Usar un intermediario', fam:'Modificabilidad → Reducir el acoplamiento', adr:'ADR-03 y ADR-04', resp:'Desacopla',
    mech:'La interpretación del protocolo se separa en <b>5 piezas, una por proveedor</b>. Cada pieza entrega a la interfaz de saldo una petición común (proveedor, jugador, identificador, tipo, monto y resultado de la verificación de origen). No guardan memoria de repetidos y corren en el mismo proceso, sin salto de red.',
    met:'Partes que cambian al integrar un proveedor nuevo', b:'Interfaz de saldo completa', a:'1 pieza nueva, 0 cambios',
-   how:'Por construcción: la interfaz de saldo solo conoce la petición común. 1 o 2 proveedores nuevos al año [S11].', typ:'Razonamiento sobre el mecanismo [S11]',
+   how:'Por construcción: la interfaz de saldo solo conoce la petición común. 1 o 2 proveedores nuevos al año [S11].', typ:'Supuesto [S50] para los 0 cambios; supuesto [S11] para la frecuencia',
    cost:'5 piezas que mantener y recertificar; cada cambio pasa por el laboratorio, 2 a 4 semanas [S10]. < 0,1 ms por llamada.', pays:'Mantenibilidad'},
   {id:'TAC-07', n:'Verificar integridad del mensaje', fam:'Seguridad → Detectar ataques', adr:'ADR-04', resp:'Detecta y resiste',
    mech:'En la pieza de su proveedor, antes de llegar al saldo, se verifica la firma del contenido con el esquema y la clave <b>de ese proveedor</b>: clave pública o secreto compartido. Si no corresponde, se rechaza sin tocar el saldo y se registra con su origen. La clave fija y la lista de direcciones se conservan como primera barrera.',
@@ -831,19 +827,19 @@ uso de la base única                 0,30 + (50 lecturas + 50 escrituras) ÷ 10
    dec:'Usaremos una <b>libreta de operaciones de solo agregar, mantenida por tres servidores de base de datos del sitio principal</b> (TAC-01), y responderemos al proveedor cuando al menos dos de los tres la tengan grabada en disco. Detectaremos la caída del servidor que atiende con una señal de vida entre los tres, con un intervalo aleatorio de 150 a 300 ms (TAC-02), y los dos que quedan elegirán al que tiene la libreta completa para atender (TAC-03). El sistema alterno seguirá recibiendo la copia leyendo la libreta, fuera del camino de cada jugada.',
    disc:[
     ['A · Dos sitios antes de confirmar','Cumple la pérdida cero y la latencia, pero incumple la disponibilidad de juego y saldo','La ida y vuelta cuesta ~10 ms [F39][S38]: cabe. Pero un enlace a 99,9 % [S39] deja 0,001 × 43.200 min = 43,2 min al mes sin enlace, exactamente el margen de S13'],
-    ['B · Grabación local y copia posterior','Incumple 0 operaciones confirmadas perdidas','Es la línea base: ~3.000 operaciones perdidas (1 s × 3.000 /s; hasta 15.000 con 5 s) [S37] y 10 a 30 min para restablecer [S40]']],
+    ['B · Grabación local y copia posterior','Incumple 0 operaciones confirmadas perdidas','Es la línea base: de 3.000 a 15.000 operaciones perdidas (1 a 5 s × 3.000 /s) [F43][S37] y 10 a 30 min para restablecer [S40]']],
    lim:'<b>~10.000 operaciones de saldo/s</b>, sin cambio. La prueba de referencia ya confirma cada transacción después de que una réplica la recibe [F34], y la espera local suma ~1 ms [S40].',
-   calc:`margen sobre el pico            10.000 ÷ 3.000 = 3,3
+   calc:`margen sobre el pico            10.000 ÷ 3.000 = 3,3   (2,3 a 4,7 con el límite entre 7.000 y 14.000)
 margen sobre la ráfaga          10.000 ÷ 4.000 = 2,5
 tolerancia a fallas             1 servidor de 3 (mayoría de 2)
 cambio de servidor              3.000 /s × 30 s = ~90.000 operaciones sin respuesta
-vuelta a p99 ≤ 250 ms           ~90.000 reenvíos ÷ (10.000 − 3.000) /s ≈ 13 s   (~39 s con 3 copias)`,
+vuelta a p99 ≤ 250 ms           ~90.000 reenvíos ÷ (10.000 − 3.000 − 100) /s = 13,0 s   (~52 s con 4 copias [F24][S46])`,
    next:'La base única, ahora el servidor que atiende: todas las escrituras del saldo pasan por él, y los otros dos reciben la libreta pero no suman capacidad de escritura.',
-   meet:[['0 operaciones confirmadas perdidas','0 mientras sobreviva 1 de los otros 2 servidores'],['0 saldos negativos','No cambia: la regla sigue en la transacción (C6)'],['Juego y saldo restablecidos en ≤ 15 min','≤ 30 s; margen de 30 veces'],['100 % de jugadas incompletas con resultado visible','Las operaciones sin confirmar no tienen efecto y el proveedor las revierte o reenvía [F24]'],['Aviso a Coljuegos ≤ 30 min','No cambia; la detección en ≤ 0,3 s adelanta el registro'],['p99 ≤ 250 ms a los 5 min','≈ 13 s (~39 s con 3 copias por operación)']],
-   gana:'La pérdida de operaciones confirmadas pasa de ~3.000 a 0, y el restablecimiento de 10–30 min a ≤ 30 s.',
+   meet:[['0 operaciones confirmadas perdidas','0 mientras sobreviva 1 de los otros 2 servidores'],['0 saldos negativos','No cambia: la regla sigue en la transacción (C6)'],['Juego y saldo restablecidos en ≤ 15 min','≤ 30 s; margen de 30 veces'],['100 % de jugadas incompletas con resultado visible','Las operaciones sin confirmar no tienen efecto y el proveedor las revierte o reenvía [F24]'],['Aviso a Coljuegos ≤ 30 min','No cambia; la detección en ≤ 0,3 s adelanta el registro'],['p99 ≤ 250 ms a los 5 min','13,0 s (~52 s con 4 copias por operación)']],
+   gana:'La pérdida de operaciones confirmadas pasa de 3.000–15.000 a 0, y el restablecimiento de 10–30 min a ≤ 30 s.',
    paga:'~USD 24.000 al año por 2 servidores más (~COP 96 M, 1,3 % del presupuesto de tecnología) [F41][S9]; +~1 ms por operación; ~17 Mbit/s de red interna; hasta ~90.000 operaciones revertidas o reenviadas en cada cambio; una pausa de red de más de 300 ms dispara un cambio innecesario; tres servidores que operar y recertificar.',
-   nores:'(1) La pérdida del sitio completo sigue dejando ~3.000 operaciones en riesgo, porque el alterno recibe la copia con atraso (S37). (2) Mientras no se reponga el caído quedan 2 de 3 y una segunda falla detiene el juego. (3) El límite de escritura sigue siendo el de un solo servidor.',
-   rev:'(a) El pico sostenido supera <b>~7.500 operaciones/s</b> (~30.000 jugadores: deja de caber la ráfaga). (b) Más de <b>20 cambios de servidor al mes</b> (10 min de los 43,2 de S13). (c) El atraso de la copia al alterno supera <b>5 s</b> (15.000 operaciones en riesgo).'},
+   nores:'(1) La pérdida del sitio completo sigue dejando de 3.000 a 15.000 operaciones en riesgo, porque el alterno recibe la copia con atraso (F43, S37). (2) Mientras no se reponga el caído quedan 2 de 3 y una segunda falla detiene el juego. (3) El límite de escritura sigue siendo el de un solo servidor.',
+   rev:'(a) El pico sostenido supera <b>el 75 % del límite medido de la base</b> (~7.500 operaciones/s con el de diseño, ~30.000 jugadores: deja de caber la ráfaga). (b) Más de <b>20 cambios de servidor al mes</b> (10 min de los 43,2 de S13). (c) El atraso de la copia al alterno supera <b>5 s</b> (15.000 operaciones en riesgo).'},
   {id:'ADR-03', t:'Tratamiento de las peticiones de saldo repetidas de los proveedores de juego', esc:'ESC-03', tacs:['TAC-04','TAC-05','TAC-06'],
    ctx:[
     ['Atributo de calidad','Compatibilidad (interoperabilidad), con una restricción de fiabilidad'],
@@ -857,7 +853,7 @@ vuelta a p99 ≤ 250 ms           ~90.000 reenvíos ÷ (10.000 − 3.000) /s ≈
    pickNote:'Combinación: B con la traducción de C, que el Bloque 2 dejó por evaluar.',
    dec:'Usaremos un <b>registro de identificadores procesados dentro de la misma transacción que cambia el saldo</b> (TAC-04), con clave única de proveedor, jugador e identificador. Si la clave ya existe, devolveremos la respuesta guardada sin tocar el saldo; si existe con datos distintos, rechazaremos la petición y alertaremos (TAC-05). Del traductor por proveedor tomaremos solo la <b>traducción del protocolo</b>: una pieza por proveedor entrega al saldo una petición común (TAC-06). Su memoria de repetidos de 24 h no se usa.',
    disc:[
-    ['A · Buscar en el historial','Incumple 0 abonos duplicados','Es la línea base: dos copias que llegan a la vez pasan ambas la búsqueda. Ocurre con la base saturada o tras un cambio de servidor (hasta ~90.000 reenvíos). La búsqueda recorre ~4.400 M de registros'],
+    ['A · Buscar en el historial','Incumple 0 abonos duplicados','Es la línea base: dos copias que llegan a la vez pasan ambas la búsqueda. Ocurre con la base saturada o tras un cambio de servidor (hasta ~90.000 reenvíos). La búsqueda recorre el historial de 6 meses, ~4.400 M de operaciones, más grande que el registro de identificadores de 4 meses (~3.000 M) de TAC-04'],
     ['C · Traductor que filtra repetidos','Parcial: no garantiza 0 duplicados','Su memoria de 24 h no ve repeticiones tardías dentro de los 4 meses de conciliación [F24], y una caída del traductor la borra. Su traducción sí se toma (TAC-06)']],
    lim:'<b>~10.000 operaciones de saldo/s</b>, sin cambio. Con el registro, cada transacción sigue siendo menos trabajo que la de la prueba de referencia [F35].',
    calc:`escrituras adicionales          1 inserción × 3.000 /s = 3.000 inserciones/s          [S6]
@@ -903,7 +899,7 @@ presupuesto de verificación     20 ms ÷ 0,05 ms = 400 veces`,
 
 /* ---------- 7 · Interacción ---------- */
 const INTER = [
-  ['I1','TAC-03 (ADR-02) → ESC-03','Cada cambio de servidor deja hasta ~90.000 operaciones sin respuesta que los proveedores reenvían: es el estímulo de ESC-03. Las repetidas tardan más de 250 ms durante ~13 s (hasta ~39 s con 3 copias)','Resuelta en los duplicados (0, por TAC-04). Aceptada en el tiempo: rige ESC-02, p99 ≤ 250 ms a los 5 min','m'],
+  ['I1','TAC-03 (ADR-02) → ESC-03','Cada cambio de servidor deja hasta ~90.000 operaciones sin respuesta que los proveedores reenvían: es el estímulo de ESC-03. Las repetidas tardan más de 250 ms durante ~13 s (hasta ~52 s con 4 copias [F24][S46])','Resuelta en los duplicados (0, por TAC-04). Aceptada en el tiempo: rige ESC-02, p99 ≤ 250 ms a los 5 min','m'],
   ['I2','TAC-02 (ADR-02) → ESC-01, 03, 04 y 05','Una pausa de red de más de 300 ms provoca un cambio innecesario: ~30 s sin saldo, ~1 retiro en espera, 0,5 min de los 43,2 min mensuales','Aceptada, acotada por la condición de revisión (b) de ADR-02','m'],
   ['I3','TAC-01, 04, 06 y 07 → tiempo del saldo','+2,15 ms sobre ~41 ms: ~43 ms de 250 ms','Aceptada: margen de 5,8 veces','m'],
   ['I4','TAC-10 (ADR-01) → saldo de ESC-02 a ESC-05','Uso de la base de 0,30 a 0,31 (0,40 a 0,41 en la ráfaga)','Resuelta por el propio tope de 50 cuentas/s','s'],
@@ -912,7 +908,7 @@ const INTER = [
 ];
 const ESCS = ['ESC-01','ESC-02','ESC-03','ESC-04','ESC-05'];
 const MX = [
-  ['TAC-01 Redundancia activa',['▼ +1 ms en el saldo','▲ perdidas ~3.000 → 0','▼ +1 ms','▼ +1 ms','▼ +1 ms']],
+  ['TAC-01 Redundancia activa',['▼ +1 ms en el saldo','▲ perdidas 3.000–15.000 → 0','▼ +1 ms','▼ +1 ms','▼ +1 ms']],
   ['TAC-02 Latido',['▼ cambio falso (I2)','▲ detección manual (dentro de 10–30 min) → ≤ 0,3 s','▼ cambio falso (I2)','▼ cambio falso (I2)','▼ cambio falso (I2)']],
   ['TAC-03 Reconfiguración',['▼ ~1 retiro espera ≤ 30 s','▲ restablecer 10–30 min → ≤ 30 s','▼ hasta ~90.000 reenvíos (I1)','▼ 720 abonos sin respuesta ≤ 30 s','▼ ≤ 30 s sin saldo']],
   ['TAC-04 Transacciones',['▼ +≤ 1 ms','·','▲ duplicados 1 por par → 0','▼ +≤ 1 ms; 720 inserciones','▲▼ cubre la copia exacta · +≤ 1 ms']],
@@ -937,7 +933,7 @@ const LIM = [
   ['Proveedor de listas','5 consultas/s · uso 3,24','Uso 0,002','TAC-09: la reconsulta deja de consultarlo'],
   ['Reconsulta','~19,4 h · 108.000 cuentas en 6 h','~1,9 h · hasta 1.080.000 cuentas en 6 h','TAC-10: 50 × 21.600'],
   ['Red pública','1 Gbit/s · 0,24','Sin cambio','Ninguna táctica agrega bytes públicos'],
-  ['Copia al alterno','~3.000 operaciones en riesgo (S37)','Sin cambio','TAC-01 cubre la caída de un servidor, no la del sitio']
+  ['Copia al alterno','3.000 a 15.000 operaciones en riesgo (F43, S37)','Sin cambio','TAC-01 cubre la caída de un servidor, no la del sitio']
 ];
 
 /* ---------- 8 · Extensión X1 ---------- */
@@ -950,8 +946,8 @@ const X1USE = [
   ['Retiros y reconsulta','No cambian','sin cambio','sin cambio','Sí']
 ];
 const X1STEP = [
+  ['~7.100','TAC-03 no vuelve a p99 ≤ 250 ms en 5 min si cada operación llega 4 veces [F24][S46]','120 R ÷ (9.900 − R) ≤ 300 → R ≤ 7.071'],
   ['~7.500','La ráfaga de 4/3 deja de caber en la base (condición de revisión (a) de ADR-02)','10.000 ÷ (4.000 ÷ 3.000)'],
-  ['~7.600','TAC-03 no vuelve a p99 ≤ 250 ms en 5 min si cada operación llega 3 veces','90 R ÷ (9.900 − R) ≤ 300 → R ≤ 7.615'],
   ['~9.000','Lo mismo con 1 copia por operación','30 R ÷ (9.900 − R) ≤ 300 → R ≤ 9.000'],
   ['~9.900','Se satura el único servidor que escribe: TAC-01 no le suma escritura','10.000 − 100 de la reconsulta'],
   ['~14.200','Se satura el servidor de aplicación (9.600 con 60.000 conectados)','(16.000 − 1.200) ÷ 1,045']
@@ -959,7 +955,7 @@ const X1STEP = [
 const X1TAC = [
   ['TAC-01 Redundancia activa','Se sostiene la garantía, no la capacidad','s','0 operaciones perdidas; el servidor que atiende se satura a 9.900/s'],
   ['TAC-02 Latido','Expuesta en la práctica','m','Si el servidor saturado retrasa su señal más de 300 ms, hay cambios falsos; 86 cambios agotan los 43,2 min del mes'],
-  ['TAC-03 Reconfiguración','Se rompe','x','Un cambio deja 450.000 operaciones sin respuesta y la capacidad libre (9.900/s) es menor que la llegada: la cola no se drena'],
+  ['TAC-03 Reconfiguración','Se rompe','x','Deja de alcanzar desde ~7.100/s. A 15.000/s un cambio deja 450.000 operaciones sin respuesta y la capacidad libre (9.900/s) es menor que la llegada: la cola no se drena'],
   ['TAC-04 Transacciones','Se sostiene','s','0 duplicados a cualquier tasa; +15.000 inserciones/s y ~10,8 GB de registro'],
   ['TAC-05 Validar entradas','Se sostiene','s','100 % de misma clave con datos distintos rechazadas'],
   ['TAC-06 Usar un intermediario','Se sostiene','s','< 0,1 ms dentro del proceso'],
@@ -975,27 +971,16 @@ const X1SEE = [
   ['Equipo de operaciones','Si TAC-03 corre durante la saturación, ESC-02 (volver a p99 ≤ 250 ms en 5 min) no se cumple mientras dure el evento']
 ];
 const X1COST = [
-  ['Jugadas rechazadas','27 M en 2 h (50 %): hasta 3.750 por segundo'],
+  ['Jugadas rechazadas','30,6 M en 2 h (57 %): hasta 4.250 por segundo'],
   ['Servidor de aplicación adicional','~USD 12.000 al año [F41]; rechazar cuesta ~0,5 ms [S45]'],
   ['Memoria de la lista','1.000 MB (0,8 % de 128 GB), una copia por servidor (I6)'],
   ['Ingreso','Sin estimar: el proyecto no tiene modelo de ingresos por jugada']
 ];
 const X1ADR = [
-  ['ADR-02','No se reemplaza. Se dispara su condición de revisión (a) (> ~7.500/s); ADR-05 es la respuesta a ese disparo'],
+  ['ADR-02','No se reemplaza. Se dispara su condición de revisión (a) (> 75 % del límite medido, ~7.500/s); ADR-05 es la respuesta a ese disparo'],
   ['ADR-03','Se sostiene (TAC-04)'],
   ['ADR-04','Se sostiene (TAC-07)'],
   ['ADR-01','Se sostiene; solo se pausa la reconsulta']
-];
-
-/* ---------- Para sustentar ---------- */
-const QA = [
-  ['¿De dónde sale este número? ¿Es dato, supuesto o referencia?','F# es referencia, S# es supuesto y "dato" solo las definiciones del caso (5 proveedores, 4 tipos de juego, 5 medios de pago, año 3). Una cifra derivada toma el tipo de su insumo más débil. Ejemplo: 3.000 operaciones/s = 12.000 conectados [S4] × 0,249 operaciones/s por jugador [S5][S6]: supuesto. El límite de 10.000/s es la prueba pública F34 con un descuento de −30 % [S36]: supuesto sobre referencia.'],
-  ['¿Qué componente se satura primero hoy y con cuánta carga?','La base única, que aguanta ~10.000 transacciones de saldo/s [F34][S36]. En el pico recibe 3.000/s: uso 0,30 (0,40 en la ráfaga). No se satura en el pico: aguanta ~40.000 jugadores, 3,3 veces el pico. En la otra dimensión, el proveedor de listas ya está saturado: la reconsulta le pide 16,2 consultas/s contra 5/s [F37], uso 3,24, y tarda ~19,4 h en lugar de 6 h.'],
-  ['¿Cuánto mueve su táctica esa métrica y cómo lo estimaron?','TAC-01 lleva las operaciones confirmadas perdidas de ~3.000 a 0: en la línea base se pierde lo no copiado, 1 s de atraso [S37] × 3.000/s. TAC-07 lleva la batería de 67 % a 100 % recorriendo los tres tipos contra el mecanismo, con 0,045 ms por verificación [F36]. TAC-09 lleva la evaluación del retiro de ~19,4 h a ≤ 10 ms porque deja de esperar a la reconsulta.'],
-  ['Con la extensión, ¿qué táctica se rompe primero y qué ve el usuario?','TAC-03 (Reconfiguración), desde ~7.600 operaciones/s si cada operación llega 3 veces durante un cambio de servidor. A 15.000/s entran 5.000/s más de las que salen; en 6 s la cola supera los ~3 s de espera del proveedor y desde ahí las jugadas fallan y se revierten: en el mejor caso, 1 de cada 3.'],
-  ['¿Qué haría falta para pasar el siguiente cuello de botella?','Que las escrituras del saldo no pasen todas por un solo servidor de base de datos: por ejemplo, repartir las cuentas entre varios grupos de tres servidores. Cada grupo repite el costo de TAC-01 y las operaciones entre cuentas de grupos distintos dejan de ser una sola transacción. Cuál estilo lo resuelve es del Bloque 4.'],
-  ['¿Por qué no simplemente más servidores?','Porque el servidor de aplicación se multiplica sin tocar ningún ADR, pero la base única no: todas las escrituras del saldo pasan por el servidor que atiende, y los otros dos de TAC-01 reciben la libreta sin sumar capacidad de escritura. Comprar servidores resuelve el ~14.200/s del servidor de aplicación y deja el ~10.000/s de la base donde está.'],
-  ['¿Por qué el margen de volumen es 1,8 y no 3,3?','El 3,3 es de tasa (10.000 ÷ 3.000). El de volumen mide los datos: con el registro de ADR-03 la base llega a 1,4 TB, y el descuento de S36 cubre hasta 2,5 TB. A ~43 M de operaciones al día los datos llegan a ese escalón; crecer más no rompe la base, pero el límite de 10.000/s deja de tener sustento en F34.']
 ];
 
 /* ---------- Autoevaluación ---------- */
@@ -1008,7 +993,7 @@ const RUB = [
   ['Costo cuantificado','USD al año, ms por operación, GB, núcleos, semanas de laboratorio, alertas al día; cada costo con su atributo','Bajo'],
   ['Hasta dónde','Límite calculado, siguiente componente, ¿se cumple? y condición de revisión con umbral en los cuatro ADR; margen 3,3 en tasa, 2,5 en ráfaga y 1,8 en volumen','Medio: en ADR-02 y ADR-03 el siguiente componente es la misma base (R9)'],
   ['Interacción entre tácticas','Matriz de 10 tácticas × 5 escenarios, presupuestos compartidos e I1 a I6 con magnitud y resolución','Bajo'],
-  ['Extensión','X1 tal cual; 15.000/s con la cadena de la fase 3; qué se sostiene y qué se rompe (TAC-03 desde ~7.600/s); qué ve cada actor; respuesta que no es "más servidores"; ADR-05','Medio: la lectura literal exige 1,25 operaciones/s por jugador (R11) y el rechazo por carga no tiene fuente (R12)']
+  ['Extensión','X1 tal cual; 15.000/s con la cadena de la fase 3; qué se sostiene y qué se rompe (TAC-03 desde ~7.100/s); qué ve cada actor; respuesta que no es "más servidores"; ADR-05','Medio: la lectura literal exige 1,25 operaciones/s por jugador (R11) y el rechazo por carga no tiene fuente (R12)']
 ];
 const AUTO = [
   ['Cada número del perfil de carga dice si es dato, supuesto o referencia, y tiene razón o fuente','Perfil de carga; tipos de cifra en Punto de partida'],
@@ -1023,8 +1008,8 @@ const AUTO = [
   ['Aplicamos la extensión a nuestros propios números','5 × 3.000 = 15.000/s, con los límites de las fases 4 y 7']
 ];
 const RECON_N = [
-  '<b>El límite de la base, ~10.000 operaciones de saldo por segundo</b> (F34 y S36). Sale de una prueba pública hecha en otra máquina y con otros datos, con un descuento de 30 % por criterio propio. De él dependen el margen de 3,3 y la conclusión de la extensión.',
-  '<b>Cuántas veces reenvía cada proveedor una operación durante un cambio de servidor</b> (supusimos 3). Depende de su política de reintentos, que no está publicada. Con 3 copias el tope de 7.500/s queda con un margen de apenas 1,07.',
+  '<b>El límite de la base, ~10.000 operaciones de saldo por segundo</b> (F34 y S36). Sale de una prueba pública hecha en otra máquina y con otros datos, con un descuento de 30 % por criterio propio. Por eso cada conclusión se comprueba con 7.000, 10.000 y 14.000/s: la base no se satura en el pico salvo con −79 %, y el tope de la extensión es el 65 % del límite medido, así que su margen no depende de este número. Sí depende de él cuál componente se satura primero.',
+  '<b>Cuántas veces reenvía cada proveedor una operación durante un cambio de servidor.</b> Un proveedor documenta 3 reintentos, hasta 4 envíos [F24]; los otros cuatro no publican su política, así que 4 es un supuesto (S46). Con 4 copias el tope de 7.500/s de la extensión incumplía (375 s) y se bajó a 6.500/s.',
   '<b>El límite del proveedor de listas, 5 consultas por segundo</b> (F37). Lo dijo su personal técnico en un foro, y otra respuesta dice 1/s. Con 1/s, la reconsulta de la línea base tardaría ~97 h y superaría el máximo legal de 72 h.'
 ];
 const RECON_D = [
@@ -1032,7 +1017,7 @@ const RECON_D = [
   '<b>Si la respuesta a X1 merece un ADR propio.</b> ADR-05 sacrifica jugadas, es decir, Adecuación funcional, que tiene 2 puntos. Con nuestro criterio del Bloque 2 no sería un escenario crítico. Lo declaramos sin formalizarlo.'
 ];
 const RISKS = [
-  ['R6','Las copias por operación durante un cambio de servidor no están en las fuentes; de ellas dependen los ~39 s de I1, el ~7.600/s y el margen de 1,07','Se usa 3, el estímulo de ESC-03, y se muestra la holgura: hacen falta 23 copias para agotar los 5 min'],
+  ['R6','Las copias por operación durante un cambio de servidor solo las documenta un proveedor (F24: 1 + 3 reintentos); de ellas dependen los ~52 s de I1 y el ~7.100/s','Se usan 4 como cota pesimista (todas después del cambio) y se muestra la holgura: hacen falta 23 copias para agotar los 5 min'],
   ['R7','F37 sale de un foro, no de la documentación formal, y otra respuesta dice 1/s','Con cualquiera de los dos la línea base incumple las 6 h, y con la opción C el proveedor sale del camino (uso 0,002)'],
   ['R8','S33 (1 ms por petición) no tiene referencia pública','Aunque fuera 10 % mayor, la base (~40.000 jugadores) seguiría saturándose antes que el servidor de aplicación (~44.400)'],
   ['R9','En ADR-02 y ADR-03 el siguiente componente es la misma base','Es el resultado: las tácticas compran garantías, no capacidad. Detrás están el servidor de aplicación y el tope de volumen'],
@@ -1051,14 +1036,19 @@ const SUPS = [
   ['S34','Cada operación ocupa ~250 bytes en el historial, con su índice','Orden de magnitud de los campos de la operación'],
   ['S35','Enlace a internet de 1 Gbit/s; ~2 KB por operación de saldo y ~20 KB por petición del sitio','Enlace estándar de centro de datos; mensajes cortos; el contenido de los juegos lo sirve el proveedor'],
   ['S36','El límite de la base es el de F34 con −30 %: ~10.000 transacciones/s, con 14.000/s como extremo alto','−15 % por tener 2,2 veces más datos que la prueba y −15 % por el índice y las lecturas de fondo; se ignoran dos efectos a favor'],
-  ['S37','En la línea base la copia al alterno va ~1 s atrasada en el pico (rango de 1 a 5 s)','La línea base copia "segundos después"; el atraso lo fija el proceso, no la red'],
+  ['S37','En la línea base la copia al alterno va de 1 a 5 s atrasada en el pico','La línea base copia "segundos después"; el atraso lo fija el proceso, no la red. 1 s es el extremo optimista, con referencia [F43]'],
   ['S38','El alterno está a ~400 km de fibra; ida y vuelta de 5 a 10 ms','E5 exige un sitio separado; 2 × 400 km × 5 µs/km = 4 ms [F39] más equipos'],
   ['S39','El enlace entre sitios tiene 99,9 % de disponibilidad','Valor usual de un enlace sin redundancia; coincide con la meta de S13'],
   ['S40','Esperar un segundo servidor local suma ~1 ms; con mayoría de tres se vuelve a atender en ≤ 30 s; el cambio manual de la línea base toma 10 a 30 min','La referencia F34 ya mide con esa espera; 30 s cubren detección y elección [F40] con margen'],
   ['S41','Cada registro de identificador ocupa ~100 bytes con su índice e insertarlo suma ≤ 1 ms','Campos cortos y resumen de tamaño fijo; una inserción en un índice en memoria'],
   ['S42','(a) Los 5 proveedores firman el contenido, sin garantía de firmar la hora. (b) Lista de hasta 1 M de registros de ~500 bytes, cargada en ≤ 1 min. (c) Evaluación local ≤ 10 ms. (d) Reconsulta a 50 cuentas/s','Las integraciones documentadas firman [F24][F26]; la lista vinculante tiene 877 registros [F42]; 50/s es ~3 veces el mínimo de 16,2/s'],
   ['S43','Los rechazos se agrupan por origen en ventanas de 1 minuto para alertar','Evita una alerta por petición y queda 5 veces por debajo del plazo de ≤ 5 min'],
-  ['S45','Rechazar una petición en la puerta de admisión cuesta ~0,5 ms (1 ms como extremo pesimista)','No verifica el saldo ni llama a la base; el servidor cabe hasta 0,93 ms']
+  ['S45','Rechazar una petición en la puerta de admisión cuesta ~0,5 ms (1 ms como extremo pesimista)','No verifica el saldo ni llama a la base; el servidor cabe hasta 0,94 ms'],
+  ['S46','Durante un cambio de servidor, cada operación sin respuesta llega hasta 4 veces (1 envío + 3 reintentos)','Es la política que documenta F24; es supuesto porque F24 cubre a un integrador y el caso tiene 5 proveedores'],
+  ['S47','Caso pesimista del límite de la base: −50 % sobre F34, ~7.000 transacciones/s','Casi el doble del descuento de S36; sirve para medir cuánto aguantan las conclusiones si S36 se queda corto'],
+  ['S48','El tope de admisión de ADR-05 es el 65 % del límite medido de la base','Deja un drenaje de ~230 s con 4 copias (margen 1,3) para cualquier valor del límite'],
+  ['S49','Dos peticiones con la misma clave que cambiarían el saldo de forma distinta difieren en tipo o monto','El efecto sobre el saldo lo fijan solo el tipo y el monto, los campos del resumen de TAC-05'],
+  ['S50','Un proveedor nuevo pide las mismas tres operaciones de saldo (descuento, abono y reversión)','Es el modelo de la integración documentada [F24]; una operación distinta cambiaría la petición común']
 ];
 const SRCS = [
   ['F34','ClickHouse, "PostgresBench: benchmarking NVMe managed Postgres", S. Srirampur (2026)','https://clickhouse.com/blog/benchmarking-nvme-managed-postgres-planetscale-vs-clickhouse','Transacciones por segundo y p99 de una carga tipo TPC-B en servidores de 4 y 16 núcleos con disco local'],
@@ -1069,11 +1059,14 @@ const SRCS = [
   ['F39','CommScope, "Latency in optical fiber systems", WP-111432','https://www.commscope.com/globalassets/digizuite/2799-latency-in-optical-fiber-systems-wp-111432-en.pdf','~5 µs por kilómetro de fibra en un sentido'],
   ['F40','D. Ongaro y J. Ousterhout, "In Search of an Understandable Consensus Algorithm", USENIX ATC 2014','https://raft.github.io/raft.pdf','Latidos e intervalo de elección aleatorio de 150–300 ms; nueva elección en menos de un segundo'],
   ['F41','Holori, calculadora de precios: instancia de 16 núcleos, 128 GB y disco local, us-east-1','https://calculator.holori.com/aws/ec2/i4i.4xlarge/us-east-1','~USD 1.002 al mes por un servidor del tamaño de S32'],
-  ['F42','Naciones Unidas, Consejo de Seguridad, "Composition of the List"','https://www.un.org/sc/suborg/en/sanctions/un-sc-consolidated-list.html','684 personas y 193 entidades: 877 registros']
+  ['F42','Naciones Unidas, Consejo de Seguridad, "Composition of the List"','https://www.un.org/sc/suborg/en/sanctions/un-sc-consolidated-list.html','684 personas y 193 entidades: 877 registros'],
+  ['F43','Amazon Web Services, "Using Amazon Aurora Global Database", Amazon Aurora User Guide','https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html','La copia asíncrona a otra región llega con una latencia típicamente menor a un segundo'],
+  ['F44','UK Gambling Commission, "Introducing speed of play limits", Online games design and reverse withdrawals','https://www.gamblingcommission.gov.uk/consultation-response/online-games-design-and-reverse-withdrawals/summary-of-responses-introducing-speed-of-play-limits','Mínimo de 2,5 s entre el inicio de un giro de tragamonedas en línea y el siguiente'],
+  ['F45','UK Gambling Commission, Industry statistics: annual report, April 2024 to March 2025','https://www.gamblingcommission.gov.uk/statistics-and-research/publication/industry-statistics-annual-report-financial-year-april-2024-to-march-2025','Casino en línea: £5,0 mil millones de ingreso bruto, £4,2 mil millones de tragamonedas']
 ];
 
 /* ---------- Pestañas ---------- */
-const TABS = ['resumen','partida','base','carga','cuello','tacticas','adr','interaccion','x1','sustentar','rubrica','anexo'];
+const TABS = ['resumen','partida','base','carga','cuello','tacticas','adr','interaccion','x1','rubrica','anexo'];
 function showTab(id, push){
   if(!TABS.includes(id)) id = 'resumen';
   $$('nav.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
@@ -1098,8 +1091,8 @@ $('#dimTbl').innerHTML = thead(['Dimensión','Valor','Origen']) + rows(DIM, r =>
 $('#typTbl').innerHTML = thead(['Tipo','Qué dice el material','Qué es en este proyecto']) + rows(TYP, r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`);
 $('#chgTbl').innerHTML = thead(['Fecha','Cambio','Razón']) + rows(CHG, r => `<tr><td class="nowrap">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`);
 
-$('#critTbl').innerHTML = thead(['ADR','Opción que entra en la línea base','Medida del escenario que incumple']) +
-  rows(CRIT, r => `<tr><td class="nowrap"><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`);
+$('#critTbl').innerHTML = thead(['ADR','Opción que entra en la línea base','Medida que incumple y por qué (mecanismo)','Cumpliría si…']) +
+  rows(CRIT, r => `<tr><td class="nowrap"><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`);
 const step = s => `<li${s[3] ? ' class="after"' : ''}><h4>${s[0]}</h4><p>${s[1]}</p>${s[2] ? `<p class="fig">${s[2]}</p>` : ''}</li>`;
 $('#stepsSaldo').innerHTML = STEPS_SALDO.map(step).join('');
 $('#stepsRetiro').innerHTML = STEPS_RETIRO.map(step).join('');
@@ -1198,7 +1191,6 @@ $('#x1See').innerHTML = thead(['Actor','Qué ve']) + rows(X1SEE, r => `<tr><td c
 $('#x1Cost').innerHTML = thead(['Qué se paga con ADR-05','Valor']) + rows(X1COST, r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`);
 $('#x1Adr').innerHTML = thead(['ADR','Qué le pasa con X1']) + rows(X1ADR, r => `<tr><td class="nowrap"><b>${r[0]}</b></td><td>${r[1]}</td></tr>`);
 
-$('#qa').innerHTML = QA.map((q, i) => `<details${i === 0 ? ' open' : ''}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 $('#rub').innerHTML = thead(['#','Criterio','Nivel','Evidencia','Riesgo de lectura']) +
   rows(RUB, (r, i) => `<tr><td class="num">${i + 1}</td><td><b>${r[0]}</b></td><td><span class="lvl">Logrado</span></td><td>${r[1]}</td><td>${r[2]}</td></tr>`);
 $('#auto').innerHTML = thead(['Punto del autochequeo','Cumple','Evidencia']) +

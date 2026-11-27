@@ -89,7 +89,16 @@ Cada bloque tiene su presentación en `bloque-N/Casino Andino.html`: un único a
 | Presentación | Constantes principales | Notas |
 |--------------|------------------------|-------|
 | `bloque-2/Casino Andino.html` | `ATTRS`, `TENS`, `SC`, `ADR`, `SUPS`, `SRCS` | Identidad de mesa de paño: verde y latón |
-| `bloque-3/Casino Andino.html` | `CHAIN`, `CAND`, `TACS`, `ADR`, `INTER`, `MX`, `LIM`, `X1USE`, `X1STEP`, `X1TAC`, `QA`, `RUB`, `SUPS`, `SRCS` | Identidad de plano de capacidad: azul noche, ámbar, cian y coral, en claro y oscuro. `renderRuler()` pinta la regla de operaciones de saldo por segundo (0 a 20.000) con las marcas de `RULER_MAIN`, `RULER_BASE` y `RULER_X1`. El Context de cada `ADR` se copia tal cual de su escenario |
+| `bloque-3/Casino Andino.html` | `CHAIN`, `CAND`, `TACS`, `ADR`, `INTER`, `MX`, `LIM`, `X1USE`, `X1STEP`, `X1TAC`, `RUB`, `SUPS`, `SRCS` | Identidad de plano de capacidad: azul noche, ámbar, cian y coral, en claro y oscuro. `renderRuler()` pinta la regla de operaciones de saldo por segundo (0 a 20.000) con las marcas de `RULER_MAIN`, `RULER_BASE` y `RULER_X1`. El Context de cada `ADR` se copia tal cual de su escenario |
+
+## Correcciones por retroalimentación del profesor
+
+Cuando el profesor devuelve retroalimentación sobre un bloque entregado, **no se editan los markdown de las fases**: quedan como registro de lo entregado.
+
+- Las correcciones van en `bloque-N/correcciones-feedback/`: un `00-indice.md` y un archivo por punto del profesor.
+- Cada archivo cita el punto tal cual, dice qué sección de fase supera, trae el contenido corregido con sus cuentas y dice dónde se propagó.
+- Donde una fase y una corrección difieran, prevalece la corrección.
+- La plantilla de entrega y la presentación HTML sí se actualizan; su fuente para esos cambios es la carpeta de correcciones.
 
 ## Git
 

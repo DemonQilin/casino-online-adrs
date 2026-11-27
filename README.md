@@ -7,7 +7,7 @@ Proyecto final de Arquitectura de Software (ITM, Equipo 8). Desarrolla de forma 
 - **La entrega más reciente:** la [presentación del Bloque 3](./bloque-3/Casino%20Andino.html) (ábrela en el navegador) y los [ADR aceptados](./bloque-3/06-adrs.md), con su Decision, su "hasta dónde" y sus Consequences.
 - **De dónde salen los ADR:** los [escenarios](./bloque-2/06-escenarios.md) y las [opciones consideradas](./bloque-2/07-adrs.md) del Bloque 2.
 - **Cómo se llegó:** lee las fases de cada bloque en orden.
-- **Estado de la revisión:** [Bloque 2](./bloque-2/08-revision.md) y [Bloque 3](./bloque-3/09-revision.md).
+- **Estado de la revisión:** [Bloque 2](./bloque-2/08-revision.md) y [Bloque 3](./bloque-3/09-revision.md), con las [correcciones por la retroalimentación del profesor](./bloque-3/correcciones-feedback/00-indice.md).
 
 ## Estado
 
@@ -32,6 +32,7 @@ Proyecto final de Arquitectura de Software (ITM, Equipo 8). Desarrolla de forma 
 | 8 | [Extensión X1](./bloque-3/08-extension.md) | Qué se sostiene y qué se rompe con el pico multiplicado por 5 |
 | 9 | [Revisión integral](./bloque-3/09-revision.md) | Autoevaluación, coherencia y lo que el equipo reconoce |
 | 10 | [Plantilla de la entrega](./bloque-3/plantilla-entrega.md) | El resumen en texto plano que lee el docente, transcrito de las fases |
+| — | [Correcciones por la retroalimentación](./bloque-3/correcciones-feedback/00-indice.md) | Lo que cambió tras la revisión del profesor, un archivo por punto; prevalece sobre las fases |
 
 ## Índice del Bloque 2 · Atributos de calidad, escenarios y ADR
 
