@@ -54,7 +54,7 @@ Estas reglas cruzan varios archivos. Romper una rompe la cadena completa.
 | Regla | Detalle |
 |-------|---------|
 | Toda cifra tiene origen | Cada número se marca **[Fuente]** (`F#`, definidas en `01`) o **[Supuesto]** (`S#`, definidos en `02` con su razón). Una cifra nueva de requisito en un escenario o ADR exige agregar su supuesto a la ficha. Las cifras sobre la solución (límites de la línea base, efecto y costo de las tácticas) continúan la numeración `S#` y `F#` y se registran en la fase del Bloque 3 donde nacen |
-| Mecanismos, no marcas | Fichas, escenarios y opciones de ADR describen lo que el sistema hace, sin nombres de tecnologías ni productos. Los nombres de tácticas entran solo cuando el Bloque 3 las introduce |
+| Mecanismos, no marcas | Fichas, escenarios y opciones de ADR describen lo que el sistema hace, sin nombres de tecnologías ni productos. Los nombres de tácticas entran solo cuando el Bloque 3 las introduce. Desde el Bloque 4, el campo tecnología del C4, la estructura de carpetas y la herramienta que verifica las dependencias sí nombran tecnologías, siempre con el mecanismo que garantizan y, cuando exista, con la fuente que las midió. Restricciones, retrato, matriz y ADR siguen sin marcas |
 | El escenario es el Context | El Context de cada ADR es su escenario copiado tal cual. Si cambia el escenario, cambia el Context y la presentación |
 | Los ADR no se reescriben | Un ADR cambia de estado (Propuesto, Aceptado, reemplazado por otro) y se enlaza; no se borra ni se edita para cambiar la historia |
 | Un ADR por escenario crítico | Es crítico si su atributo dominante es alto y cumplirlo le cuesta a otro atributo alto. Un escenario por tensión, no por atributo |
