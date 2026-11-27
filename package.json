@@ -1,0 +1,21 @@
+{
+  "name": "casino-online-adrs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Herramientas para dibujar los diagramas Mermaid de las fases",
+  "type": "module",
+  "scripts": {
+    "diagrama": "mmdc -s 2 -b white"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^12.2.0"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "download"
+    }
+  }
+}
