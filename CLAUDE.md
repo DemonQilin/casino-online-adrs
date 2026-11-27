@@ -14,7 +14,7 @@ No hay código de producto, ni build, ni lint, ni pruebas. Los entregables son d
 |--------|------|--------|----------------------|
 | 2 | Atributos de calidad, escenarios y ADR | Entregado (`bloque-2/`) | Context y opciones consideradas. Estado: Propuesto |
 | 3 | Tácticas y sizing | Entregado (`bloque-3/`) | Se completan Decision y Consequences. Estado: Aceptado |
-| 4 | Estilos arquitectónicos | Pendiente | Un estilo puede condicionar o reemplazar decisiones; los ADR se enlazan |
+| 4 | Estilos arquitectónicos y modelado C4 | Entregado (`bloque-4/`) | El estilo se deduce de las decisiones (RES-01 a RES-21) y queda en ADR-06; los ADR del Bloque 3 reciben notas fechadas que lo enlazan |
 
 ## Fuente de autoridad
 
@@ -90,6 +90,7 @@ Cada bloque tiene su presentación en `bloque-N/Casino Andino.html`: un único a
 |--------------|------------------------|-------|
 | `bloque-2/Casino Andino.html` | `ATTRS`, `TENS`, `SC`, `ADR`, `SUPS`, `SRCS` | Identidad de mesa de paño: verde y latón |
 | `bloque-3/Casino Andino.html` | `CHAIN`, `CAND`, `TACS`, `ADR`, `INTER`, `MX`, `LIM`, `X1USE`, `X1STEP`, `X1TAC`, `RUB`, `SUPS`, `SRCS` | Identidad de plano de capacidad: azul noche, ámbar, cian y coral, en claro y oscuro. `renderRuler()` pinta la regla de operaciones de saldo por segundo (0 a 20.000) con las marcas de `RULER_MAIN`, `RULER_BASE` y `RULER_X1`. El Context de cada `ADR` se copia tal cual de su escenario |
+| `bloque-4/Casino Andino.html` | `CHAIN`, `ADRS`, `RES`, `MX`, `PORTRAIT`, `TEMPT`, `TECH`, `L1R`, `L2C`, `L2R`, `L3C`, `DYN1`, `DYN2`, `TREE`, `OWN`, `MAP`, `ASYNC`, `ADR6`, `THR`, `X1`, `TENTH`, `RUB`, `AUTO`, `RISKS`, `FIND`, `S15`, `S16`, `SUPS`, `SRCS` | Identidad de plano de obra: papel cuadriculado, grafito, terracota para lo que separa y oliva para lo que se conserva, en claro y oscuro. Los cinco diagramas son SVG ya dibujados con mermaid-cli desde los markdown (nivel 2, nivel 3 y dinámico parte 1 desde `10-revision.md` §10), sobre una lámina blanca. Donde una fase y `10-revision.md` difieren, prevalece la revisión |
 
 ## Correcciones por retroalimentación del profesor
 

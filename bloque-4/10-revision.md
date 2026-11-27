@@ -409,3 +409,11 @@ flowchart TB
   classDef db fill:#438dd5,color:#fff,stroke:#3c7fc0
   style casino fill:none,stroke:#444,stroke-dasharray:6 4
 ```
+
+---
+
+## 11. Cambio posterior al punto de control (27 de noviembre de 2026)
+
+**Qué cambia.** La decisión 4 de §9 dejaba las secciones 15 y 16 de la plantilla al equipo. Al arrancar la fase 11, el equipo pidió que Claude propusiera un borrador de las dos, con los insumos de §7. El borrador está en `bloque-4/11-integracion.md` §2 y §3, marcado como decisión del equipo para su punto de control. El texto aprobado de esta fase no se toca.
+
+**Archivos tocados:** `bloque-4/10-revision.md` (esta sección) y `bloque-4/11-integracion.md`.

@@ -1,13 +1,14 @@
 # Casino online regulado en Colombia — Arquitectura por bloques
 
-Proyecto final de Arquitectura de Software (ITM, Equipo 8). Desarrolla de forma teórica la arquitectura de *Casino Andino*, un casino online hipotético (tragamonedas, ruleta, blackjack en vivo y *crash*; sin apuestas deportivas), bloque a bloque: de la regulación y los atributos de calidad a cuatro ADR (Bloque 2), y de ahí a las tácticas, el sizing y los ADR aceptados (Bloque 3).
+Proyecto final de Arquitectura de Software (ITM, Equipo 8). Desarrolla de forma teórica la arquitectura de *Casino Andino*, un casino online hipotético (tragamonedas, ruleta, blackjack en vivo y *crash*; sin apuestas deportivas), bloque a bloque: de la regulación y los atributos de calidad a cuatro ADR (Bloque 2), de ahí a las tácticas, el sizing y los ADR aceptados (Bloque 3), y de esas decisiones al estilo arquitectónico deducido y su modelo C4 (Bloque 4).
 
 ## Empieza por aquí
 
-- **La entrega más reciente:** la [presentación del Bloque 3](./bloque-3/Casino%20Andino.html) (ábrela en el navegador) y los [ADR aceptados](./bloque-3/06-adrs.md), con su Decision, su "hasta dónde" y sus Consequences.
+- **La entrega más reciente:** la [presentación del Bloque 4](./bloque-4/Casino%20Andino.html) (ábrela en el navegador), el [ADR de estilo](./bloque-4/08-adr-estilo.md) (ADR-06) y la [plantilla de la entrega](./bloque-4/plantilla-entrega.md).
+- **Las decisiones de las que sale el estilo:** los [ADR aceptados](./bloque-3/06-adrs.md) del Bloque 3, con su Decision, su "hasta dónde" y sus Consequences.
 - **De dónde salen los ADR:** los [escenarios](./bloque-2/06-escenarios.md) y las [opciones consideradas](./bloque-2/07-adrs.md) del Bloque 2.
 - **Cómo se llegó:** lee las fases de cada bloque en orden.
-- **Estado de la revisión:** [Bloque 2](./bloque-2/08-revision.md) y [Bloque 3](./bloque-3/09-revision.md), con las [correcciones por la retroalimentación del profesor](./bloque-3/correcciones-feedback/00-indice.md).
+- **Estado de la revisión:** [Bloque 2](./bloque-2/08-revision.md), [Bloque 3](./bloque-3/09-revision.md), con las [correcciones por la retroalimentación del profesor](./bloque-3/correcciones-feedback/00-indice.md), y [Bloque 4](./bloque-4/10-revision.md).
 
 ## Estado
 
@@ -15,7 +16,25 @@ Proyecto final de Arquitectura de Software (ITM, Equipo 8). Desarrolla de forma 
 |:-:|---|---|---|
 | 2 | Atributos de calidad, escenarios y ADR | Entregado | [Casino Andino.html](./bloque-2/Casino%20Andino.html) |
 | 3 | Tácticas y sizing | Entregado | [Casino Andino.html](./bloque-3/Casino%20Andino.html) |
-| 4 | Estilos arquitectónicos | Pendiente | — |
+| 4 | Estilos arquitectónicos y modelado C4 | Entregado | [Casino Andino.html](./bloque-4/Casino%20Andino.html) |
+
+## Índice del Bloque 4 · Estilos arquitectónicos y modelado C4
+
+| Fase | Documento | Qué responde |
+|:-:|---|---|
+| 0 | [Plan de trabajo](./bloque-4/00-plan-de-trabajo.md) | Qué hay que entregar y cómo se organiza el trabajo |
+| 1 | [Punto de partida](./bloque-4/01-punto-de-partida.md) | Qué llega del Bloque 3 corregido y quiénes construyen el sistema |
+| 2 | [Arqueología](./bloque-4/02-arqueologia.md) | Cada táctica y decisión convertida en una restricción (RES-01 a RES-21) |
+| 3 | [Matriz y retrato](./bloque-4/03-matriz-y-retrato.md) | Qué estilo empuja cada restricción y el retrato del sistema por ejes |
+| 4 | [Estilo deducido](./bloque-4/04-estilo-deducido.md) | El estilo de cada eje y por qué no microservicios |
+| 5 | [Modelo C4](./bloque-4/05-modelo-c4.md) | Contexto, contenedores y componentes, con la decisión de cada caja |
+| 6 | [Diagrama dinámico](./bloque-4/06-diagrama-dinamico.md) | La operación de saldo en el pico, paso a paso, y dónde se cumple la medida |
+| 7 | [Código, datos y comunicación](./bloque-4/07-codigo-datos-comunicacion.md) | Carpetas, regla de dependencias, dueño de cada dato y qué pregunta o avisa |
+| 8 | [ADR de estilo](./bloque-4/08-adr-estilo.md) | ADR-06, con umbrales para separar y para volver a juntar |
+| 9 | [Extensión y décima parte](./bloque-4/09-extension-y-decima-parte.md) | Qué cambia con X1 y qué se quita con la décima parte de la carga |
+| 10 | [Revisión integral](./bloque-4/10-revision.md) | Autoevaluación, hallazgos H26 a H38 y riesgos; prevalece sobre las fases |
+| 11 | [Integración](./bloque-4/11-integracion.md) | El punto débil, lo que el equipo reconoce y lo que se integró en la entrega |
+| — | [Plantilla de la entrega](./bloque-4/plantilla-entrega.md) | El resumen en texto plano que lee el docente, transcrito de las fases |
 
 ## Índice del Bloque 3 · Tácticas y sizing
 
@@ -53,4 +72,4 @@ Proyecto final de Arquitectura de Software (ITM, Equipo 8). Desarrolla de forma 
 - Cada fase usa como insumo a las anteriores y lo declara al inicio.
 - Cada fase cierra con un **punto de control** donde el equipo valida lo decidido.
 - La presentación HTML de cada bloque se integra al final desde los markdown, que son la fuente.
-- Los ADR no se reescriben: el Bloque 2 los deja en Propuesto y el Bloque 3 los pasa a Aceptado con una nota fechada.
+- Los ADR no se reescriben: el Bloque 2 los deja en Propuesto, el Bloque 3 los pasa a Aceptado y el Bloque 4 les agrega notas fechadas que enlazan el ADR de estilo.
