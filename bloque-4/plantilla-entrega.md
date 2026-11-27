@@ -6,7 +6,7 @@ caso: proyecto final (pregrado)
 nombre_del_sistema: Casino Andino
 formato_de_entrega: widget
 herramienta_de_diagramas: Mermaid
-enlace_o_archivo_de_la_entrega: bloque-4/Casino Andino.html (presentación HTML autocontenida)
+enlace_o_archivo_de_la_entrega: Casino Andino.html (presentación HTML autocontenida)
 ---
 
 # Entrega Bloque 4: estilos y modelado (texto plano)
@@ -39,12 +39,12 @@ Cifras: pérdida cero [S13][F1], p99 ≤ 250 ms [S14], ~3.000 operaciones por se
 14 personas de ingeniería [S9] en tres equipos, uno por fuente de cambio [S51]: saldo e integraciones (5), cuenta y cumplimiento (5), y plataforma, operación y seguridad (4). La guardia queda en 4 personas, una semana de cada cuatro por persona, sin margen para vacaciones. Los dos equipos de producto tienen que acordar la frontera entre saldo y cuenta (el retiro descuenta saldo y lo decide cumplimiento).
 
 **Qué cambió desde la entrega 3 y por qué:**
-El 26 de noviembre de 2026 el equipo aplicó la retroalimentación del profesor en `bloque-3/correcciones-feedback/`. Los archivos de fase del Bloque 3 no se editaron; la plantilla y la presentación sí.
-- Corrección 1 (`01-linea-base-mas-simple.md`): la línea base es la más simple que funcionaría; cada opción incumple por su mecanismo y tiene una condición en la que cumpliría.
-- Corrección 2 (`02-limite-de-la-base.md`): el límite de la base como rango (7.000 a 14.000/s); el tope de X1 como regla, 65 % del límite medido, con margen 1,3 que no depende del descuento sobre la prueba.
-- Corrección 3 (`03-supuestos-sin-fuente.md`): fuentes para la copia entre regiones (F43), las copias por operación (F24 → 4 copias, S46) y la mezcla y el ritmo de los juegos (F44, F45).
-- Corrección 4 (`04-inconsistencias.md`): 6.900/s en todo el drenaje; los dos volúmenes con nombre; tipos de estimación válidos (S49, S50).
-- Corrección 5 (`05-para-sustentar.md`): la pestaña "Para sustentar" sale de la presentación y queda como material de estudio.
+El 26 de noviembre de 2026 el equipo aplicó la retroalimentación del profesor sobre la entrega del Bloque 3:
+- Corrección 1, línea base más simple: la línea base es la más simple que funcionaría; cada opción incumple por su mecanismo y tiene una condición en la que cumpliría.
+- Corrección 2, límite de la base: el límite de la base como rango (7.000 a 14.000/s); el tope de X1 como regla, 65 % del límite medido, con margen 1,3 que no depende del descuento sobre la prueba.
+- Corrección 3, supuestos sin fuente: fuentes para la copia entre regiones (F43), las copias por operación (F24 → 4 copias, S46) y la mezcla y el ritmo de los juegos (F44, F45).
+- Corrección 4, inconsistencias: 6.900/s en todo el drenaje; los dos volúmenes con nombre; tipos de estimación válidos (S49, S50).
+- Corrección 5, para sustentar: la pestaña "Para sustentar" sale de la presentación y queda como material de estudio.
 
 Cifras que cambian:
 - Límite de la base: antes ~10.000/s (rango declarado pero no usado); ahora 10.000/s de diseño, con resultados con 7.000, 10.000 y 14.000 (corrección 2).
@@ -146,7 +146,7 @@ Cifras nuevas del Bloque 3 corregido: F43, F44, F45 y S46 a S50. Lo que no cambi
 - Cifra que la sostiene: en X1, 57 % de las jugadas rechazadas, 30,6 M en 2 h [S48].
 
 **R15**
-- Viene de: reglamento, restricción fija 9 de la ficha (fallo cerrado en los retiros, decisión de la fase 3 del Bloque 2).
+- Viene de: reglamento, restricción fija 9 de la ficha (fallo cerrado en los retiros, fijado en el Bloque 2).
 - Restricción: Como el reglamento exige fallo cerrado, nuestro sistema **ya no puede** pagar un retiro sin evaluarlo: si la evaluación no está disponible, el retiro **siempre debe** esperar.
 - Eje que afecta: comunicación.
 
@@ -163,26 +163,26 @@ Cifras nuevas del Bloque 3 corregido: F43, F44, F45 y S46 a S50. Lo que no cambi
 - Lo que no dice: si el reporte espera o no a la operación. Eso lo decide el mapa de comunicación (sección 11).
 
 **R18**
-- Viene de: framework (`bloque-4/05-modelo-c4.md` §1.2). El contenedor de inyección permite que cualquier componente dependa de cualquier otro.
+- Viene de: framework elegido en el C4. El contenedor de inyección permite que cualquier componente dependa de cualquier otro.
 - Restricción: Como construimos sobre un framework cuyo contenedor de inyección conecta cualquier componente con cualquier otro, nuestro sistema **ya no puede** confiar en las carpetas para separar módulos y anillos: **siempre debe** verificar con una prueba automática que ningún módulo entra a otro fuera de su API y que el núcleo del saldo no depende de los adaptadores.
 - Eje que afecta: código.
 
 **R19**
-- Viene de: framework (`bloque-4/05-modelo-c4.md` §1.2). La transacción declarada se abre solo cuando la llamada entra por el intermediario del framework [F51].
+- Viene de: framework elegido en el C4. La transacción declarada se abre solo cuando la llamada entra por el intermediario del framework [F51].
 - Restricción: Como construimos sobre un framework que abre una transacción declarada solo cuando la llamada entra desde otro componente, el paso indivisible de R5 **ya no puede** depender de una anotación en el núcleo ni de una llamada interna del mismo componente: **siempre debe** abrirse de forma explícita en el adaptador de persistencia, detrás de un puerto que el caso de uso invoca.
 - Eje que afecta: código.
 
 **R20**
-- Viene de: tecnología (`bloque-4/05-modelo-c4.md` §1.2, base del saldo). La base hace visible una transacción cuya espera de la réplica se cancela, sin que esté copiada [F47].
+- Viene de: tecnología elegida en el C4 (base del saldo). La base hace visible una transacción cuya espera de la réplica se cancela, sin que esté copiada [F47].
 - Restricción: Como construimos sobre una base que hace visible una confirmación cuya espera de la réplica se cancela, nuestro sistema **ya no puede** cancelar desde la aplicación la espera de la confirmación, ni por un vencimiento propio ni porque el proveedor dejó de esperar: **siempre debe** dejar que la confirmación termine o que el servidor caiga.
 - Eje que afecta: código.
 
 **R21**
-- Viene de: tecnología (`bloque-4/05-modelo-c4.md` §1.2, base del saldo). La base numera cada operación de la libreta dentro de su transacción, y las transacciones concurrentes no se confirman en el orden de esos números [F52].
+- Viene de: tecnología elegida en el C4 (base del saldo). La base numera cada operación de la libreta dentro de su transacción, y las transacciones concurrentes no se confirman en el orden de esos números [F52].
 - Restricción: Como construimos sobre una base que numera cada operación de la libreta antes de confirmarla, y las transacciones concurrentes no se confirman en el orden de esos números, nuestro sistema **ya no puede** avanzar la posición de la copia o del reporte por ese número: **siempre debe** leer solo las operaciones de transacciones que ya terminaron y avanzar en el orden de la transacción que las escribió.
 - Eje que afecta: comunicación. También toca datos: cada operación de la libreta guarda la transacción que la escribió.
 
-Resumen por eje principal: código, R6, R7, R8, R14, R18, R19 y R20 (7); despliegue, R3, R13 y R16 (3); comunicación, R1, R4, R9, R10, R11, R15, R17 y R21 (8); datos, R2, R5 y R12 (3). Total: 21. Lo que no produce restricción, con su razón, está en `bloque-4/02-arqueologia.md` §3: TAC-02 sola, la ejecución de las piezas en el mismo proceso, la prueba de capacidad de ADR-05 y la clave fija con la lista de direcciones.
+Resumen por eje principal: código, R6, R7, R8, R14, R18, R19 y R20 (7); despliegue, R3, R13 y R16 (3); comunicación, R1, R4, R9, R10, R11, R15, R17 y R21 (8); datos, R2, R5 y R12 (3). Total: 21. Lo que no produce restricción, con su razón (presentación, pestaña "2 · Arqueología"): TAC-02 sola, la ejecución de las piezas en el mismo proceso, la prueba de capacidad de ADR-05 y la clave fija con la lista de direcciones.
 
 ---
 
@@ -204,7 +204,7 @@ Resumen por eje principal: código, R6, R7, R8, R14, R18, R19 y R20 (7); desplie
 - R14 | atributo de calidad: Eficiencia de desempeño | táctica: Priorizar eventos (TAC-12, ADR-05) | estilo que empuja: hexagonal: la admisión va después de la traducción a la petición común y antes del núcleo | eje: código
 - R15 | atributo de calidad: Seguridad | táctica: reglamento, fallo cerrado (restricción fija 9) | estilo que empuja: pregunta y espera en el retiro | eje: comunicación
 - R16 | atributo de calidad: Mantenibilidad (es lo que paga) | táctica: reglamento, validación previa por el laboratorio (restricción fija 4) [F1] | estilo que empuja: basada en servicios, solo si una parte no crítica necesita su propio ritmo de entrega; con los filtros de separación, ninguna lo muestra con cifra | eje: despliegue
-- R17 | atributo de calidad: Seguridad (responsabilidad ante el regulador) | táctica: reglamento, sistema de inspección con captura completa (restricción fija 3) [F1] | estilo que empuja: outbox, o lectura de la libreta, si el reporte es asíncrono; no decide si el reporte pregunta o avisa. La fase 7 cerró la dirección: lectura de la libreta | eje: comunicación
+- R17 | atributo de calidad: Seguridad (responsabilidad ante el regulador) | táctica: reglamento, sistema de inspección con captura completa (restricción fija 3) [F1] | estilo que empuja: outbox, o lectura de la libreta, si el reporte es asíncrono; no decide si el reporte pregunta o avisa. El mapa de comunicación cerró la dirección: lectura de la libreta | eje: comunicación
 - R18 | atributo de calidad: Mantenibilidad (modularidad) | táctica: framework, inyección sin fronteras | estilo que empuja: no cambia el estilo: es lo que vuelve verificable al monolito modular y a la hexagonal | eje: código
 - R19 | atributo de calidad: Compatibilidad | táctica: framework, transacción por intermediario | estilo que empuja: hexagonal: la transacción es infraestructura y queda fuera del núcleo | eje: código
 - R20 | atributo de calidad: Fiabilidad | táctica: tecnología, confirmación visible tras cancelar la espera | estilo que empuja: hexagonal: la regla vive en el adaptador de salida, y el núcleo no sabe que existe | eje: código
@@ -218,14 +218,14 @@ Resumen por eje principal: código, R6, R7, R8, R14, R18, R19 y R20 (7); desplie
 - Presión que lo justifica (R…, ADR… o cifra): R7 (un proveedor nuevo es 1 pieza nueva y 0 cambios en la interfaz de saldo, con 1 o 2 al año [S11]); R8 (batería de falsificación de ~67 % a 100 % [F36]); R6 y R14 (la regla de repetidos y la del tope necesitan el núcleo y la petición común); los módulos siguen las tres fuentes de cambio del reparto en equipos [S51] y el dueño único del saldo (R2).
 
 **Despliegue:** Nuestro sistema se despliega como una sola aplicación sobre una base para el saldo y el registro de identificadores, con procesos de fondo del mismo despliegue para la copia al alterno y el reporte a la inspección, la reconsulta de listas y la agrupación de alertas.
-- Presión que lo justifica: R5 (identificadores y saldo en el mismo paso, 0 abonos duplicados con ~3.000 operaciones/s [S6]); R13 (un conteo total para el tope de 6.500/s [S48]); R4, R10 y R12 (lo que corre fuera del camino no hace esperar al saldo); y el filtro de separación, donde ninguna pieza muestra con cifra una carga, un ritmo o un equipo que pida un despliegue aparte. La confirman las decisiones 1 y 2 del punto de control de la fase 3.
+- Presión que lo justifica: R5 (identificadores y saldo en el mismo paso, 0 abonos duplicados con ~3.000 operaciones/s [S6]); R13 (un conteo total para el tope de 6.500/s [S48]); R4, R10 y R12 (lo que corre fuera del camino no hace esperar al saldo); y el filtro de separación, donde ninguna pieza muestra con cifra una carga, un ritmo o un equipo que pida un despliegue aparte.
 
 **Comunicación:** Nuestro sistema se comunica preguntando y esperando en el camino del saldo y del retiro, y avisando a quienes llegan después: el alterno, la inspección y la agrupación de alertas leen lo que ya pasó y nunca hacen esperar una jugada.
 - Presión que lo justifica: R1 (la respuesta espera a 2 de 3 en disco, +~1 ms [S40], pérdida de ~3.000 a 0 [S37][S6]); R15 (fallo cerrado en los retiros); R4 (el alterno lee la libreta, fuera del camino); R10 (alerta en ≤ 1 min [S43] sin detener el rechazo).
 
 **¿Alguna frase no tiene una presión detrás?** Sí, dos partes.
 - La organización interna de cuenta y cumplimiento. Ninguna restricción dice cómo se organiza por dentro; la frase del código solo habla del saldo. Se conserva porque es lo honesto, como el catálogo de equipos de ReservaLab, que queda sin organización propia porque es un registro simple. Lo que sí tiene presión es su borde: pide los cambios de saldo a la API del saldo (R2) y evalúa retiros contra la copia propia (R11, R15).
-- Que la inspección "avisa". R17 obliga a no dejar huecos, no a no esperar. Se conserva porque la línea base ya extrae para la inspección después de responder, y meterla en el camino del saldo gastaría tiempo de los 250 ms [S14] sin que ninguna regla lo pida. La fase 7 la confirmó: la inspección avisa respecto a la jugada, y el proceso de reporte espera el acuse del capturador para avanzar (sección 11).
+- Que la inspección "avisa". R17 obliga a no dejar huecos, no a no esperar. Se conserva porque la línea base ya extrae para la inspección después de responder, y meterla en el camino del saldo gastaría tiempo de los 250 ms [S14] sin que ninguna regla lo pida. El mapa de comunicación lo confirma: la inspección avisa respecto a la jugada, y el proceso de reporte espera el acuse del capturador para avanzar (sección 11).
 
 ---
 
@@ -249,7 +249,7 @@ Un monolito modular, desplegado como una imagen en varios procesos sobre una bas
 
 ## 6. C4 nivel 1: contexto
 
-**Dónde está en la entrega:** presentación HTML, pestaña "5 · C4", nivel 1. Fuente Mermaid: `bloque-4/05-modelo-c4.md` §3. Límite: la caja "Casino Andino" [Sistema de software] es el sistema ("Cuentas, saldo, pagos y cumplimiento de un casino online con juegos de terceros"); todo lo demás es persona o sistema externo. Leyenda: línea continua, interacción que espera la respuesta; línea punteada, interacción que no espera.
+**Dónde está en la entrega:** presentación HTML, pestaña "5 · C4", nivel 1. Límite: la caja "Casino Andino" [Sistema de software] es el sistema ("Cuentas, saldo, pagos y cumplimiento de un casino online con juegos de terceros"); todo lo demás es persona o sistema externo. Leyenda: línea continua, interacción que espera la respuesta; línea punteada, interacción que no espera.
 
 **Personas (nombre y qué hacen):**
 - Jugador [Persona]: se registra, deposita, juega y retira desde el navegador del computador o del celular.
@@ -284,7 +284,7 @@ Un monolito modular, desplegado como una imagen en varios procesos sobre una bas
 
 ## 7. C4 nivel 2: contenedores
 
-**Dónde está en la entrega:** presentación HTML, pestaña "5 · C4", nivel 2. Fuente Mermaid: `bloque-4/10-revision.md` §10.3 (el nivel 2 de `bloque-4/05-modelo-c4.md` §4 con las dos relaciones de H33). Límite: recuadro punteado "Casino Andino · [Sistema de software]"; adentro, los cuatro procesos y los tres almacenes; afuera, personas y sistemas externos. Leyenda: rectángulo, contenedor; cilindro, almacén; entre corchetes, la tecnología; línea continua, espera la respuesta; línea punteada, no espera.
+**Dónde está en la entrega:** presentación HTML, pestaña "5 · C4", nivel 2. Límite: recuadro punteado "Casino Andino · [Sistema de software]"; adentro, los cuatro procesos y los tres almacenes; afuera, personas y sistemas externos. Leyenda: rectángulo, contenedor; cilindro, almacén; entre corchetes, la tecnología; línea continua, espera la respuesta; línea punteada, no espera.
 
 **Contenedores (nombre | tipo | tecnología | qué hace | ADR o restricción que lo justifica):**
 - Proceso de peticiones | aplicación (proceso del servidor) | Java 21 · Spring Boot · Spring Modulith (Spring Modulith toma cada paquete directo del paquete principal como un módulo y su `verify()` rechaza ciclos entre módulos y cualquier referencia a un paquete interno de otro módulo [F50]; el lenguaje y el framework, por criterio propio) | atiende las operaciones de saldo de los proveedores, las páginas del jugador y el panel del operador; contiene los módulos saldo e integraciones y cuenta y cumplimiento, la admisión y la lista vigente en memoria | ADR-01 a ADR-05; R2, R5, R11, R13 (un solo despliegue, un conteo)
@@ -306,8 +306,8 @@ Un monolito modular, desplegado como una imagen en varios procesos sobre una bas
 - Jugador → Proceso de peticiones: páginas de registro, depósito, retiro y saldo | HTTPS | síncrona | —
 - Personal del operador → Proceso de peticiones: panel: retiros retenidos, alertas de listas, cuentas | HTTPS | síncrona | ADR-01
 - Proceso de peticiones → Pasarela de pagos: cobro de depósitos; orden de transferencia de un retiro ya evaluado | HTTPS | síncrona; la confirmación vuelve como notificación | R15
-- Pasarela de pagos → Proceso de peticiones: confirmación del pago | HTTPS, notificación | asíncrona (línea punteada del diagrama) | sin ADR, como en el nivel 1 (H33)
-- Proceso de peticiones → Proveedores de juego: lanzamiento de juego | HTTPS | síncrona (línea continua del diagrama) | sin ADR, como en el nivel 1 (H33)
+- Pasarela de pagos → Proceso de peticiones: confirmación del pago | HTTPS, notificación | asíncrona (línea punteada del diagrama) | sin ADR, como en el nivel 1
+- Proceso de peticiones → Proveedores de juego: lanzamiento de juego | HTTPS | síncrona (línea continua del diagrama) | sin ADR, como en el nivel 1
 - Proceso de peticiones → Proveedor de listas: consulta en el registro (p95 ≤ 5 s [S18]); descarga de la lista nueva | HTTPS | la consulta, síncrona; la descarga, fuera del camino del retiro | R11
 - Proceso de peticiones → Lista vigente: la lista nueva, completa | archivo local | fuera del camino del retiro; reemplaza a la anterior al terminar | R11
 - Proceso de copia y reporte → Base del saldo: operaciones de la libreta desde la última copiada o reportada | JDBC | asíncrona respecto a la jugada | R4, R17
@@ -326,7 +326,7 @@ Ninguna flecha síncrona donde una restricción dice que nadie espera: las cuatr
 
 **Contenedor elegido y por qué (el que más reglas tiene):** el proceso de peticiones, y dentro de él el módulo de saldo e integraciones: es el que más reglas tiene (R5, R6, R7, R8, R13, R14 y R19) y el único con un estilo deducido en el eje de código, la hexagonal con una capa anticorrupción por proveedor. El módulo de cuenta y cumplimiento queda sin dibujar: no tiene estilo impuesto.
 
-**Dónde está en la entrega:** presentación HTML, pestaña "5 · C4", nivel 3. Fuente Mermaid: `bloque-4/10-revision.md` §10.1 (el nivel 3 de `bloque-4/05-modelo-c4.md` §5 con `LecturaDeLibreta` de §14 y las etiquetas de H32). Límite: recuadro punteado del módulo de saldo e integraciones; afuera, los proveedores, los otros dos módulos y los dos almacenes. Los recuadros internos son los anillos: adaptadores de entrada, núcleo (aplicación y dominio) y adaptadores de salida; el recuadro sombreado del núcleo es lo que no importa el framework, JDBC ni protocolos. Línea continua: llamada; línea punteada "implementa": del adaptador al puerto, en el sentido de la dependencia del código.
+**Dónde está en la entrega:** presentación HTML, pestaña "5 · C4", nivel 3. Límite: recuadro punteado del módulo de saldo e integraciones; afuera, los proveedores, los otros dos módulos y los dos almacenes. Los recuadros internos son los anillos: adaptadores de entrada, núcleo (aplicación y dominio) y adaptadores de salida; el recuadro sombreado del núcleo es lo que no importa el framework, JDBC ni protocolos. Línea continua: llamada; línea punteada "implementa": del adaptador al puerto, en el sentido de la dependencia del código.
 
 **Componentes (nombre | responsabilidad | capa, anillo o módulo al que pertenece):**
 - Piezas de proveedor (5) [Capa anticorrupción] | traducen el protocolo de su proveedor a la petición común (proveedor, jugador, identificador, tipo, monto y resultado de la verificación) y verifican la firma con el esquema y la clave de ese proveedor; un proveedor nuevo es 1 pieza nueva [S11] | adaptador de entrada (capa anticorrupción) | R7, R8, R9
@@ -374,7 +374,7 @@ Ninguna flecha síncrona donde una restricción dice que nadie espera: las cuatr
 
 **Escenario que recorre (E… y su medida de la respuesta):** E2 (ESC-02), caída del servidor de saldo en pleno pico. Medida: 0 operaciones confirmadas perdidas, verificado por la conciliación operador–proveedores posterior al evento; 0 saldos negativos; juego y saldo restablecidos en ≤ 15 min; 100 % de las jugadas incompletas con su resultado visible al reconectarse; aviso a Coljuegos en ≤ 30 min; a los 5 min del restablecimiento, las operaciones de saldo vuelven a p99 ≤ 250 ms. Entorno: sábado de quincena a las 21:30, en el pico de diseño; 12.000 jugadores simultáneos, ~3.000 operaciones de saldo por segundo [S6], confirmadas a los proveedores con p99 ≤ 250 ms [S14]; una ronda de *crash* en curso con 2.400 apuestas registradas. Se recorre en dos partes: el abono de la ronda de *crash* en el pico (parte 1) y la misma operación con el estímulo de ESC-02, el servidor que atiende deja de responder con la operación en curso (parte 2).
 
-**Dónde está en la entrega:** presentación HTML, pestaña "6 · Dinámico", en dos partes. Fuente Mermaid de la parte 1: `bloque-4/10-revision.md` §10.2 (con los pasos 9, 13 y 14 de `bloque-4/06-diagrama-dinamico.md` §11); de la parte 2: `bloque-4/06-diagrama-dinamico.md` §2.2. Notación: `->>` es un mensaje que espera la respuesta; `-->>`, esa respuesta; `-)`, un mensaje que no espera; `-x`, un mensaje que no llega a su destino. Los participantes son cajas del nivel 2; la base del saldo se abre en el servidor que atiende y las dos réplicas.
+**Dónde está en la entrega:** presentación HTML, pestaña "6 · Dinámico", en dos partes. Notación: `->>` es un mensaje que espera la respuesta; `-->>`, esa respuesta; `-)`, un mensaje que no espera; `-x`, un mensaje que no llega a su destino. Los participantes son cajas del nivel 2; la base del saldo se abre en el servidor que atiende y las dos réplicas.
 
 **Pasos, en orden (origen → destino: mensaje | síncrono o asíncrono):**
 
@@ -414,7 +414,7 @@ Parte 2, cae el servidor que atiende con la operación en curso:
 
 Lo que ESC-02 mide y esta secuencia no recorre: el aviso a los jugadores, el registro del incidente y el aviso a Coljuegos en ≤ 30 min [S22] no son mensajes de la operación de saldo; los hace el personal de operación sobre el incidente.
 
-**Dónde se cumple o se arriesga la medida de la respuesta en esta secuencia:** se cumple en los pasos 4 a 7 de la parte 1, que ponen el 97 % de los ~43 ms de 250 ms; la espera de la réplica cuesta ~1 ms. El tiempo, paso por paso: verificar la firma, 0,045 ms [F36]; llamada dentro del proceso, < 0,1 ms; interpretar, admitir y armar la respuesta, ~1 ms [S33]; el paso indivisible en la base, saturada (cota), < 40 ms [F34]; la inserción del identificador, ≤ 1 ms [S41]; la espera de la grabación en la segunda copia, ~1 ms [S40]; total, 43,1 ms de 250 ms (40 + 1 + 1 + 1 + 0,045 + 0,1 = 43,1). Se arriesga en cuatro puntos: (a) sin réplica disponible la base confirmaría con una sola copia, y por eso se activa el modo estricto (H26); (b) si la aplicación cancela la espera de la réplica, el reenvío vería como confirmada una operación no copiada (H27, R20); (c) la elección toma ≈ 28 s, con ~2 s de holgura frente a los 30 s supuestos [S52][S40]; (d) el drenaje de los reenvíos toma ~52 s, dentro de los 5 min.
+**Dónde se cumple o se arriesga la medida de la respuesta en esta secuencia:** se cumple en los pasos 4 a 7 de la parte 1, que ponen el 97 % de los ~43 ms de 250 ms; la espera de la réplica cuesta ~1 ms. El tiempo, paso por paso: verificar la firma, 0,045 ms [F36]; llamada dentro del proceso, < 0,1 ms; interpretar, admitir y armar la respuesta, ~1 ms [S33]; el paso indivisible en la base, saturada (cota), < 40 ms [F34]; la inserción del identificador, ≤ 1 ms [S41]; la espera de la grabación en la segunda copia, ~1 ms [S40]; total, 43,1 ms de 250 ms (40 + 1 + 1 + 1 + 0,045 + 0,1 = 43,1). Se arriesga en cuatro puntos: (a) sin réplica disponible la base confirmaría con una sola copia, y por eso se activa el modo estricto; (b) si la aplicación cancela la espera de la réplica, el reenvío vería como confirmada una operación no copiada (R20); (c) la elección toma ≈ 28 s, con ~2 s de holgura frente a los 30 s supuestos [S52][S40]; (d) el drenaje de los reenvíos toma ~52 s, dentro de los 5 min.
 
 ---
 
@@ -449,7 +449,7 @@ casino-andino/
 │   │       │   └── LibretaEnPostgres.java    # transacción explícita (RES-19); nunca cancela la espera (RES-20)
 │   │       └── archivo/
 │   │           └── RechazosEnArchivo.java    # una línea por rechazo (RES-10)
-│   ├── cuenta/                           # módulo cuenta y cumplimiento · sin estilo impuesto (fase 3, §7)
+│   ├── cuenta/                           # módulo cuenta y cumplimiento · sin estilo impuesto
 │   │   ├── ApiDeCuenta.java
 │   │   ├── package-info.java             # @ApplicationModule: solo puede depender de saldo
 │   │   ├── registro/                     # consulta al proveedor de listas al registrarse (ADR-01)
@@ -462,7 +462,7 @@ casino-andino/
 │   │   ├── package-info.java             # @ApplicationModule: solo puede depender de saldo
 │   │   ├── alterno/                      # envío al sistema alterno y su acuse
 │   │   ├── inspeccion/                   # XML de Coljuegos y su acuse
-│   │   └── pendientes/                   # lo que falla siempre (§6.4)
+│   │   └── pendientes/                   # lo que falla siempre
 │   └── alertas/                          # proceso de alertas (RES-10)
 │       └── package-info.java             # @ApplicationModule: solo puede depender de saldo
 ├── src/main/resources/
@@ -549,7 +549,7 @@ Cada uno de los 11 componentes del nivel 3 tiene su carpeta o archivo, y no hay 
   - Gana: 0 abonos duplicados sin saga, también con los ~90.000 reenvíos de un cambio de servidor [F24]; un tope que es un tope, con un solo conteo de la tasa hacia la base (R13); un proveedor nuevo es 1 pieza nueva y 0 cambios en la interfaz del saldo [S11]; un interesado nuevo en lo que pasó es un consumidor más de la libreta, con su posición, y el saldo no se entera; ninguna pieza nueva para la guardia de 4 [S51]: ni intermediario, ni segunda base, ni otro despliegue.
   - Paga: todo sale junto y espera el laboratorio, de 2 a 4 semanas [S10]; un interesado nuevo exige desplegar el monolito, y ese despliegue pasa por el laboratorio; la frontera entre módulos la sostienen dos pruebas en cada integración y los roles de la base, no la red; los módulos del proceso de peticiones comparten su fallo: un fallo de cuenta y cumplimiento puede tumbar el proceso que atiende el saldo, y se acepta porque el requisito más bajo, 99,5 %, se cumple junto al más alto, 99,9 % [S13].
   - Se cede a conciencia: las reglas de alerta, que no son críticas, esperan el laboratorio; se pierden las líneas de rechazos que no estaban en disco si cae el servidor; la copia y el reporte van detrás de la transacción abierta más vieja (R21): milisegundos con operaciones de ~43 ms.
-  - No resuelve: el límite de escritura sigue siendo el de un servidor, ~10.000/s, de 7.000 a 14.000 [S47]; X1, que la responde ADR-05 con admisión hasta 6.500/s [S48] y prioridad de los abonos; la pérdida del sitio completo, que ADR-02 ya dejaba sin resolver; el riesgo de H27 cuando falla el proceso de la base y no la aplicación (R20 cubre lo que la aplicación controla).
+  - No resuelve: el límite de escritura sigue siendo el de un servidor, ~10.000/s, de 7.000 a 14.000 [S47]; X1, que la responde ADR-05 con admisión hasta 6.500/s [S48] y prioridad de los abonos; la pérdida del sitio completo, que ADR-02 ya dejaba sin resolver; una espera de la réplica cancelada porque falla el proceso de la base y no la aplicación, que dejaría visible una operación sin copiar [F47] (R20 cubre lo que la aplicación controla).
 - Umbral para separar más (cifra medible): si el pico sostenido que el negocio decide atender supera el 75 % del límite medido de la base (~7.500 operaciones de saldo/s con el límite de diseño), separamos el saldo, con sus integraciones y su registro de identificadores, de cuenta y cumplimiento, y repartimos la base del saldo por cuenta. Es la condición de revisión (a) de ADR-02, corregida. Otras dos condiciones de revisión, hacia el mismo lado: (b) ritmo: más de ~13 cambios al año que deban pasar por el laboratorio (52 semanas ÷ 4 [S10]); hoy son de 4 a 6: 1 o 2 proveedores [S11] y 3 o 4 cambios del reglamento al año [F13][F14][F15]; lleva a basada en servicios, no a microservicios. (c) Modelo de la asincronía: más de 2 consumidores de la libreta (S36 solo descontó las dos lecturas de fondo de hoy, la copia y el reporte), o 1 consumidor fuera del despliegue; se evalúa un intermediario.
 - Umbral para volver a juntar (cifra medible): si ya se separó, volvemos a juntar el saldo con cuenta y cumplimiento en una base cuando el pico sostenido baje del 65 % del límite medido de una base (6.500 operaciones de saldo/s con el límite de diseño) [S48], donde una base vuelve a atender la ráfaga (6.500 × 4/3 ≈ 8.667/s < 10.000). Los 10 puntos entre 65 % y 75 % evitan ir y venir con cada temporada. Los dos umbrales son proporciones del límite medido: con el pesimista (7.000/s) son 5.250 y 4.550/s; se miden con la prueba de capacidad de ADR-05.
 
@@ -574,20 +574,20 @@ Cada uno de los 11 componentes del nivel 3 tiene su carpeta o archivo, y no hay 
 "ADR-02 dice que la caída del servidor que atiende se detecta con una señal de vida de 150 a 300 ms. Con la base que eligieron, la caída se declara en ~25 s y la elección completa toma ≈ 28 s. ¿El modelo no contradice a su propio ADR?"
 
 **Nuestra respuesta:**
-Contradice el mecanismo, no la medida. La señal de vida de TAC-02 no se cumple tal cual: con la tecnología elegida, la caída la declara el vencimiento de un candado de 20 s, no la señal de vida. Lo dejamos escrito en una nota fechada en ADR-02, sin reescribirlo. Lo que ADR-02 promete es la medida de ESC-02, y esa se cumple: el servidor de aplicación vuelve a atender en ≤ 30 s [S40] y no se pierde ninguna operación confirmada, porque la base no promueve a un servidor que no tenga la libreta completa [F47]. La alternativa, otra base con detección más rápida, dejaba sin fuente todo el sizing, que descansa en la prueba de referencia de esta base [F34][F35].
+Contradice el mecanismo, no la medida. La señal de vida de TAC-02 no se cumple tal cual: con la tecnología elegida, la caída la declara el vencimiento de un candado de 20 s, no la señal de vida. Lo dejamos escrito en una nota del Bloque 4 en ADR-02, sin reescribirlo. Lo que ADR-02 promete es la medida de ESC-02, y esa se cumple: el servidor de aplicación vuelve a atender en ≤ 30 s [S40] y no se pierde ninguna operación confirmada, porque la base no promueve a un servidor que no tenga la libreta completa [F47]. La alternativa, otra base con detección más rápida, dejaba sin fuente todo el sizing, que descansa en la prueba de referencia de esta base [F34][F35].
 
 **Qué cifra o evidencia la respalda:**
 - 20 s del candado + 5 s de la siguiente vuelta + ~3 s de promoción y conexión ≈ 28 s ≤ 30 s [S52][S40]: quedan ~2 s de margen.
 - Las ~90.000 operaciones que se revierten o reenvían en un cambio de servidor [F24] se calcularon con 30 s, así que no cambian.
 - Aunque la elección tardara el doble, 60 s, quedarían 180.000 operaciones sin respuesta (3.000/s × 60 s); con 4 envíos cada una [S46] son 720.000, que drenan en 720.000 ÷ 6.900 ≈ 104 s, por debajo de los 300 s que ESC-02 da para volver a p99 ≤ 250 ms.
-- Dónde está: `bloque-4/05-modelo-c4.md` §1.4, la nota de ADR-02 en `bloque-3/06-adrs.md` §10 y el riesgo R19 de `bloque-4/10-revision.md` §5.
+- Dónde está: el tiempo de elección en la pestaña "5 · C4" y la nota de ADR-02 en la pestaña "9 · ADR-06" de la presentación.
 
 ---
 
 ## 16. Lo que el equipo reconoce
 
 **La decisión de estilo de la que menos estamos seguros, y por qué:**
-Poner cuenta y cumplimiento en el mismo proceso que el saldo. Los dos módulos comparten el fallo: un error que tumbe el proceso de peticiones en el módulo de cuenta deja sin atender también la operación de saldo (riesgo R15 de `bloque-4/10-revision.md` §5). La única defensa es que no hay un incidente ni una cifra que pida separarlos: el requisito más bajo, 99,5 %, se cumple junto al más alto, 99,9 % [S13], y cuenta y cumplimiento mueve ≈ 0,17 operaciones/s. Si apareciera esa cifra, la regla 3 de `bloque-4/07-codigo-datos-comunicacion.md` §4.2 (retiros y depósitos sin transacción entre módulos) permite separar la base de cuenta sin rehacer el código. Lo cedemos a conciencia y está en el "Paga" de ADR-06.
+Poner cuenta y cumplimiento en el mismo proceso que el saldo. Los dos módulos comparten el fallo: un error que tumbe el proceso de peticiones en el módulo de cuenta deja sin atender también la operación de saldo. La única defensa es que no hay un incidente ni una cifra que pida separarlos: el requisito más bajo, 99,5 %, se cumple junto al más alto, 99,9 % [S13], y cuenta y cumplimiento mueve ≈ 0,17 operaciones/s. Si apareciera esa cifra, la regla de que retiros y depósitos no abren una transacción entre módulos (sección 10) permite separar la base de cuenta sin rehacer el código. Lo cedemos a conciencia y está en el "Paga" de ADR-06.
 
 Números débiles que se reconocen: S52 (los ~3 s de promoción y conexión, sin fuente; de ellos dependen los ~2 s de margen), S53 (los 3 intentos, tomados de un caso de clase), S36 (el límite de la base, que viene del Bloque 3) y el desbalance de la carga en X1, sin cifra.
 
@@ -603,7 +603,7 @@ Números débiles que se reconocen: S52 (los ~3 s de promoción y conexión, sin
 - [x] Si hay asincronía, explicamos cómo no perder ni duplicar.
 - [x] El ADR de estilo tiene umbrales en las dos direcciones.
 
-Matiz del primer punto: R1 a R14 vienen de ADR-01 a ADR-05 y sus tácticas; R15 a R17 vienen del reglamento, R18 y R19 del framework y R20 y R21 de la tecnología; cada una dice su origen (riesgo R20 de `bloque-4/10-revision.md` §5).
+Matiz del primer punto: R1 a R14 vienen de ADR-01 a ADR-05 y sus tácticas; R15 a R17 vienen del reglamento, R18 y R19 del framework y R20 y R21 de la tecnología; cada una dice su origen (sección 2).
 
 ---
 
@@ -615,5 +615,5 @@ Matiz del primer punto: R1 a R14 vienen de ADR-01 a ADR-05 y sus tácticas; R15 
 - ADR-02 (sección 1) dice que la caída se detecta con una señal de vida de 150 a 300 ms (TAC-02); con la base elegida (secciones 9 y 15) la caída se declara en ~25 s y la elección completa toma ≈ 28 s.
 - El Contexto de ADR-06 no lista R12, R18 ni R19, que también sostienen su Decision (la reconsulta en su propio proceso, las pruebas de frontera y la transacción en el adaptador).
 - La sección 7 dibuja como cuatro contenedores cuatro procesos de una misma imagen y un mismo despliegue; el material dice "si se despliega junto, es un solo contenedor".
-- Cuatro relaciones del nivel 1 no citan ADR ni restricción (jugador → Casino Andino, lanzamiento de juego, confirmación de la pasarela y personal de operación → Casino Andino); en el nivel 2 tampoco las citan jugador → proceso de peticiones ni las dos relaciones de H33.
+- Cuatro relaciones del nivel 1 no citan ADR ni restricción (jugador → Casino Andino, lanzamiento de juego, confirmación de la pasarela y personal de operación → Casino Andino); en el nivel 2 tampoco las citan jugador → proceso de peticiones ni el lanzamiento de juego ni la confirmación de la pasarela.
 - La sección 7 dice que las marcas de listas las escribe la reconsulta; la sección 10 dice que las escribe el módulo de cuenta en el proceso de peticiones y en el de reconsulta, y el nivel 2 no dibuja esa escritura desde el proceso de peticiones.

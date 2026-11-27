@@ -34,6 +34,7 @@ Proyecto final de Arquitectura de Software (ITM, Equipo 8). Desarrolla de forma 
 | 9 | [Extensión y décima parte](./bloque-4/09-extension-y-decima-parte.md) | Qué cambia con X1 y qué se quita con la décima parte de la carga |
 | 10 | [Revisión integral](./bloque-4/10-revision.md) | Autoevaluación, hallazgos H26 a H38 y riesgos; prevalece sobre las fases |
 | 11 | [Integración](./bloque-4/11-integracion.md) | El punto débil, lo que el equipo reconoce y lo que se integró en la entrega |
+| 12 | [Limpieza de la entrega](./bloque-4/12-limpieza-de-la-entrega.md) | La entrega sin referencias internas, y dónde vive lo que se quitó |
 | — | [Plantilla de la entrega](./bloque-4/plantilla-entrega.md) | El resumen en texto plano que lee el docente, transcrito de las fases |
 
 ## Índice del Bloque 3 · Tácticas y sizing
