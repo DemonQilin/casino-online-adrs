@@ -292,3 +292,16 @@ La fase 4 (estilo deducido y alternativa descartada) puede arrancar.
 
 **Archivos tocados:** `bloque-4/03-matriz-y-retrato.md` (esta sección), `bloque-4/02-arqueologia.md` §10 y `bloque-4/05-modelo-c4.md` §2 y §8.
 
+---
+
+## 13. Cambio posterior al punto de control (27 de noviembre de 2026)
+
+**Qué cambia.** La matriz recibe la fila de RES-20 (`bloque-4/02-arqueologia.md` §11), nacida en `bloque-4/06-diagrama-dinamico.md` §5.2. El texto aprobado de esta fase no se toca.
+
+| RES | Atributo | Táctica u origen | Restricción que impone | Estilo que empuja | Eje |
+|-----|----------|------------------|------------------------|-------------------|-----|
+| RES-20 | Fiabilidad | Tecnología: confirmación visible tras cancelar la espera | La aplicación no cancela la espera de la confirmación en 2 de 3 | **Hexagonal**: la regla vive en el adaptador de salida, y el núcleo no sabe que existe | Código |
+
+**Lectura.** No cambia el estilo de ningún eje, la combinación de la fase 4 ni el retrato (§6). En la lectura por eje (§4), RES-20 se suma a las filas que empujan hexagonal en el saldo.
+
+**Archivos tocados:** `bloque-4/03-matriz-y-retrato.md` (esta sección), `bloque-4/02-arqueologia.md` §11, `bloque-4/05-modelo-c4.md` §13 y `bloque-4/06-diagrama-dinamico.md` §5 y §9.

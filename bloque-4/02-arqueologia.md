@@ -327,3 +327,19 @@ La fase 3 (matriz y retrato) puede arrancar.
 
 **Archivos tocados:** `bloque-4/02-arqueologia.md` (esta sección), `bloque-4/03-matriz-y-retrato.md` §12 y `bloque-4/05-modelo-c4.md` §2 y §8.
 
+---
+
+## 11. Cambio posterior al punto de control (27 de noviembre de 2026)
+
+**Qué cambia.** Entra una restricción nueva, de origen "tecnología". Nace en `bloque-4/06-diagrama-dinamico.md` §5.2 (hallazgo H2), al recorrer la operación de saldo con la caída del servidor que atiende; el equipo la aprobó en el punto de control de esa fase. El texto aprobado de esta fase no se toca.
+
+**RES-20**
+- Viene de: tecnología (`bloque-4/05-modelo-c4.md` §1.2, base del saldo). La base hace visible una transacción cuya espera de la réplica se cancela, sin que esté copiada [F47].
+- Restricción: Como construimos sobre una base que hace visible una confirmación cuya espera de la réplica se cancela, nuestro sistema **ya no puede** cancelar desde la aplicación la espera de la confirmación, ni por un vencimiento propio ni porque el proveedor dejó de esperar: **siempre debe** dejar que la confirmación termine o que el servidor caiga.
+- Eje que afecta: código.
+
+**Resumen por eje, actualizado** (§2.1 y §10): código pasa a RES-06, RES-07, RES-08, RES-14, RES-18, RES-19 y RES-20; los demás ejes no cambian. Total: 7 + 3 + 7 + 3 = 20 restricciones por eje principal.
+
+**Correspondencia con la plantilla** (§6): RES-20 → R20.
+
+**Archivos tocados:** `bloque-4/02-arqueologia.md` (esta sección), `bloque-4/03-matriz-y-retrato.md` §13, `bloque-4/05-modelo-c4.md` §13 y `bloque-4/06-diagrama-dinamico.md` §5 y §9.

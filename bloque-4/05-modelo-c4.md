@@ -522,3 +522,18 @@ Borrador de los campos de las secciones 6 a 8, para transcribir en la fase 11. L
 | 5 | Validación | **Validados** los tres niveles (§3 a §5), las restricciones RES-18 y RES-19 (§2), el hallazgo de §1.4 y las notas en las fases 2 y 3 (§8), ya agregadas | — | — |
 
 La fase 6 (diagrama dinámico) puede arrancar.
+
+---
+
+## 13. Cambio posterior al punto de control (27 de noviembre de 2026)
+
+**Qué cambia.** Al recorrer la operación de saldo en el diagrama dinámico (`bloque-4/06-diagrama-dinamico.md` §5), se leyó la sección "Synchronous mode" de F47 y salieron dos reglas sobre la confirmación en 2 de 3. El equipo las aprobó en el punto de control de esa fase. El texto aprobado de esta fase no se toca; estas son las adiciones.
+
+| Dónde | Qué se agrega | Por qué |
+|-------|---------------|---------|
+| §1.2, fila "Elección del servidor que atiende" | `synchronous_mode_strict` activado: sin réplica disponible, la base deja de confirmar en lugar de confirmar con una sola copia | Sin el modo estricto, "primary server will still accept writes, but does not guarantee their replication" [F47]; eso rompe RES-01 (hallazgo H1) |
+| §5.1, componente "Libreta en PostgreSQL" | Restricción RES-20: el adaptador no cancela la espera de la confirmación, ni por un vencimiento propio ni porque el proveedor dejó de esperar | Una espera cancelada deja la transacción visible sin copiar y "may be lost in case of standby promotion" [F47] (hallazgo H2) |
+
+**Lectura.** Ninguna de las dos cambia contenedores, componentes ni flechas de los niveles 1 a 3. Son configuración de la base y una regla del adaptador de salida, que ya existían en el modelo.
+
+**Archivos tocados:** `bloque-4/05-modelo-c4.md` (esta sección), `bloque-4/02-arqueologia.md` §11, `bloque-4/03-matriz-y-retrato.md` §13 y `bloque-4/06-diagrama-dinamico.md` §5 y §9.
