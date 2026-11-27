@@ -478,7 +478,7 @@ umbral            10.000 ÷ (4/3) = 7.500/s   (75 % del límite de diseño)</pre
       <p class="note" style="margin-top:10px">Una sola base, como pide RES-05. Las dos piezas en archivo no son una segunda base: no guardan saldo ni nada que deba cambiar en el mismo paso que el saldo. El rechazo va a un archivo y no a la base porque cada petición falsa costaría una escritura en el componente que se satura primero, a ~10.000 operaciones/s [F34][S36].</p>
       <h3 style="margin:24px 0 12px">Las 17 relaciones</h3>
       <div class="tblwrap"><table id="l2rTbl" class="xwide"></table></div>
-      <p class="note" style="margin-top:10px"><b>Ninguna flecha síncrona donde una restricción dice que nadie espera.</b> Las cuatro reglas de aviso (RES-04, RES-10, RES-12, RES-17) quedan en flechas asíncronas, y las dos de pregunta y espera (RES-01, RES-15) en síncronas. El lanzamiento de juego y la confirmación de la pasarela no tienen ADR, como en el nivel 1.</p>
+      <p class="note" style="margin-top:10px"><b>Ninguna flecha síncrona donde una restricción dice que nadie espera.</b> Las cuatro reglas de aviso (RES-04, RES-10, RES-12, RES-17) quedan en flechas asíncronas, y las dos de pregunta y espera (RES-01, RES-15) en síncronas. El lanzamiento de juego y la confirmación de la pasarela no tienen ADR, como en el nivel 1. "Personal del operador" reúne a las tres personas del nivel 1 (oficial de cumplimiento, equipo de seguridad y personal de operación): las tres entran por el mismo panel, y la alerta del proceso de alertas va al equipo de seguridad.</p>
       <h3 style="margin:24px 0 12px">Lo que no se dibuja y por qué</h3>
       <div class="tblwrap"><table id="l2noTbl" class="wide"></table></div>
     </div>
@@ -1127,7 +1127,7 @@ const L2A = [
 ];
 const L2R = [
   ['Proveedores → Proceso de peticiones','Descuento, abono o reversión, firmados','HTTPS, protocolo de cada proveedor','<b>Síncrona</b>: el proveedor espera la respuesta, hasta ~3 s [S14]','RES-01, RES-07, RES-08, RES-09'],
-  ['Proceso de peticiones → Base del saldo','Operación, identificador y saldo en un paso; el evento de la libreta','JDBC, con los 3 servidores y destino primario [F49]','<b>Síncrona</b>: responde cuando 2 de 3 tienen la operación en disco','RES-01, RES-02, RES-03, RES-05'],
+  ['Proceso de peticiones → Base del saldo','Operación, identificador y saldo en un paso; el evento de la libreta; las cuentas, los retiros y las marcas del módulo de cuenta','JDBC, con los 3 servidores y destino primario [F49]','<b>Síncrona</b>: responde cuando 2 de 3 tienen la operación en disco','RES-01, RES-02, RES-03, RES-05'],
   ['Proceso de peticiones → Registro de rechazos','Evento de rechazo (origen, motivo, momento)','Escritura en archivo local','La respuesta al proveedor <b>no espera</b> a la alerta','RES-10'],
   ['Jugador → Proceso de peticiones','Páginas de registro, depósito, retiro y saldo','HTTPS','Síncrona','—'],
   ['Personal del operador → Proceso de peticiones','Panel: retiros retenidos, alertas de listas, cuentas','HTTPS','Síncrona','ADR-01'],
@@ -1522,7 +1522,7 @@ const REV = [
   ['Admisión hasta el 65 % del límite y prioridad de abonos','ADR-05; RES-13, RES-14','X1 supera el límite de la base','<b>No</b>: X1 a la décima parte son 1.500/s, el 15 % del límite. El tope nunca se alcanza','Simplificar','Se conservan el conteo y la prioridad en el código, que no cuestan operación; se devuelven el segundo servidor y la pausa. La prueba de capacidad se mantiene: es la que mide el límite de los servidores menores'],
   ['Segundo servidor de aplicación en X1','ADR-05; corrección 2 del Bloque 3','Rechazar 8.500/s no cabe en un servidor','<b>No</b>: en X1 a la décima parte un servidor queda en 0,105','Devolver','Se quita; ahorra ~USD 12.000 al año [F41]'],
   ['Pausa de la reconsulta durante X1','ADR-05; extensión X1 del Bloque 3','Quitarle 100/s a una base ya cargada','<b>No</b>: la base queda en 0,15','Devolver','La reconsulta corre también durante el evento'],
-  ['Servidores de 16 núcleos y 128 GB','S32','Uno de 4 núcleos quedaba por debajo de la ráfaga y la prueba F34 midió ese tamaño','<b>No</b>: la ráfaga es de 400/s con un margen de 33','Simplificar','Servidores menores, con el límite medido por la prueba de capacidad de ADR-05: se pierde F34 como fuente y se mide el sistema propio'],
+  ['Servidores de 16 núcleos y 128 GB','S32','Uno de 4 núcleos quedaba por debajo de la ráfaga y la prueba F34 midió ese tamaño','<b>No</b>: la ráfaga es de 400/s, con un margen de 25 (33 sobre el pico de 300/s)','Simplificar','Servidores menores, con el límite medido por la prueba de capacidad de ADR-05: se pierde F34 como fuente y se mide el sistema propio'],
   ['Reconsulta a 50 cuentas/s, en su propio proceso','ADR-01; RES-12','Que no tome la capacidad libre de la base: sin el ritmo, la base llegaba a ~1,0','<b>Sí</b>: sin ritmo, la reconsulta sigue tomando toda la capacidad libre, sea cual sea el tamaño. Solo cambia el tiempo: ~12 min','Conservar','El ritmo se puede subir si la lista nueva tiene que terminar antes: hoy no hay una cifra que lo pida'],
   ['Lista vigente en la memoria del servidor de aplicación','ADR-01; RES-11','El retiro no consulta al proveedor de listas; evaluación en ≤ 10 ms [S42]','<b>Sí</b>: la lista no depende de los jugadores','Conservar','—'],
   ['Copia y reporte en su propio proceso, desde la libreta','ADR-02; RES-04, RES-17, RES-21','Ninguna jugada espera al alterno; la inspección sin huecos','<b>Sí</b>: el reglamento no depende del tamaño','Conservar','—'],
@@ -1541,7 +1541,7 @@ const KEEP = [
 
 /* ---------- 11 · Punto débil ---------- */
 const AUTO = [
-  ['Cada restricción viene de un ADR o táctica de la entrega 3','✔ con matiz','RES-01 a RES-14 vienen de ADR-01 a ADR-05 y sus tácticas. RES-15 a RES-17 vienen del reglamento, RES-18 y RES-19 del framework, y RES-20 y RES-21 de la tecnología. Cada una dice su origen (pestaña 2)'],
+  ['Cada restricción viene de un ADR o táctica de la entrega 3','Sin marcar','RES-01 a RES-14 vienen de ADR-01 a ADR-05 y sus tácticas, pero RES-15 a RES-21 no. RES-15 a RES-17 vienen del reglamento, RES-18 y RES-19 del framework, y RES-20 y RES-21 de la tecnología. Cada una dice su origen (pestaña 2)'],
   ['Cada frase del retrato tiene una presión detrás, o decimos que no la tiene','✔','Pestaña 3: tres frases con sus RES-NN y cifras, y dos partes sin presión'],
   ['El estilo se deduce de la matriz; no lo escogimos antes','✔','Ningún estilo aparece en las pestañas 1 y 2; la pestaña 4 lee cada eje de la matriz'],
   ['Descartamos el estilo tentador con una cifra o restricción, y dimos el umbral para elegirlo','✔','Pestaña 4: seis motivos con su cifra y el umbral de ~7.500/s, 75 % del límite medido'],
@@ -1720,7 +1720,7 @@ $('#revCount').textContent = `${REV.length} decisiones · ${cnt('Conservar')} co
 $('#keep').innerHTML = li(KEEP);
 
 /* 11 */
-T('#autoTbl', ['Punto del autochequeo','¿Se cumple?','Evidencia'], AUTO, r => `<tr><td>${r[0]}</td><td class="nowrap"><span class="ok">${r[1]}</span></td><td>${r[2]}</td></tr>`);
+T('#autoTbl', ['Punto del autochequeo','¿Se cumple?','Evidencia'], AUTO, r => `<tr><td>${r[0]}</td><td class="nowrap"><span class="${r[1].startsWith('✔') ? 'ok' : 'tag ochre'}">${r[1]}</span></td><td>${r[2]}</td></tr>`);
 $('#s15why').innerHTML = '<b>Criterio para elegirla:</b> ' + S15.why;
 $('#s15q').innerHTML = S15.q; $('#s15a').innerHTML = S15.a; $('#s15ev').innerHTML = li(S15.ev);
 $('#s16a').innerHTML = S16.a; $('#s16w').innerHTML = S16.weak; $('#s16auto').innerHTML = S16.auto;

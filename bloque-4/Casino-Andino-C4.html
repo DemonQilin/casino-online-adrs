@@ -288,7 +288,7 @@ L2A: { cols:["Nombre", "Tecnología", "Qué guarda", "Quién escribe"], rows:[
 ] },
 L2R: { cols:["Origen → destino", "Qué cruza", "Cómo", "Síncrona o asíncrona", "ADR o restricción"], rows:[
   ['Proveedores → Proceso de peticiones','Descuento, abono o reversión, firmados','HTTPS, protocolo de cada proveedor','<b>Síncrona</b>: el proveedor espera la respuesta, hasta ~3 s [S14]','RES-01, RES-07, RES-08, RES-09'],
-  ['Proceso de peticiones → Base del saldo','Operación, identificador y saldo en un paso; el evento de la libreta','JDBC, con los 3 servidores y destino primario [F49]','<b>Síncrona</b>: responde cuando 2 de 3 tienen la operación en disco','RES-01, RES-02, RES-03, RES-05'],
+  ['Proceso de peticiones → Base del saldo','Operación, identificador y saldo en un paso; el evento de la libreta; las cuentas, los retiros y las marcas del módulo de cuenta','JDBC, con los 3 servidores y destino primario [F49]','<b>Síncrona</b>: responde cuando 2 de 3 tienen la operación en disco','RES-01, RES-02, RES-03, RES-05'],
   ['Proceso de peticiones → Registro de rechazos','Evento de rechazo (origen, motivo, momento)','Escritura en archivo local','La respuesta al proveedor <b>no espera</b> a la alerta','RES-10'],
   ['Jugador → Proceso de peticiones','Páginas de registro, depósito, retiro y saldo','HTTPS','Síncrona','—'],
   ['Personal del operador → Proceso de peticiones','Panel: retiros retenidos, alertas de listas, cuentas','HTTPS','Síncrona','ADR-01'],

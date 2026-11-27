@@ -25,7 +25,7 @@ Cifras: pérdida cero [S13][F1], p99 ≤ 250 ms [S14], ~3.000 operaciones por se
 - ADR-3 (ADR-03), escenario E3 (ESC-03): Registraremos cada identificador procesado dentro de la misma transacción que cambia el saldo; ante una repetición devolveremos la respuesta guardada y, si llega con datos distintos, la rechazaremos y alertaremos; una pieza por proveedor traducirá su protocolo a una petición común. Tácticas: TAC-04, TAC-05, TAC-06.
 - ADR-4 (ADR-04), escenario E5 (ESC-05): Verificaremos la firma de cada petición en la pieza de su proveedor, con el esquema y la clave de ese proveedor, antes de que llegue al saldo, y agruparemos los rechazos por origen en ventanas de 1 minuto para alertar al equipo de seguridad. Tácticas: TAC-06, TAC-07, TAC-08.
 - ADR-5 (ADR-05), extensión X1, sin escenario propio; Aceptado y vigente: Admitiremos operaciones de saldo hasta el 65 % del límite medido de la base (6.500/s con el de diseño) [S48] y, al llegar al tope, rechazaremos descuentos nuevos y seguiremos aceptando abonos y reversiones; mediremos el límite con una prueba de capacidad antes de operar. Tácticas: Limitar la tasa de eventos y Priorizar eventos, registradas en este bloque como TAC-11 y TAC-12.
-- TAC-06 es una sola táctica que comparten ADR-03 y ADR-04. En los documentos del proyecto los identificadores son ESC-NN, ADR-NN, TAC-NN y RES-NN; en esta plantilla las restricciones se numeran R1 a R21 (RES-01 → R1 … RES-21 → R21).
+- TAC-06 es una sola táctica que comparten ADR-03 y ADR-04. En la presentación los identificadores son ESC-NN, ADR-NN, TAC-NN y RES-NN; en esta plantilla las restricciones se numeran R1 a R21 (RES-01 → R1 … RES-21 → R21).
 
 **Cifras que vienen del sizing:**
 - Carga del pico de la operación crítica: 3.000 operaciones de saldo por segundo (4.000 en la ráfaga), con 12.000 jugadores conectados [S4][S6].
@@ -294,14 +294,14 @@ Un monolito modular, desplegado como una imagen en varios procesos sobre una bas
 - Por qué cuatro procesos y no uno solo de fondo: cada proceso de fondo tiene un fallo que no debe arrastrar a los otros; si la agrupación de alertas falla, "los rechazos y el saldo siguen, sin alerta" (R10), pero la copia al alterno no puede detenerse con ella, porque el alterno es exigencia del reglamento (E1 [F1]). Los cuatro salen de la misma imagen y del mismo despliegue y pasan juntos por el laboratorio (R16). Con el pico normal corren en 1 servidor de aplicación [S30] de 16 núcleos y 128 GB [S32].
 
 **Almacenes de datos (nombre | tecnología | qué guarda | quién escribe):**
-- Base del saldo | PostgreSQL en 3 servidores (es la base que midió la prueba de referencia, con la misma carga tipo TPC-B [F34][F35]); quórum `ANY 1` con `synchronous_commit = on` (la confirmación espera a que al menos una de las dos réplicas tenga el registro en disco: con el servidor que atiende, 2 de 3 [F46]); Patroni y etcd en los mismos servidores (etcd guarda quién atiende con un consenso por mayoría con líder; Patroni no promueve una réplica sin todas las transacciones confirmadas [F40][F47][F48]), con `synchronous_mode_strict` activado (sin réplica disponible, la base deja de confirmar en lugar de confirmar con una sola copia [F47]) | la libreta de operaciones y el registro de identificadores (R2, R5); cuentas, perfiles de riesgo, marcas de listas, depósitos y retiros; posiciones y pendientes de la copia y del reporte | el módulo de saldo escribe la libreta y los identificadores; el de cuenta y cumplimiento, cuentas y retiros; la reconsulta, las marcas; el proceso de copia y reporte, sus posiciones y pendientes. Justifican la caja: ADR-02, ADR-03; R1, R2, R5
+- Base del saldo | PostgreSQL en 3 servidores (es la base que midió la prueba de referencia, con la misma carga tipo TPC-B [F34][F35]); quórum `ANY 1` con `synchronous_commit = on` (la confirmación espera a que al menos una de las dos réplicas tenga el registro en disco: con el servidor que atiende, 2 de 3 [F46]); Patroni y etcd en los mismos servidores (etcd guarda quién atiende con un consenso por mayoría con líder; Patroni no promueve una réplica sin todas las transacciones confirmadas [F40][F47][F48]), con `synchronous_mode_strict` activado (sin réplica disponible, la base deja de confirmar en lugar de confirmar con una sola copia [F47]) | la libreta de operaciones y el registro de identificadores (R2, R5); cuentas, perfiles de riesgo, marcas de listas, depósitos y retiros; posiciones y pendientes de la copia y del reporte | el módulo de saldo escribe la libreta y los identificadores; el de cuenta y cumplimiento, cuentas, retiros y marcas (en el proceso de peticiones y en el de reconsulta); el proceso de copia y reporte, sus posiciones y pendientes. Justifican la caja: ADR-02, ADR-03; R1, R2, R5
 - Lista vigente | archivo en el disco local del servidor de aplicación, cargado en la memoria de los procesos que la usan | la última lista restrictiva completa, ~500 MB [S42] | el proceso de peticiones, al descargar una lista nueva; la leen él y la reconsulta. Justifica la caja: R11
 - Registro de rechazos | archivo de solo agregar en el disco local del servidor de aplicación | un evento por cada petición rechazada por firma (TAC-07) o por repetición con datos distintos (TAC-05) | el proceso de peticiones; lo lee el proceso de alertas. Justifica la caja: R10
 - Una sola base, como pide R5. Las dos piezas en archivo no son una segunda base: no guardan saldo ni nada que deba cambiar en el mismo paso que el saldo.
 
 **Relaciones (origen → destino: qué cruza, cómo, síncrona o asíncrona | ADR o restricción):**
 - Proveedores de juego → Proceso de peticiones: descuento, abono o reversión, firmados | HTTPS, protocolo de cada proveedor | síncrona: el proveedor espera la respuesta, hasta ~3 s [S14] | R1, R7, R8, R9
-- Proceso de peticiones → Base del saldo: operación, identificador y saldo en un paso; el evento de la libreta | JDBC, con los 3 servidores y destino primario (el controlador prueba los servidores en orden y solo se queda con el que acepta escrituras [F49]) | síncrona: responde cuando 2 de 3 tienen la operación en disco | R1, R2, R3, R5
+- Proceso de peticiones → Base del saldo: operación, identificador y saldo en un paso; el evento de la libreta; las cuentas, los retiros y las marcas del módulo de cuenta | JDBC, con los 3 servidores y destino primario (el controlador prueba los servidores en orden y solo se queda con el que acepta escrituras [F49]) | síncrona: responde cuando 2 de 3 tienen la operación en disco | R1, R2, R3, R5
 - Proceso de peticiones → Registro de rechazos: evento de rechazo (origen, motivo, momento) | escritura en archivo local | la respuesta al proveedor no espera a la alerta | R10
 - Jugador → Proceso de peticiones: páginas de registro, depósito, retiro y saldo | HTTPS | síncrona | —
 - Personal del operador → Proceso de peticiones: panel: retiros retenidos, alertas de listas, cuentas | HTTPS | síncrona | ADR-01
@@ -317,6 +317,8 @@ Un monolito modular, desplegado como una imagen en varios procesos sobre una bas
 - Proceso de reconsulta → Base del saldo: lectura de cuentas y marca de cada una, 50 por segundo [S42] | JDBC | asíncrona respecto a la llegada de la lista | R12
 - Proceso de alertas → Registro de rechazos: rechazos nuevos desde el último leído | lectura del archivo | asíncrona | R10
 - Proceso de alertas → Personal del operador: alerta por origen, en ≤ 1 min [S43] | correo electrónico | asíncrona | R10
+
+En el nivel 2, "Personal del operador" reúne a las tres personas del nivel 1 (oficial de cumplimiento, equipo de seguridad y personal de operación): las tres entran por el mismo panel, y la alerta del proceso de alertas va al equipo de seguridad.
 
 Ninguna flecha síncrona donde una restricción dice que nadie espera: las cuatro reglas de aviso (R4, R10, R12, R17) quedan en flechas asíncronas, y las dos de pregunta y espera (R1, R15) en síncronas.
 
@@ -563,8 +565,14 @@ Cada uno de los 11 componentes del nivel 3 tiene su carpeta o archivo, y no hay 
 - Qué separarían o agregarían primero, y por qué esa parte: Agregaríamos primero un segundo servidor de aplicación con el mismo proceso de peticiones, que paga el costo de rechazar a tiempo y reparte el tope en 3.250/s por proceso (R13). Si el negocio decidiera atender los 15.000/s, lo primero que separaríamos es la base del saldo, repartida por cuenta en 3 grupos (15.000 ÷ 6.500 = 2,3), con su registro de identificadores, apartada de cuenta y cumplimiento. Esa parte, porque es el siguiente cuello y la única con una cifra que la desborda; cuenta y cumplimiento mueve ≈ 0,17/s. Repartir cuentas, no servicios.
 
 **Con la décima parte de la carga o de los usuarios:**
-- Qué quitarían o simplificarían: Quitaríamos el segundo servidor de aplicación de X1 (un servidor queda en 0,105) y la pausa de la reconsulta. Simplificaríamos el tamaño de los servidores (la ráfaga baja a 400/s, con margen de 33), midiendo el límite con la prueba de capacidad, y la admisión, que queda en el código pero ya no se alcanza (X1 a la décima parte son 1.500/s, el 15 % del límite).
+- Qué quitarían o simplificarían: Quitaríamos el segundo servidor de aplicación de X1 (un servidor queda en 0,105) y la pausa de la reconsulta. Simplificaríamos el tamaño de los servidores (el pico baja a 300/s y la ráfaga a 400/s, con márgenes de 33 y 25: 10.000 ÷ 300 y 10.000 ÷ 400), midiendo el límite con la prueba de capacidad, y la admisión, que queda en el código pero ya no se alcanza (X1 a la décima parte son 1.500/s, el 15 % del límite).
 - Qué conservarían aunque la carga baje, y por qué: Los 2 de 3 en disco y el identificador en la misma transacción (R1, R5), porque un abono perdido o duplicado es dinero a cualquier tasa; el alterno, la inspección sin huecos y el fallo cerrado (R4, R15, R17), porque son reglamento; la capa anticorrupción por proveedor y la firma (R7, R8), porque los 5 proveedores y los ataques no bajan con los jugadores; los cuatro procesos, porque se separaron por fallo y no por carga; y los módulos con su API y sus pruebas, que no cuestan operación. El estilo no compró plataforma, así que casi no hay nada que devolver.
+
+---
+
+## 14. Profundización (solo posgrado)
+
+No aplica: la entrega es de pregrado.
 
 ---
 
@@ -592,7 +600,7 @@ Poner cuenta y cumplimiento en el mismo proceso que el saldo. Los dos módulos c
 Números débiles que se reconocen: S52 (los ~3 s de promoción y conexión, sin fuente; de ellos dependen los ~2 s de margen), S53 (los 3 intentos, tomados de un caso de clase), S36 (el límite de la base, que viene del Bloque 3) y el desbalance de la carga en X1, sin cifra.
 
 **Autochequeo del equipo (marque lo que se cumple):**
-- [x] Cada restricción viene de un ADR o táctica de la entrega 3.
+- [ ] Cada restricción viene de un ADR o táctica de la entrega 3.
 - [x] Cada frase del retrato tiene una presión detrás, o decimos que no la tiene.
 - [x] El estilo se deduce de la matriz; no lo escogimos antes.
 - [x] Descartamos el estilo tentador con una cifra o restricción, y dimos el umbral para elegirlo.
@@ -603,17 +611,15 @@ Números débiles que se reconocen: S52 (los ~3 s de promoción y conexión, sin
 - [x] Si hay asincronía, explicamos cómo no perder ni duplicar.
 - [x] El ADR de estilo tiene umbrales en las dos direcciones.
 
-Matiz del primer punto: R1 a R14 vienen de ADR-01 a ADR-05 y sus tácticas; R15 a R17 vienen del reglamento, R18 y R19 del framework y R20 y R21 de la tecnología; cada una dice su origen (sección 2).
+Por qué el primer punto queda sin marcar: R1 a R14 vienen de ADR-01 a ADR-05 y sus tácticas, pero R15 a R21 no. R15 a R17 vienen del reglamento, R18 y R19 del framework y R20 y R21 de la tecnología. Cada una declara su origen en la sección 2.
 
 ---
 
 ## 17. Inconsistencias detectadas por la IA (solo la IA diligencia; no corrija lo anterior)
 
-- R15 a R21 no vienen de un ADR o táctica de la entrega 3 (R15 a R17, del reglamento; R18 y R19, del framework; R20 y R21, de la tecnología), aunque la sección 2 pide "Viene de: ADR-…, táctica T…" y el primer punto del autochequeo está marcado.
+- R15 a R21 no vienen de un ADR o táctica de la entrega 3 (R15 a R17, del reglamento; R18 y R19, del framework; R20 y R21, de la tecnología), aunque la sección 2 pide "Viene de: ADR-…, táctica T…"; por eso el primer punto del autochequeo queda sin marcar.
 - El monolito modular de la sección 5 no aparece con ese nombre en ninguna línea de la matriz de la sección 3; se deduce de R2, R5 y R13 juntas.
 - ADR-06 no tiene escenario: su Contexto reúne cifras y restricciones, no es un escenario copiado.
 - ADR-02 (sección 1) dice que la caída se detecta con una señal de vida de 150 a 300 ms (TAC-02); con la base elegida (secciones 9 y 15) la caída se declara en ~25 s y la elección completa toma ≈ 28 s.
 - El Contexto de ADR-06 no lista R12, R18 ni R19, que también sostienen su Decision (la reconsulta en su propio proceso, las pruebas de frontera y la transacción en el adaptador).
-- La sección 7 dibuja como cuatro contenedores cuatro procesos de una misma imagen y un mismo despliegue; el material dice "si se despliega junto, es un solo contenedor".
 - Cuatro relaciones del nivel 1 no citan ADR ni restricción (jugador → Casino Andino, lanzamiento de juego, confirmación de la pasarela y personal de operación → Casino Andino); en el nivel 2 tampoco las citan jugador → proceso de peticiones ni el lanzamiento de juego ni la confirmación de la pasarela.
-- La sección 7 dice que las marcas de listas las escribe la reconsulta; la sección 10 dice que las escribe el módulo de cuenta en el proceso de peticiones y en el de reconsulta, y el nivel 2 no dibuja esa escritura desde el proceso de peticiones.

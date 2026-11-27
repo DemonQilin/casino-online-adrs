@@ -36,6 +36,7 @@ Proyecto final de Arquitectura de Software (ITM, Equipo 8). Desarrolla de forma 
 | 11 | [Integración](./bloque-4/11-integracion.md) | El punto débil, lo que el equipo reconoce y lo que se integró en la entrega |
 | 12 | [Limpieza de la entrega](./bloque-4/12-limpieza-de-la-entrega.md) | La entrega sin referencias internas, y dónde vive lo que se quitó |
 | 13 | [Visor C4](./bloque-4/13-visor-c4.md) | Los cinco diagramas sacados de la presentación a un visor a pantalla completa |
+| 14 | [Revisión de la plantilla](./bloque-4/14-revision-de-la-plantilla.md) | Una cita, una cifra, un dato y el autochequeo corregidos antes de la entrega |
 | — | [Plantilla de la entrega](./bloque-4/plantilla-entrega.md) | El resumen en texto plano que lee el docente, transcrito de las fases |
 
 ## Índice del Bloque 3 · Tácticas y sizing
