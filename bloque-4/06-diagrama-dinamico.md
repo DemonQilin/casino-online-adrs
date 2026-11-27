@@ -357,3 +357,28 @@ La fase 7 (código, datos y comunicación) puede arrancar.
 ## 10. Dibujo de los diagramas
 
 Los dos diagramas se dibujaron con mermaid-cli el 27 de noviembre de 2026, sin errores, en `sequenceDiagram` (no hizo falta pasar a `flowchart`, como en la fase 5). En el primer dibujo de la parte 2, las notas de la elección, del reenvío y de las dos ramas quedaban cortadas por los bordes; se partieron en líneas y se extendieron sobre dos participantes. La numeración de `autonumber` es la de las tablas de §2.3 y §2.4.
+
+---
+
+## 11. Cambio posterior al punto de control (27 de noviembre de 2026)
+
+**Qué cambia.** La fase 7 le puso sus garantías a la copia y al reporte (`bloque-4/07-codigo-datos-comunicacion.md` §5.1 y §6), y el equipo aprobó dos cambios sobre los pasos 9 a 13 de la parte 1. El texto aprobado de esta fase no se toca; estas son las adiciones.
+
+| Paso | Antes (§2.3) | Ahora | Por qué |
+|------|--------------|-------|---------|
+| 9 | Libreta desde la última posición copiada y reportada | Libreta desde la última posición, **solo de transacciones terminadas** y en el orden de la transacción que escribió | Leer por número deja huecos con transacciones concurrentes (hallazgo H3, RES-21) |
+| 13 | Proceso de copia y reporte → Sistema de inspección: **No** espera (`-)`) | **Espera el proceso de reporte**, para avanzar su posición; **no la jugada** (`->>`) | Sin acuse, el reporte no sabe si dejó un hueco, y RES-17 no admite huecos (fase 7, decisión 4) |
+| 14 (nuevo) | — | Sistema de inspección → Proceso de copia y reporte: acuse de recibo. Es la respuesta de 13 | Igual que el paso 12 del alterno |
+
+**Líneas que cambian en el Mermaid de la parte 1** (§2.1). La presentación dibuja la parte 1 con ellas:
+
+```mermaid
+    C->>B: Libreta desde la última posición, solo transacciones terminadas (RES-21) [JDBC]
+    %% …pasos 10 a 12 sin cambio…
+    C->>I: Transacciones confirmadas [XML de Coljuegos]
+    I-->>C: Acuse de recibo
+```
+
+**Lectura.** El camino de la respuesta no cambia (pasos 1 a 8, ~43 ms de 250 ms), y la nota del recuadro gris sigue siendo verdad: nadie en el camino de la respuesta espera la copia ni el reporte (RES-04, RES-17). El párrafo "Lo que no hay en la secuencia, a propósito" de §2.3 dejaba las garantías y la inspección para la fase 7; ya están allí (§5.1 y §6.4).
+
+**Archivos tocados:** `bloque-4/06-diagrama-dinamico.md` (esta sección), `bloque-4/02-arqueologia.md` §12, `bloque-4/03-matriz-y-retrato.md` §14, `bloque-4/05-modelo-c4.md` §14 y `bloque-4/07-codigo-datos-comunicacion.md` §5.1 y §11.

@@ -343,3 +343,20 @@ La fase 3 (matriz y retrato) puede arrancar.
 **Correspondencia con la plantilla** (§6): RES-20 → R20.
 
 **Archivos tocados:** `bloque-4/02-arqueologia.md` (esta sección), `bloque-4/03-matriz-y-retrato.md` §13, `bloque-4/05-modelo-c4.md` §13 y `bloque-4/06-diagrama-dinamico.md` §5 y §9.
+
+---
+
+## 12. Cambio posterior al punto de control (27 de noviembre de 2026)
+
+**Qué cambia.** Entra una restricción nueva, de origen "tecnología". Nace en `bloque-4/07-codigo-datos-comunicacion.md` §6.3 (hallazgo H3), al ponerle sus garantías a la copia y al reporte que leen la libreta; el equipo la aprobó en el punto de control de esa fase. El texto aprobado de esta fase no se toca.
+
+**RES-21**
+- Viene de: tecnología (`bloque-4/05-modelo-c4.md` §1.2, base del saldo). La base numera cada operación de la libreta dentro de su transacción, y las transacciones concurrentes no se confirman en el orden de esos números [F52].
+- Restricción: Como construimos sobre una base que numera cada operación de la libreta antes de confirmarla, y las transacciones concurrentes no se confirman en el orden de esos números, nuestro sistema **ya no puede** avanzar la posición de la copia o del reporte por ese número: **siempre debe** leer solo las operaciones de transacciones que ya terminaron y avanzar en el orden de la transacción que las escribió.
+- Eje que afecta: comunicación. También toca datos: cada operación de la libreta guarda la transacción que la escribió.
+
+**Resumen por eje, actualizado** (§2.1, §10 y §11): comunicación pasa a RES-01, RES-04, RES-09, RES-10, RES-11, RES-15, RES-17 y RES-21; datos suma RES-21 entre las que también tocan el eje; los demás ejes no cambian. Total: 7 + 3 + 8 + 3 = 21 restricciones por eje principal.
+
+**Correspondencia con la plantilla** (§6): RES-21 → R21.
+
+**Archivos tocados:** `bloque-4/02-arqueologia.md` (esta sección), `bloque-4/03-matriz-y-retrato.md` §14, `bloque-4/05-modelo-c4.md` §14, `bloque-4/06-diagrama-dinamico.md` §11 y `bloque-4/07-codigo-datos-comunicacion.md` §6.3 y §11.

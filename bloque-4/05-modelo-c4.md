@@ -537,3 +537,39 @@ La fase 6 (diagrama dinámico) puede arrancar.
 **Lectura.** Ninguna de las dos cambia contenedores, componentes ni flechas de los niveles 1 a 3. Son configuración de la base y una regla del adaptador de salida, que ya existían en el modelo.
 
 **Archivos tocados:** `bloque-4/05-modelo-c4.md` (esta sección), `bloque-4/02-arqueologia.md` §11, `bloque-4/03-matriz-y-retrato.md` §13 y `bloque-4/06-diagrama-dinamico.md` §5 y §9.
+
+---
+
+## 14. Cambio posterior al punto de control (27 de noviembre de 2026)
+
+**Qué cambia.** Al poner las carpetas y las garantías de la copia (`bloque-4/07-codigo-datos-comunicacion.md` §3.2), quedó claro que el nivel 2 dice que el proceso de copia lee la libreta ("Libreta desde su posición [JDBC]"), pero el nivel 3 no dice por qué código. La regla 4 de §5.3 dice "ningún módulo toca la libreta". El equipo aprobó que la copia lea **por la API de saldo**, con un puerto de salida nuevo. El texto aprobado de esta fase no se toca; estas son las adiciones.
+
+**Componente nuevo del nivel 3** (se suma a §5.1):
+
+| Componente | Responsabilidad | Anillo o módulo | Restricción |
+|------------|-----------------|-----------------|-------------|
+| LecturaDeLibreta | Contrato para leer las operaciones confirmadas desde una posición, solo de transacciones ya terminadas y en el orden de la transacción que las escribió. Lo implementa "Libreta en PostgreSQL" | Puerto de salida | RES-04, RES-17, RES-21 |
+
+**Relaciones nuevas** (se suman a §5.2):
+
+| Origen → destino | Qué cruza |
+|------------------|-----------|
+| Módulo de copia y reporte → API de saldo → LecturaDeLibreta | Las operaciones terminadas desde la posición de la copia o del reporte |
+| Libreta en PostgreSQL → LecturaDeLibreta | Lo implementa (la flecha va del adaptador al puerto) |
+
+**Por qué la lectura no pasa por la admisión.** RES-13 cuenta las operaciones de saldo que llegan a la base; una lectura no es una operación de saldo. Su costo ya está en el límite: S36 descontó "las lecturas de fondo".
+
+**Líneas que se agregan al Mermaid del nivel 3** (§5). La presentación dibuja el nivel 3 con ellas:
+
+```mermaid
+  copia["<b>Módulo de copia y reporte</b><br/>[Otro módulo · proceso de copia y reporte]<br/>Copia al alterno y reporte a la inspección"]:::otro
+  %% dentro del subgrafo "aplicacion":
+        puertoLectura["<b>LecturaDeLibreta</b><br/>[Puerto de salida]<br/>Operaciones terminadas desde una posición<br/>RES-04, RES-21"]:::comp
+  copia -->|"Operaciones desde su posición"| api
+  api -->|"Lectura por posición"| puertoLectura
+  jdbc -. implementa .-> puertoLectura
+```
+
+**Lectura.** No cambian contenedores ni flechas del nivel 2: el código corre en el proceso de copia y lee la misma base. La regla de dependencias de §5.3 se cumple sin excepción: la copia solo usa la API de saldo, y la regla la verifica `verify()` de Spring Modulith (fase 7, §2.1).
+
+**Archivos tocados:** `bloque-4/05-modelo-c4.md` (esta sección), `bloque-4/02-arqueologia.md` §12, `bloque-4/03-matriz-y-retrato.md` §14, `bloque-4/06-diagrama-dinamico.md` §11 y `bloque-4/07-codigo-datos-comunicacion.md` §1.2 y §11.

@@ -305,3 +305,19 @@ La fase 4 (estilo deducido y alternativa descartada) puede arrancar.
 **Lectura.** No cambia el estilo de ningún eje, la combinación de la fase 4 ni el retrato (§6). En la lectura por eje (§4), RES-20 se suma a las filas que empujan hexagonal en el saldo.
 
 **Archivos tocados:** `bloque-4/03-matriz-y-retrato.md` (esta sección), `bloque-4/02-arqueologia.md` §11, `bloque-4/05-modelo-c4.md` §13 y `bloque-4/06-diagrama-dinamico.md` §5 y §9.
+
+---
+
+## 14. Cambio posterior al punto de control (27 de noviembre de 2026)
+
+**Qué cambia.** La matriz recibe la fila de RES-21 (`bloque-4/02-arqueologia.md` §12), nacida en `bloque-4/07-codigo-datos-comunicacion.md` §6.3. El texto aprobado de esta fase no se toca.
+
+| RES | Atributo | Táctica u origen | Restricción que impone | Estilo que empuja | Eje |
+|-----|----------|------------------|------------------------|-------------------|-----|
+| RES-21 | Fiabilidad | Tecnología: números de la libreta que se confirman fuera de orden | La copia y el reporte leen solo transacciones terminadas y avanzan en el orden de la transacción que escribió | **Orientada a eventos, modelo log**: cada consumidor con su posición sobre un registro de solo agregar | Comunicación |
+
+**Lectura.** No cambia el estilo de ningún eje, la combinación de la fase 4 ni el retrato (§6). En la lectura por eje (§4), RES-21 se suma a "Orientada a eventos fuera del camino" (RES-04, RES-10).
+
+**La dirección que RES-17 dejaba abierta.** La lectura por eje (§4) dejó RES-17 en "Outbox o lectura de la libreta, dirección abierta". La fase 7 (§6.2) la cerró: **lectura de la libreta**. El outbox agregaría una escritura y una marca por operación en el siguiente cuello, mientras que leer la libreta ya está pagado en el límite de la base (S36). La inspección queda como aviso respecto a la jugada, y el proceso de reporte espera el acuse del capturador para avanzar (fase 7, §5.1), que es lo que §7 pedía confirmar.
+
+**Archivos tocados:** `bloque-4/03-matriz-y-retrato.md` (esta sección), `bloque-4/02-arqueologia.md` §12, `bloque-4/05-modelo-c4.md` §14, `bloque-4/06-diagrama-dinamico.md` §11 y `bloque-4/07-codigo-datos-comunicacion.md` §6.3 y §11.
