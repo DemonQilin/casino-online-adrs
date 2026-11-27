@@ -5,8 +5,8 @@ nivel: pregrado
 caso: proyecto final (pregrado)
 nombre_del_sistema: Casino Andino
 formato_de_entrega: widget
-herramienta_de_diagramas: Mermaid
-enlace_o_archivo_de_la_entrega: Casino Andino.html (presentación HTML autocontenida)
+herramienta_de_diagramas: SVG propio en un visor HTML, con el contenido de los diagramas Mermaid del equipo
+enlace_o_archivo_de_la_entrega: Casino-Andino-Bloque-4.html (presentación HTML autocontenida) y Casino-Andino-C4.html (visor de los diagramas C4 a pantalla completa)
 ---
 
 # Entrega Bloque 4: estilos y modelado (texto plano)
@@ -249,7 +249,7 @@ Un monolito modular, desplegado como una imagen en varios procesos sobre una bas
 
 ## 6. C4 nivel 1: contexto
 
-**Dónde está en la entrega:** presentación HTML, pestaña "5 · C4", nivel 1. Límite: la caja "Casino Andino" [Sistema de software] es el sistema ("Cuentas, saldo, pagos y cumplimiento de un casino online con juegos de terceros"); todo lo demás es persona o sistema externo. Leyenda: línea continua, interacción que espera la respuesta; línea punteada, interacción que no espera.
+**Dónde está en la entrega:** visor C4 (`Casino-Andino-C4.html`), vista "Nivel 1 · Contexto"; se abre desde la pestaña "5 · C4" de la presentación. Límite: la caja "Casino Andino" [Sistema de software] es el sistema ("Cuentas, saldo, pagos y cumplimiento de un casino online con juegos de terceros"); todo lo demás es persona o sistema externo. Leyenda: línea continua, interacción que espera la respuesta; línea punteada, interacción que no espera.
 
 **Personas (nombre y qué hacen):**
 - Jugador [Persona]: se registra, deposita, juega y retira desde el navegador del computador o del celular.
@@ -284,7 +284,7 @@ Un monolito modular, desplegado como una imagen en varios procesos sobre una bas
 
 ## 7. C4 nivel 2: contenedores
 
-**Dónde está en la entrega:** presentación HTML, pestaña "5 · C4", nivel 2. Límite: recuadro punteado "Casino Andino · [Sistema de software]"; adentro, los cuatro procesos y los tres almacenes; afuera, personas y sistemas externos. Leyenda: rectángulo, contenedor; cilindro, almacén; entre corchetes, la tecnología; línea continua, espera la respuesta; línea punteada, no espera.
+**Dónde está en la entrega:** visor C4 (`Casino-Andino-C4.html`), vista "Nivel 2 · Contenedores"; se abre desde la pestaña "5 · C4" de la presentación. Límite: recuadro punteado "Casino Andino · [Sistema de software]"; adentro, los cuatro procesos y los tres almacenes; afuera, personas y sistemas externos. Leyenda: rectángulo, contenedor; cilindro, almacén; entre corchetes, la tecnología; línea continua, espera la respuesta; línea punteada, no espera.
 
 **Contenedores (nombre | tipo | tecnología | qué hace | ADR o restricción que lo justifica):**
 - Proceso de peticiones | aplicación (proceso del servidor) | Java 21 · Spring Boot · Spring Modulith (Spring Modulith toma cada paquete directo del paquete principal como un módulo y su `verify()` rechaza ciclos entre módulos y cualquier referencia a un paquete interno de otro módulo [F50]; el lenguaje y el framework, por criterio propio) | atiende las operaciones de saldo de los proveedores, las páginas del jugador y el panel del operador; contiene los módulos saldo e integraciones y cuenta y cumplimiento, la admisión y la lista vigente en memoria | ADR-01 a ADR-05; R2, R5, R11, R13 (un solo despliegue, un conteo)
@@ -326,7 +326,7 @@ Ninguna flecha síncrona donde una restricción dice que nadie espera: las cuatr
 
 **Contenedor elegido y por qué (el que más reglas tiene):** el proceso de peticiones, y dentro de él el módulo de saldo e integraciones: es el que más reglas tiene (R5, R6, R7, R8, R13, R14 y R19) y el único con un estilo deducido en el eje de código, la hexagonal con una capa anticorrupción por proveedor. El módulo de cuenta y cumplimiento queda sin dibujar: no tiene estilo impuesto.
 
-**Dónde está en la entrega:** presentación HTML, pestaña "5 · C4", nivel 3. Límite: recuadro punteado del módulo de saldo e integraciones; afuera, los proveedores, los otros dos módulos y los dos almacenes. Los recuadros internos son los anillos: adaptadores de entrada, núcleo (aplicación y dominio) y adaptadores de salida; el recuadro sombreado del núcleo es lo que no importa el framework, JDBC ni protocolos. Línea continua: llamada; línea punteada "implementa": del adaptador al puerto, en el sentido de la dependencia del código.
+**Dónde está en la entrega:** visor C4 (`Casino-Andino-C4.html`), vista "Nivel 3 · Componentes"; se abre desde la pestaña "5 · C4" de la presentación. Límite: recuadro punteado del módulo de saldo e integraciones; afuera, los proveedores, los otros dos módulos y los dos almacenes. Los recuadros internos son los anillos: adaptadores de entrada, núcleo (aplicación y dominio) y adaptadores de salida; el recuadro sombreado del núcleo es lo que no importa el framework, JDBC ni protocolos. Línea continua: llamada; línea punteada "implementa": del adaptador al puerto, en el sentido de la dependencia del código.
 
 **Componentes (nombre | responsabilidad | capa, anillo o módulo al que pertenece):**
 - Piezas de proveedor (5) [Capa anticorrupción] | traducen el protocolo de su proveedor a la petición común (proveedor, jugador, identificador, tipo, monto y resultado de la verificación) y verifican la firma con el esquema y la clave de ese proveedor; un proveedor nuevo es 1 pieza nueva [S11] | adaptador de entrada (capa anticorrupción) | R7, R8, R9
@@ -374,7 +374,7 @@ Ninguna flecha síncrona donde una restricción dice que nadie espera: las cuatr
 
 **Escenario que recorre (E… y su medida de la respuesta):** E2 (ESC-02), caída del servidor de saldo en pleno pico. Medida: 0 operaciones confirmadas perdidas, verificado por la conciliación operador–proveedores posterior al evento; 0 saldos negativos; juego y saldo restablecidos en ≤ 15 min; 100 % de las jugadas incompletas con su resultado visible al reconectarse; aviso a Coljuegos en ≤ 30 min; a los 5 min del restablecimiento, las operaciones de saldo vuelven a p99 ≤ 250 ms. Entorno: sábado de quincena a las 21:30, en el pico de diseño; 12.000 jugadores simultáneos, ~3.000 operaciones de saldo por segundo [S6], confirmadas a los proveedores con p99 ≤ 250 ms [S14]; una ronda de *crash* en curso con 2.400 apuestas registradas. Se recorre en dos partes: el abono de la ronda de *crash* en el pico (parte 1) y la misma operación con el estímulo de ESC-02, el servidor que atiende deja de responder con la operación en curso (parte 2).
 
-**Dónde está en la entrega:** presentación HTML, pestaña "6 · Dinámico", en dos partes. Notación: `->>` es un mensaje que espera la respuesta; `-->>`, esa respuesta; `-)`, un mensaje que no espera; `-x`, un mensaje que no llega a su destino. Los participantes son cajas del nivel 2; la base del saldo se abre en el servidor que atiende y las dos réplicas.
+**Dónde está en la entrega:** visor C4 (`Casino-Andino-C4.html`), vistas "Dinámico · Parte 1" y "Dinámico · Parte 2"; se abren desde la pestaña "6 · Dinámico" de la presentación, que trae las tablas de pasos. Notación: línea continua con punta llena, un mensaje que espera la respuesta; punteada, esa respuesta; punta abierta, un mensaje que no espera; X, un mensaje que no llega a su destino. Cada paso lleva su número en un círculo. Los participantes son cajas del nivel 2; la base del saldo se abre en el servidor que atiende y las dos réplicas.
 
 **Pasos, en orden (origen → destino: mensaje | síncrono o asíncrono):**
 

@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casino Andino · Modelo C4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('ca-c4-theme'); } catch (_) {}
+  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+:root {
+  --bg:#F1EEE6; --dot:rgba(36,39,44,.17); --surface:#FBFAF6; --surface2:#ECE8DC; --ink:#24272C; --muted:#5E636A; --line:#D3CDBE;
+  --edge:#3A3F47; --pill:#FBFAF6; --pill-line:#D8D2C4; --boundary:#5E636A; --core:rgba(17,104,189,.06);
+  --accent:#1168BD; --shadow:0 1px 0 rgba(20,30,45,.08), 0 10px 24px -14px rgba(10,30,60,.45);
+  --c-persona:#08427B; --c-persona-line:#052E56;
+  --c-sistema:#1168BD; --c-sistema-line:#0B4884;
+  --c-cont:#438DD5; --c-cont-line:#2F6FAD;
+  --c-comp:#85BBF0; --c-comp-line:#5D8FC4; --c-comp-ink:#0B2A4A;
+  --c-otro:#B9D5F0; --c-otro-line:#7FA9D3;
+  --c-ext:#8A8A8A; --c-ext-line:#6B6B6B;
+  --ring:#B4AC9C; --life:#9A968C; --z-blue:rgba(17,104,189,.08); --z-gray:rgba(90,90,90,.08); --z-coral:rgba(214,96,62,.11); --note:#F7EED7; --note-line:#DCCB9F;
+  --sans:'IBM Plex Sans', system-ui, sans-serif; --mono:'IBM Plex Mono', ui-monospace, monospace; --display:'Barlow Condensed', 'IBM Plex Sans', sans-serif;
+}
+[data-theme="dark"] {
+  --bg:#15171A; --dot:rgba(233,230,223,.11); --surface:#1E2125; --surface2:#272B30; --ink:#E9E6DF; --muted:#A9ADB3; --line:#363B42;
+  --edge:#C4C8CE; --pill:#1E2125; --pill-line:#3A4047; --boundary:#9AA0A8; --core:rgba(133,187,240,.07);
+  --accent:#85BBF0; --shadow:0 1px 0 rgba(0,0,0,.4), 0 12px 26px -14px rgba(0,0,0,.8);
+  --c-persona:#0E4F92; --c-persona-line:#3D78B8;
+  --c-sistema:#1A72C9; --c-sistema-line:#4B92D8;
+  --c-cont:#3F86CC; --c-cont-line:#6AA4DC;
+  --c-comp:#85BBF0; --c-comp-line:#A9D0F5;
+  --c-otro:#B9D5F0; --c-otro-line:#D3E5F6;
+  --c-ext:#7A7D82; --c-ext-line:#9A9DA2;
+  --ring:#4B5159; --life:#5D636B; --z-blue:rgba(133,187,240,.08); --z-gray:rgba(200,200,200,.06); --z-coral:rgba(240,149,122,.10); --note:#2F2818; --note-line:#5C4C26;
+}
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; }
+body { background:var(--bg); color:var(--ink); font:15px/1.4 var(--sans); overflow:hidden; display:flex; flex-direction:column; }
+button { font:inherit; color:inherit; }
+
+/* ---------- barra superior ---------- */
+.bar { flex:none; display:flex; align-items:center; gap:22px; padding:0 18px; height:54px; background:var(--surface); border-bottom:1px solid var(--line); position:relative; z-index:5; }
+.brand { display:flex; align-items:baseline; gap:10px; white-space:nowrap; }
+.brand b { font:700 23px/1 var(--display); letter-spacing:.01em; }
+.brand span { font:500 12px/1 var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+.views { display:flex; gap:4px; background:var(--surface2); padding:4px; border-radius:10px; }
+.views button { border:0; background:none; padding:6px 12px; border-radius:7px; cursor:pointer; font-size:13.5px; font-weight:500; color:var(--muted); white-space:nowrap; }
+.views button kbd { font:500 10.5px var(--mono); opacity:.6; margin-right:6px; }
+.views button[aria-selected="true"] { background:var(--surface); color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.12); }
+.tools { margin-left:auto; display:flex; gap:8px; align-items:center; }
+.tbtn { border:1px solid var(--line); background:var(--surface); border-radius:8px; height:34px; min-width:34px; padding:0 10px; display:inline-flex; align-items:center; justify-content:center; gap:7px; cursor:pointer; font-size:13px; color:var(--ink); text-decoration:none; }
+.tbtn:hover { border-color:var(--muted); }
+.tbtn svg { width:16px; height:16px; }
+
+/* ---------- escenario ---------- */
+#stage { flex:1; position:relative; overflow:hidden; cursor:grab; background-image:radial-gradient(var(--dot) 1.1px, transparent 1.4px); }
+#stage.drag { cursor:grabbing; }
+#world { position:absolute; left:0; top:0; transform-origin:0 0; }
+#world.anim { transition:transform .25s ease; }
+#world > svg { position:absolute; left:0; top:0; overflow:visible; pointer-events:none; }
+
+.vtitle { position:absolute; pointer-events:none; }
+.vtitle .k { font:500 13px/1 var(--mono); text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+.vtitle h1 { margin:8px 0 0; font:700 40px/1.02 var(--display); letter-spacing:.005em; }
+
+/* límites */
+.boundary { position:absolute; border:2px dashed var(--boundary); border-radius:16px; pointer-events:none; }
+.boundary > span { position:absolute; left:16px; bottom:10px; font:600 14px/1.2 var(--sans); color:var(--muted); }
+.boundary > span i { font:500 12.5px var(--mono); font-style:normal; }
+.boundary.core { background:var(--core); border-style:solid; border-width:1.5px; }
+
+/* cajas */
+.node { position:absolute; z-index:1; border-radius:12px; padding:12px 22px; color:#fff; text-align:center; display:flex; flex-direction:column; justify-content:center; gap:3px; cursor:pointer; box-shadow:var(--shadow); border:1.5px solid transparent; transition:opacity .18s, transform .18s; }
+.node .ico { position:absolute; left:7px; top:6px; width:13px; height:13px; opacity:.7; }
+.node .nm { font:600 18px/1.2 var(--sans); }
+.node .tg { font:400 13.5px/1.3 var(--mono); opacity:.9; }
+.node .ds { font:400 14.5px/1.35 var(--sans); opacity:.95; margin-top:3px; }
+.node .rf { font:500 13px/1.3 var(--mono); opacity:.85; margin-top:3px; }
+.k-persona { background:var(--c-persona); border-color:var(--c-persona-line); padding-top:12px; border-radius:20px; }
+.k-persona .head { position:absolute; left:50%; top:-30px; width:42px; height:42px; margin-left:-21px; border-radius:50%; background:var(--c-persona); border:1.5px solid var(--c-persona-line); }
+.k-sistema { background:var(--c-sistema); border-color:var(--c-sistema-line); }
+.k-cont { background:var(--c-cont); border-color:var(--c-cont-line); }
+.k-comp { background:var(--c-comp); border-color:var(--c-comp-line); color:var(--c-comp-ink); }
+.k-otro { background:var(--c-otro); border-color:var(--c-otro-line); color:var(--c-comp-ink); }
+.k-ext { background:var(--c-ext); border-color:var(--c-ext-line); }
+.k-db { background:none; box-shadow:none; border:0; padding:30px 14px 16px; }
+.k-db > svg.cyl { position:absolute; inset:0; width:100%; height:100%; overflow:visible; z-index:-1; filter:drop-shadow(0 8px 10px rgba(10,30,60,.22)); }
+.k-db > svg.cyl .body { fill:var(--c-cont); stroke:var(--c-cont-line); stroke-width:1.5; }
+.k-db > svg.cyl .lid { fill:none; stroke:rgba(255,255,255,.55); stroke-width:1.5; }
+.node.sel { outline:3px solid var(--accent); outline-offset:4px; }
+
+/* flechas */
+.edge path.l { fill:none; stroke:var(--edge); stroke-width:1.8; }
+.edge.async path.l { stroke-dasharray:7 6; }
+.edge path.hit { fill:none; stroke:transparent; stroke-width:16; pointer-events:stroke; cursor:pointer; }
+.edge { transition:opacity .18s; }
+.edge.sel path.l { stroke:var(--accent); stroke-width:2.6; }
+marker path { fill:var(--edge); }
+.elabel { position:absolute; z-index:2; transform:translate(-50%, -50%); background:var(--pill); border:1px solid var(--pill-line); border-radius:7px; padding:4px 9px 5px; text-align:center; cursor:pointer; transition:opacity .18s; box-shadow:0 1px 0 rgba(0,0,0,.04); }
+.elabel { white-space:nowrap; }
+.elabel.wrap { white-space:normal; }
+.elabel .a { display:block; font:500 14px/1.28 var(--sans); color:var(--ink); }
+.elabel .b { display:block; font:400 12.5px/1.3 var(--mono); color:var(--muted); margin-top:1px; }
+.elabel.sel { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
+
+/* lente */
+#world.lens .node:not(.on), #world.lens .edge:not(.on), #world.lens .elabel:not(.on) { opacity:.16; }
+
+/* leyenda, zoom y panel */
+.legend { position:absolute; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 16px; display:grid; gap:9px; font-size:15px; box-shadow:var(--shadow); cursor:auto; }
+.legend .t { font:600 12px var(--mono); text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+.legend .it { display:flex; align-items:center; gap:10px; white-space:nowrap; }
+.legend .sw { width:26px; height:16px; border-radius:4px; display:inline-block; flex:none; }
+.legend svg { display:block; flex:none; }
+.zoom { display:flex; gap:2px; align-items:center; border:1px solid var(--line); border-radius:8px; height:34px; padding:0 3px; }
+.zoom button { border:0; background:none; height:28px; min-width:28px; border-radius:6px; cursor:pointer; font-size:16px; }
+.zoom button:hover { background:var(--surface2); }
+.zoom .pct { font:500 12px var(--mono); min-width:46px; text-align:center; color:var(--muted); }
+.zoom .fit { font-size:13px; padding:0 8px; }
+
+.panel { position:absolute; top:0; right:0; bottom:0; width:420px; z-index:4; background:var(--surface); border-left:1px solid var(--line); box-shadow:-18px 0 40px -28px rgba(0,0,0,.5); transform:translateX(100%); transition:transform .22s ease; overflow:auto; padding:22px 24px 28px; cursor:auto; }
+.panel.open { transform:none; }
+.panel .x { position:absolute; right:14px; top:14px; }
+.panel .k { font:500 11px/1 var(--mono); text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+.panel h2 { font:700 26px/1.05 var(--display); margin:8px 40px 6px 0; }
+.panel .tag { font:400 13px/1.4 var(--mono); color:var(--muted); }
+.panel dl { margin:16px 0 0; display:grid; gap:12px; }
+.panel dt { font:600 11px var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:3px; }
+.panel dd { margin:0; font-size:14.5px; line-height:1.45; }
+.panel code { font:12.5px var(--mono); }
+.panel h3 { font:600 11px var(--mono); text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin:22px 0 8px; padding-top:16px; border-top:1px solid var(--line); }
+.panel ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.panel li button { width:100%; text-align:left; border:1px solid var(--line); background:var(--bg); border-radius:8px; padding:8px 10px; cursor:pointer; font-size:13.5px; line-height:1.35; }
+.panel li button:hover { border-color:var(--accent); }
+.panel li .dir { font:500 11.5px var(--mono); color:var(--muted); display:block; margin-bottom:2px; }
+
+html.present .bar { display:none; }
+.tbtn .short { display:none; }
+@media (max-width:1600px) {
+  .bar { gap:14px; padding:0 12px; }
+  .brand span, .views button kbd { display:none; }
+  .views button { padding:6px 9px; font-size:13px; }
+  .tbtn .lbl { display:none; } .tbtn .short { display:inline; }
+}
+@media (max-width:1340px) { .zoom .fit { display:none; } .brand b { font-size:20px; } }
+
+/* anillos del nivel 3 */
+.boundary.ring { border:1.5px solid var(--ring); border-radius:14px; }
+.boundary.ring > span { font-weight:500; font-size:13.5px; }
+.boundary.core > span { color:var(--ink); }
+
+/* leyenda en fila (dinámico) */
+.legend.row { display:flex; flex-wrap:wrap; gap:9px 20px; align-items:center; }
+.legend .ln { width:40px; flex:none; }
+
+/* diagrama dinámico */
+.lifeline { stroke:var(--life); stroke-width:1.6; stroke-dasharray:3 6; }
+.zone { position:absolute; border-radius:12px; pointer-events:none; }
+.zone.blue { background:var(--z-blue); }
+.zone.gray { background:var(--z-gray); }
+.zone.coral { background:var(--z-coral); }
+.frame { position:absolute; border:1.5px solid var(--boundary); border-radius:10px; pointer-events:none; }
+.frame > .fh { position:absolute; left:-1.5px; top:-1.5px; display:flex; align-items:center; gap:8px; padding:3px 10px 4px; border-radius:10px 0 10px 0; background:var(--boundary); color:var(--bg); font:600 13px var(--mono); }
+.frame > .fh i { font:500 14px var(--sans); font-style:normal; }
+.frame > .else { position:absolute; left:0; right:0; border-top:1.5px dashed var(--boundary); }
+.frame > .else span { position:absolute; left:12px; top:4px; font:500 14px var(--sans); color:var(--muted); }
+.frame > .else span b { font:600 13px var(--mono); margin-right:8px; }
+.seqnote { position:absolute; z-index:1; background:var(--note); border:1px solid var(--note-line); border-radius:8px; padding:7px 12px 8px; font:400 14.5px/1.4 var(--sans); color:var(--ink); text-align:center; box-shadow:0 1px 0 rgba(0,0,0,.05); transition:opacity .18s; }
+.seqnote.click { cursor:pointer; }
+.seqnote.sel { outline:3px solid var(--accent); outline-offset:3px; }
+.mlabel { position:absolute; z-index:1; text-align:center; cursor:pointer; transition:opacity .18s; padding:0 4px; }
+.mlabel .a { display:block; font:500 14.5px/1.3 var(--sans); color:var(--ink); }
+.mlabel .b { display:block; font:400 12.5px/1.3 var(--mono); color:var(--muted); margin-top:1px; }
+.mlabel.sel .a { color:var(--accent); }
+.msg path.l { fill:none; stroke:var(--edge); stroke-width:1.8; }
+.msg.reply path.l { stroke-dasharray:6 5; }
+.msg path.hit { fill:none; stroke:transparent; stroke-width:16; pointer-events:stroke; cursor:pointer; }
+.msg .tip { fill:var(--edge); stroke:var(--edge); stroke-width:1.8; }
+.msg .tip.open { fill:none; }
+.msg.sel path.l, .msg.sel .tip { stroke:var(--accent); }
+.msg.sel .tip:not(.open) { fill:var(--accent); }
+.msg.sel path.l { stroke-width:2.6; }
+.msg { transition:opacity .18s; }
+.num { position:absolute; z-index:2; width:26px; height:26px; margin:-13px 0 0 -13px; border-radius:50%; background:var(--edge); color:var(--bg); font:600 13px/26px var(--mono); text-align:center; pointer-events:none; transition:opacity .18s; }
+.num.sel { background:var(--accent); }
+.node.part { padding:10px 14px; }
+#world.lens .seqnote:not(.on), #world.lens .msg:not(.on), #world.lens .mlabel:not(.on), #world.lens .num:not(.on) { opacity:.16; }
+
+.stepbar { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); z-index:3; display:none; align-items:center; gap:4px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:5px; box-shadow:var(--shadow); }
+.stepbar.on { display:flex; }
+.stepbar button { border:0; background:none; height:30px; border-radius:7px; padding:0 12px; cursor:pointer; font-size:13.5px; }
+.stepbar button:hover { background:var(--surface2); }
+.stepbar .pos { font:500 12.5px var(--mono); color:var(--muted); min-width:110px; text-align:center; }
+html.present .stepbar { opacity:.85; }
+#heads { position:absolute; left:0; top:0; z-index:3; transform-origin:0 0; pointer-events:none; display:none; }
+#heads.on { display:block; }
+#heads::before { content:''; position:absolute; left:-4000px; right:-4000px; top:-20px; bottom:-14px; background:var(--bg); opacity:.94; box-shadow:0 8px 18px -12px rgba(0,0,0,.4); }
+#heads .node { box-shadow:none; }
+.node.part.k-db { padding:28px 14px 14px; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><b>Casino Andino</b><span>Modelo C4</span></div>
+  <nav class="views" role="tablist" aria-label="Vista" id="views"></nav>
+  <div class="tools">
+    <div class="zoom">
+      <button type="button" id="zOut" title="Alejar (-)" aria-label="Alejar">−</button>
+      <span class="pct" id="zPct">100 %</span>
+      <button type="button" id="zIn" title="Acercar (+)" aria-label="Acercar">+</button>
+      <button type="button" class="fit" id="zFit" title="Ajustar a la pantalla (0)">Ajustar</button>
+    </div>
+    <button class="tbtn" type="button" title="Arrastrar: mover · Rueda: zoom (en el dinámico desplaza; Ctrl + rueda: zoom) · Pasar el mouse: lente · Clic: detalle&#10;1 a 5: vista · ← →: pasos del dinámico · 0: ajustar · T: tema · F: presentar · Esc: cerrar el detalle" aria-label="Atajos">?</button>
+    <button class="tbtn" type="button" id="themeBtn" title="Cambiar tema (T)" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
+    <button class="tbtn" type="button" id="presentBtn" title="Modo presentación (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Presentar</span></button>
+    <a class="tbtn" id="backLink" href="Casino-Andino-Bloque-4.html#c4" title="Volver a la presentación">← <span class="lbl">Volver a la presentación</span><span class="short">Presentación</span></a>
+  </div>
+</header>
+<main id="stage" aria-label="Diagrama">
+  <div id="world"></div>
+  <aside class="panel" id="panel" aria-live="polite">
+    <button class="tbtn x" type="button" id="pClose" aria-label="Cerrar detalle">✕</button>
+    <div id="pBody"></div>
+  </aside>
+  <div id="heads" aria-hidden="true"></div>
+  <div class="stepbar" id="stepbar">
+    <button type="button" id="stepPrev" title="Paso anterior (←)">← Anterior</button>
+    <span class="pos" id="stepPos"></span>
+    <button type="button" id="stepNext" title="Paso siguiente (→)">Siguiente →</button>
+  </div>
+</main>
+
+<script>
+/* =====================================================================
+   DATOS. Los textos de cajas, flechas, participantes, mensajes y notas
+   se copian tal cual de los diagramas del equipo; las tablas, de la
+   presentación.
+   ===================================================================== */
+
+/* ---------- tablas para el panel de detalle ---------- */
+const TABLES = {
+L1P: { cols:["Persona", "Qué hace", "Origen"], rows:[
+  ['Jugador','Se registra, deposita, juega y retira desde el navegador del computador o del celular','Ficha del sistema ("plataforma web y móvil")'],
+  ['Oficial de cumplimiento','Recibe la alerta de una persona en lista (≤ 15 min), revisa los retiros retenidos y prepara el reporte a la UIAF','ADR-01 (ESC-01)'],
+  ['Equipo de seguridad','Recibe las alertas de rechazos agrupadas por origen, en ≤ 1 min [S43]','ADR-03, ADR-04 (TAC-08)'],
+  ['Personal de operación','Opera la plataforma y atiende las cuentas; la guardia de 4 personas sale de este equipo [S51]','Equipos [S51]']
+] },
+L1S: { cols:["Sistema", "Qué aporta", "Origen"], rows:[
+  ['Proveedores de juego (5)','Los juegos y su resultado; cada uno con su protocolo y su esquema de firma; 1 o 2 nuevos al año [S11]','Ficha del sistema; ADR-03, ADR-04'],
+  ['Pasarela de pagos','Cobra los depósitos (12.000 al día [S7]) y transfiere los retiros (~3.000 al día [S8])','Ficha del sistema'],
+  ['Proveedor de listas restrictivas','Consulta en el registro (p95 ≤ 5 s [S18]) y listas nuevas de ~500 MB [S42]','ADR-01'],
+  ['Sistema alterno','Sitio separado, con la misma certificación, que recibe la copia de las operaciones (E1 [F1])','ADR-02, RES-04'],
+  ['Sistema de inspección de Coljuegos','Recibe toda transacción, sin huecos, en XML con el esquema de Coljuegos [F1]','RES-17'],
+  ['UIAF','Recibe los reportes de operaciones sospechosas, según el SARLAFT del operador [F9]','Ficha del sistema; ADR-01']
+] },
+L1R: { cols:["Origen → destino", "Qué cruza", "Cómo", "ADR o restricción"], rows:[
+  ['Jugador → Casino Andino','Registro, depósitos, solicitudes de retiro, consulta del saldo','HTTPS, páginas web','—'],
+  ['Jugador → Proveedores de juego','El juego: corre en el cliente del proveedor, dentro del navegador','HTTPS','Ficha, restricción fija 2 (resultados fuera del dispositivo)'],
+  ['Proveedores de juego → Casino Andino','Descuento, abono y reversión de saldo, con su identificador y su firma','HTTPS, protocolo propio de cada proveedor; espera la respuesta','ADR-02, ADR-03, ADR-04; RES-01, RES-07, RES-08, RES-09'],
+  ['Casino Andino → Proveedores de juego','Lanzamiento de un juego con la sesión del jugador','HTTPS','—'],
+  ['Casino Andino → Pasarela de pagos','Cobro de un depósito; orden de transferencia de un retiro ya evaluado','HTTPS','RES-15'],
+  ['Pasarela de pagos → Casino Andino','Confirmación del cobro o de la transferencia','HTTPS, notificación','—'],
+  ['Casino Andino → Proveedor de listas','Consulta del documento al registrarse; descarga de la lista nueva','HTTPS','ADR-01, RES-11'],
+  ['Casino Andino → Sistema alterno','Copia de las operaciones confirmadas','Canal cifrado y autenticado en ambos sentidos (E7 [F1]), después de confirmar','ADR-02, RES-04'],
+  ['Casino Andino → Sistema de inspección','Cada transacción confirmada','XML con el esquema de Coljuegos, con la periodicidad del modelo de datos [F1]','RES-17'],
+  ['Oficial de cumplimiento → Casino Andino','Revisión de retiros retenidos y de alertas de listas','HTTPS, panel del operador','ADR-01'],
+  ['Personal de operación → Casino Andino','Operación y atención de cuentas','HTTPS, panel del operador','—'],
+  ['Casino Andino → Equipo de seguridad','Alertas de rechazos agrupadas por origen','Correo electrónico','ADR-04, RES-10'],
+  ['Oficial de cumplimiento → UIAF','Reportes de operaciones sospechosas','Canal que fija la UIAF [F9]','ADR-01']
+] },
+L2C: { cols:["Nombre", "Tipo", "Tecnología", "Qué hace", "ADR o restricción"], rows:[
+  ['Proceso de peticiones','Aplicación (proceso del servidor)','Java 21 · Spring Boot · Spring Modulith','Atiende las operaciones de saldo de los proveedores, las páginas del jugador y el panel del operador. Contiene los módulos saldo e integraciones y cuenta y cumplimiento, la admisión y la lista vigente en memoria','ADR-01 a ADR-05; RES-02, RES-05, RES-11, RES-13 (un solo despliegue, un conteo)'],
+  ['Proceso de copia y reporte','Proceso de fondo','Misma imagen, perfil de copia y reporte','Lee la libreta desde la última operación copiada al alterno y la última reportada a la inspección, y las envía','ADR-02; RES-04, RES-17'],
+  ['Proceso de reconsulta','Proceso de fondo','Misma imagen, perfil de reconsulta','Carga la lista nueva desde el archivo y recorre las 350.000 cuentas a 50 por segundo [S42], guardando la marca de cada una','ADR-01; RES-12'],
+  ['Proceso de alertas','Proceso de fondo','Misma imagen, perfil de alertas','Lee los rechazos nuevos, los agrupa por origen en ventanas de 1 min [S43] y alerta al equipo de seguridad','ADR-03, ADR-04; RES-10']
+] },
+L2A: { cols:["Nombre", "Tecnología", "Qué guarda", "Quién escribe"], rows:[
+  ['Base del saldo','PostgreSQL en 3 servidores; quórum <code>ANY 1</code>; Patroni y etcd en los mismos servidores [F46][F47][F48]','La libreta de operaciones y el registro de identificadores (RES-02, RES-05); cuentas, perfiles de riesgo, marcas de listas, depósitos y retiros; posiciones y pendientes de la copia y el reporte','El módulo de saldo escribe la libreta y los identificadores; el de cuenta y cumplimiento, cuentas, retiros y marcas (en el proceso de peticiones y en el de reconsulta); el proceso de copia y reporte, sus posiciones y pendientes'],
+  ['Lista vigente','Archivo en el disco local del servidor de aplicación','La última lista restrictiva completa, ~500 MB [S42]','El proceso de peticiones, al descargar una lista nueva. La leen él y la reconsulta'],
+  ['Registro de rechazos','Archivo de solo agregar en el disco local del servidor de aplicación','Un evento por cada petición rechazada por firma (TAC-07) o por repetición con datos distintos (TAC-05)','El proceso de peticiones. Lo lee el proceso de alertas']
+] },
+L2R: { cols:["Origen → destino", "Qué cruza", "Cómo", "Síncrona o asíncrona", "ADR o restricción"], rows:[
+  ['Proveedores → Proceso de peticiones','Descuento, abono o reversión, firmados','HTTPS, protocolo de cada proveedor','<b>Síncrona</b>: el proveedor espera la respuesta, hasta ~3 s [S14]','RES-01, RES-07, RES-08, RES-09'],
+  ['Proceso de peticiones → Base del saldo','Operación, identificador y saldo en un paso; el evento de la libreta','JDBC, con los 3 servidores y destino primario [F49]','<b>Síncrona</b>: responde cuando 2 de 3 tienen la operación en disco','RES-01, RES-02, RES-03, RES-05'],
+  ['Proceso de peticiones → Registro de rechazos','Evento de rechazo (origen, motivo, momento)','Escritura en archivo local','La respuesta al proveedor <b>no espera</b> a la alerta','RES-10'],
+  ['Jugador → Proceso de peticiones','Páginas de registro, depósito, retiro y saldo','HTTPS','Síncrona','—'],
+  ['Personal del operador → Proceso de peticiones','Panel: retiros retenidos, alertas de listas, cuentas','HTTPS','Síncrona','ADR-01'],
+  ['Proceso de peticiones → Pasarela de pagos','Cobro de depósitos; orden de transferencia de un retiro ya evaluado','HTTPS','Síncrona; la confirmación vuelve como notificación','RES-15'],
+  ['Pasarela de pagos → Proceso de peticiones','Confirmación del cobro o de la transferencia','HTTPS, notificación','<b>No espera</b> (línea punteada, como en el nivel 1)','—'],
+  ['Proceso de peticiones → Proveedores de juego','Lanzamiento de un juego con la sesión del jugador','HTTPS','Síncrona (línea continua, como en el nivel 1)','—'],
+  ['Proceso de peticiones → Proveedor de listas','Consulta en el registro (p95 ≤ 5 s [S18]); descarga de la lista nueva','HTTPS','La consulta, síncrona; la descarga, <b>fuera del camino del retiro</b>','RES-11'],
+  ['Proceso de peticiones → Lista vigente','La lista nueva, completa','Archivo local','Fuera del camino del retiro; reemplaza a la anterior al terminar','RES-11'],
+  ['Proceso de copia y reporte → Base del saldo','Operaciones de la libreta desde la última copiada o reportada','JDBC','<b>Asíncrona</b> respecto a la jugada','RES-04, RES-17'],
+  ['Proceso de copia y reporte → Sistema alterno','Operaciones confirmadas, en el orden de la libreta','HTTPS con autenticación mutua (E7 [F1])','<b>Asíncrona</b>','RES-04'],
+  ['Proceso de copia y reporte → Sistema de inspección','Transacciones confirmadas','XML con el esquema de Coljuegos [F1]','<b>Asíncrona</b> (lo confirma el mapa de comunicación)','RES-17'],
+  ['Proceso de reconsulta → Lista vigente','La lista nueva','Archivo local','—','RES-11, RES-12'],
+  ['Proceso de reconsulta → Base del saldo','Lectura de cuentas y marca de cada una, 50 por segundo [S42]','JDBC','<b>Asíncrona</b> respecto a la llegada de la lista','RES-12'],
+  ['Proceso de alertas → Registro de rechazos','Rechazos nuevos desde el último leído','Lectura del archivo','<b>Asíncrona</b>','RES-10'],
+  ['Proceso de alertas → Personal del operador','Alerta por origen, en ≤ 1 min [S43]','Correo electrónico','<b>Asíncrona</b>','RES-10']
+] },
+L3C: { cols:["Componente", "Responsabilidad", "Anillo o módulo", "Restricción"], rows:[
+  ['Piezas de proveedor (5)','Traducen el protocolo de su proveedor a la petición común (proveedor, jugador, identificador, tipo, monto y resultado de la verificación) y verifican la firma con el esquema y la clave de ese proveedor. Un proveedor nuevo es 1 pieza nueva [S11]','Adaptador de entrada (capa anticorrupción)','RES-07, RES-08, RES-09'],
+  ['API de saldo','La única entrada al saldo para los demás módulos; recibe depósitos y retiros como petición común','API del módulo','RES-02, RES-18'],
+  ['AplicarOperacion','Recibe la petición común, venga de una pieza o de la API','Puerto de entrada','RES-07'],
+  ['Admisión','Cuenta la tasa hacia la base; al llegar a 6.500/s [S48] rechaza los descuentos nuevos y deja pasar abonos y reversiones','Aplicación','RES-13, RES-14'],
+  ['Caso de uso: operación de saldo','Pide el paso indivisible al puerto de salida y arma la respuesta al proveedor','Aplicación','RES-05, RES-19'],
+  ['Libreta y regla de repetidos','Calcula el saldo desde la libreta, impide un saldo negativo y decide si una repetición devuelve la respuesta guardada o se rechaza','Dominio (núcleo)','RES-02, RES-06'],
+  ['LibretaEnUnPaso','Contrato del paso indivisible: buscar el identificador, aplicar la regla del dominio, anotar la operación y el identificador, confirmar','Puerto de salida','RES-05, RES-06'],
+  ['RegistroDeRechazos','Contrato para dejar el evento de rechazo','Puerto de salida','RES-10'],
+  ['LecturaDeLibreta','Contrato para leer las operaciones confirmadas desde una posición, solo de transacciones ya terminadas y en el orden de la transacción que las escribió. Lo implementa "Libreta en PostgreSQL"','Puerto de salida','RES-04, RES-17, RES-21'],
+  ['Libreta en PostgreSQL','Implementa el paso indivisible con una transacción abierta de forma explícita; reconecta al servidor elegido por medio del controlador [F49]; no cancela la espera de la confirmación','Adaptador de salida','RES-01, RES-03, RES-05, RES-19, RES-20'],
+  ['Rechazos en archivo','Agrega una línea por rechazo al registro local','Adaptador de salida','RES-10']
+] },
+L3R: { cols:["Origen → destino", "Qué cruza"], rows:[
+  ['Piezas de proveedor → AplicarOperacion','La petición común, ya verificada'],
+  ['Piezas de proveedor → RegistroDeRechazos','El rechazo por firma inválida, antes del núcleo'],
+  ['Módulo de cuenta y cumplimiento → API de saldo → AplicarOperacion','Un depósito o un retiro como petición común'],
+  ['Módulo de copia y reporte → API de saldo → LecturaDeLibreta','Las operaciones terminadas desde la posición de la copia o del reporte'],
+  ['AplicarOperacion → Admisión → Caso de uso','La operación, en ese orden fijo (RES-14)'],
+  ['Caso de uso → LibretaEnUnPaso','El paso indivisible, con la regla del dominio dentro'],
+  ['Caso de uso → Libreta y regla de repetidos','La decisión sobre el saldo y sobre la repetición'],
+  ['Caso de uso → RegistroDeRechazos','El rechazo por repetición con datos distintos'],
+  ['Libreta en PostgreSQL → LibretaEnUnPaso y LecturaDeLibreta; Rechazos en archivo → RegistroDeRechazos','Los implementan (la flecha va del adaptador al puerto)']
+] },
+DYN1: { cols:["#", "Origen → destino", "Mensaje", "¿Espera?", "Cómo", "ADR o restricción"], rows:[
+  ['1','Proveedor → Proceso de peticiones','Abono firmado, con su identificador','<b>Sí</b>: el proveedor espera hasta ~3 s [S14]','HTTPS, protocolo del proveedor','ADR-04; RES-07, RES-08, RES-09'],
+  ['—','Dentro del proceso de peticiones','La pieza del proveedor traduce a la petición común y verifica la firma','—','En el mismo proceso, sin salto de red','ADR-03, ADR-04 (TAC-06, TAC-07); RES-07, RES-08'],
+  ['2','Proceso de peticiones → Registro de rechazos','Evento de rechazo (solo si la firma no es válida)','<b>No</b>: la respuesta no espera a la alerta','Línea en el archivo local','ADR-04 (TAC-08); RES-10'],
+  ['3','Proceso de peticiones → Proveedor','Rechazo, sin tocar el saldo','Es la respuesta de 1','HTTPS','ADR-04; RES-08'],
+  ['—','Dentro del proceso de peticiones','La admisión cuenta la tasa hacia la base; el abono pasa aun en el tope','—','Conteo en memoria','ADR-05; RES-13, RES-14'],
+  ['4','Proceso de peticiones → Base, servidor que atiende','Paso indivisible: buscar el identificador, aplicar la regla del dominio, anotar la operación y el identificador','<b>Sí</b>','JDBC, transacción explícita en el adaptador','ADR-02, ADR-03; RES-02, RES-05, RES-06, RES-19'],
+  ['5','Servidor que atiende → Réplicas','Registro de la libreta','<b>Sí</b>: la confirmación no sale hasta que una réplica lo tiene en disco','Replicación síncrona, quórum <code>ANY 1</code> [F46]','ADR-02 (TAC-01); RES-01'],
+  ['6','Réplicas → Servidor que atiende','En disco en la más rápida de las dos','Es la respuesta de 5','—','RES-01'],
+  ['7','Servidor que atiende → Proceso de peticiones','Confirmado, 2 de 3 en disco','Es la respuesta de 4','JDBC','RES-01'],
+  ['8','Proceso de peticiones → Proveedor','Resultado y saldo nuevo','Es la respuesta de 1','HTTPS','ADR-02, ADR-03'],
+  ['9','Proceso de copia y reporte → Base','Libreta desde la última posición, <b>solo de transacciones terminadas</b> y en el orden de la transacción que escribió','Espera el proceso de copia; <b>no espera nadie del camino de la respuesta</b>','JDBC','ADR-02; RES-04, RES-17, RES-21'],
+  ['10','Base → Proceso de copia y reporte','Operaciones confirmadas, en orden','Es la respuesta de 9','JDBC','RES-04, RES-17'],
+  ['11','Proceso de copia y reporte → Sistema alterno','Operaciones confirmadas','Espera el proceso de copia, para avanzar su posición; <b>no la jugada</b>','HTTPS con autenticación mutua (E7 [F1])','ADR-02; RES-04'],
+  ['12','Sistema alterno → Proceso de copia y reporte','Acuse de recibo','Es la respuesta de 11','HTTPS','RES-04'],
+  ['13','Proceso de copia y reporte → Sistema de inspección','Transacciones confirmadas','Espera el proceso de reporte, para avanzar su posición; <b>no la jugada</b>','XML con el esquema de Coljuegos [F1]','RES-17'],
+  ['14','Sistema de inspección → Proceso de copia y reporte','Acuse de recibo','Es la respuesta de 13','—','RES-17']
+] },
+DYN2: { cols:["#", "Origen → destino", "Mensaje", "¿Espera?", "Cómo", "ADR o restricción"], rows:[
+  ['1','Proveedor → Proceso de peticiones','Abono firmado, en curso','<b>Sí</b>, hasta ~3 s [S14]','HTTPS','ADR-04'],
+  ['2','Proceso de peticiones → Base, servidor que atiende','Paso indivisible: no llega a confirmarse','<b>Sí</b>, pero el servidor deja de responder','JDBC','ESC-02 (estímulo)'],
+  ['—','Entre los tres servidores','Elección del servidor que atiende: ≈ 28 s','—','Patroni sobre etcd [F47][F48]','ADR-02 (TAC-02, TAC-03); RES-03'],
+  ['3','Proveedor → Proceso de peticiones','Reenvío con el mismo identificador, durante la elección','<b>Sí</b>','HTTPS','ADR-03'],
+  ['4','Proceso de peticiones → Proveedor','Error: no hay servidor que atienda','Es la respuesta de 3','HTTPS','RES-03'],
+  ['—','Dentro del proceso de peticiones','El controlador prueba los 3 servidores y se queda con el que acepta escrituras','—','Controlador JDBC, <code>targetServerType=primary</code> [F49]','RES-03'],
+  ['5','Proveedor → Proceso de peticiones','Reenvío con el mismo identificador, después de la elección','<b>Sí</b>','HTTPS','ADR-03'],
+  ['6','Proceso de peticiones → Réplica promovida','Paso indivisible con el reenvío','<b>Sí</b>','JDBC','ADR-03; RES-03, RES-05, RES-06'],
+  ['—','Dentro de la réplica promovida','Si la operación no estaba confirmada, se aplica una vez; si estaba, se devuelve la respuesta guardada','—','Registro de identificadores en la misma transacción','ADR-03 (TAC-04); RES-05, RES-06'],
+  ['7','Réplica promovida → Proceso de peticiones','Confirmado, 2 de 3 en disco','Es la respuesta de 6','JDBC','RES-01'],
+  ['8','Proceso de peticiones → Proveedor','Resultado y saldo','Es la respuesta de 5','HTTPS','ADR-02, ADR-03']
+] }
+};
+
+/* ---------- vistas ---------- */
+const VIEWS = [
+  { id:'n1', key:'1', tab:'Nivel 1 · Contexto', type:'graph', w:1960, h:960,
+    kicker:'C4 · Plantilla §6', title:'Nivel 1 · Contexto · Casino Andino', titleAt:[20,14,440],
+    legend:['persona','sistema','ext','sync','async','tech'], legendAt:[20,620] },
+  { id:'n2', key:'2', tab:'Nivel 2 · Contenedores', type:'graph', w:1960, h:960,
+    kicker:'C4 · Plantilla §7', title:'Nivel 2 · Contenedores · Casino Andino', titleAt:[20,14,420],
+    legend:['persona','cont','db','ext','sync','async','boundary','tech'], legendAt:[20,215] },
+  { id:'n3', key:'3', tab:'Nivel 3 · Componentes', type:'graph', w:1960, h:1040,
+    kicker:'C4 · Plantilla §8', title:'Nivel 3 · Módulo de saldo e integraciones · Proceso de peticiones', titleAt:[20,14,1600],
+    legend:['comp','otro','ext','db','call','impl','boundary','ring','core'], legendAt:[1725,610] },
+  { id:'d1', key:'4', tab:'Dinámico · Parte 1', type:'seq', w:2000,
+    kicker:'C4 dinámico · Plantilla §9 · Parte 1', title:'Dinámico · Abono de una ronda de crash en el pico · Casino Andino', titleAt:[20,14,1100],
+    legend:['m-call','m-reply','m-async','num','z-blue','z-gray','note','frame'], legendAt:[1180,12,'row'], table:'DYN1' },
+  { id:'d2', key:'5', tab:'Dinámico · Parte 2', type:'seq', w:1820,
+    kicker:'C4 dinámico · Plantilla §9 · Parte 2', title:'Dinámico · Caída del servidor que atiende en el pico (ESC-02) · Casino Andino', titleAt:[20,14,1500],
+    legend:['m-call','m-reply','m-lost','num','z-coral','note','frame'], legendAt:[1560,150], table:'DYN2' }
+];
+
+/* ---------- niveles 1 a 3 ----------
+   k: persona | sistema | cont | comp | otro | ext | db
+   name, tag (sin corchetes; puede faltar) y lines: cada línea de la caja tal cual.
+   d: fila de la tabla que la describe. */
+const NODES = {
+n1: [
+  { id:'oficial', k:'persona', x:520, y:86, w:290, h:116, name:'Oficial de cumplimiento', tag:'Persona', lines:['Retiros retenidos, alertas de listas'], d:['L1P',1] },
+  { id:'operacion', k:'persona', x:860, y:86, w:290, h:116, name:'Personal de operación', tag:'Persona', lines:['Opera la plataforma y atiende cuentas'], d:['L1P',3] },
+  { id:'jugador', k:'persona', x:1200, y:86, w:290, h:116, name:'Jugador', tag:'Persona', lines:['Se registra, deposita, juega y retira'], d:['L1P',0] },
+  { id:'uiaf', k:'ext', x:110, y:250, w:260, h:110, name:'UIAF', tag:'Sistema externo', lines:['Reportes de operaciones sospechosas'], d:['L1S',5] },
+  { id:'seguridad', k:'persona', x:110, y:450, w:260, h:116, name:'Equipo de seguridad', tag:'Persona', lines:['Recibe alertas de rechazos'], d:['L1P',2] },
+  { id:'casino', k:'sistema', x:740, y:360, w:480, h:190, name:'Casino Andino', tag:'Sistema de software', lines:['Cuentas, saldo, pagos y cumplimiento','de un casino online con juegos de terceros'] },
+  { id:'proveedores', k:'ext', x:1580, y:330, w:300, h:150, name:'Proveedores de juego (5)', tag:'Sistema externo', lines:['Ejecutan los juegos; piden descontar,','abonar o revertir saldo'], d:['L1S',0] },
+  { id:'inspeccion', k:'ext', x:420, y:760, w:260, h:130, name:'Sistema de inspección', tag:'Sistema externo · Coljuegos', lines:['Recibe toda transacción'], d:['L1S',4] },
+  { id:'alterno', k:'ext', x:720, y:760, w:250, h:130, name:'Sistema alterno', tag:'Sistema externo', lines:['Sitio separado; recibe la copia'], d:['L1S',3] },
+  { id:'listas', k:'ext', x:1010, y:760, w:260, h:130, name:'Proveedor de listas', tag:'Sistema externo', lines:['Consulta en el registro y listas nuevas'], d:['L1S',2] },
+  { id:'pasarela', k:'ext', x:1310, y:760, w:270, h:130, name:'Pasarela de pagos', tag:'Sistema externo', lines:['Cobra depósitos y transfiere retiros'], d:['L1S',1] }
+],
+n2: [
+  { id:'personal', k:'persona', x:470, y:50, w:310, h:96, name:'Personal del operador', tag:'Persona', lines:['Cumplimiento, operación y seguridad'] },
+  { id:'jugador', k:'persona', x:990, y:50, w:200, h:96, name:'Jugador', tag:'Persona', lines:[], d:['L1P',0] },
+  { id:'proveedores', k:'ext', x:1530, y:50, w:220, h:96, name:'Proveedores de juego (5)', tag:'Sistema externo', lines:[], d:['L1S',0] },
+  { id:'alertas', k:'cont', x:445, y:245, w:240, h:155, name:'Proceso de alertas', tag:'Contenedor: misma imagen, otro proceso', lines:['Agrupa rechazos en ventanas de 1 min','ADR-03, ADR-04 · RES-10'], d:['L2C',3] },
+  { id:'app', k:'cont', x:868, y:245, w:444, h:200, name:'Proceso de peticiones', tag:'Contenedor: Java 21 · Spring Boot · Spring Modulith', lines:['Módulos saldo e integraciones y cuenta y cumplimiento;','admisión; lista vigente en memoria','ADR-01 a ADR-05 · RES-02, RES-05, RES-11, RES-13'], d:['L2C',0] },
+  { id:'rechazos', k:'db', x:445, y:500, w:250, h:135, name:'Registro de rechazos', tag:'Archivo de solo agregar', lines:['Un evento por rechazo · RES-10'], d:['L2A',2] },
+  { id:'copia', k:'cont', x:445, y:700, w:240, h:162, name:'Proceso de copia y reporte', tag:'Contenedor: misma imagen, otro proceso', lines:['Lee la libreta desde su posición','ADR-02 · RES-04, RES-17'], d:['L2C',1] },
+  { id:'base', k:'db', x:890, y:690, w:350, h:185, name:'Base del saldo', tag:'PostgreSQL x3 · quórum ANY 1 · Patroni y etcd', lines:['Libreta, identificadores, cuentas, posiciones y pendientes','ADR-02, ADR-03 · RES-01, RES-02, RES-05'], d:['L2A',0] },
+  { id:'lista', k:'db', x:1480, y:525, w:230, h:125, name:'Lista vigente', tag:'Archivo en disco local', lines:['~500 MB · RES-11'], d:['L2A',1] },
+  { id:'reconsulta', k:'cont', x:1490, y:712, w:240, h:168, name:'Proceso de reconsulta', tag:'Contenedor: misma imagen, otro proceso', lines:['50 cuentas/s contra la lista nueva','ADR-01 · RES-12'], d:['L2C',2] },
+  { id:'pasarela', k:'ext', x:1770, y:245, w:190, h:130, name:'Pasarela de pagos', tag:'Sistema externo', lines:[], d:['L1S',1] },
+  { id:'listas', k:'ext', x:1770, y:395, w:190, h:100, name:'Proveedor de listas', tag:'Sistema externo', lines:[], d:['L1S',2] },
+  { id:'alterno', k:'ext', x:15, y:670, w:195, h:104, name:'Sistema alterno', tag:'Sistema externo', lines:[], d:['L1S',3] },
+  { id:'inspeccion', k:'ext', x:15, y:794, w:195, h:104, name:'Sistema de inspección', tag:'Sistema externo · Coljuegos', lines:[], d:['L1S',4] }
+],
+n3: [
+  { id:'proveedores', k:'ext', x:20, y:260, w:210, h:90, name:'Proveedores de juego (5)', tag:'Sistema externo', lines:[], d:['L1S',0] },
+  { id:'cuenta', k:'otro', x:20, y:470, w:210, h:130, name:'Módulo de cuenta y cumplimiento', tag:'Otro módulo del mismo proceso', lines:['Depósitos y retiros'] },
+  { id:'copia', k:'otro', x:20, y:640, w:210, h:150, name:'Módulo de copia y reporte', tag:'Otro módulo · proceso de copia y reporte', lines:['Copia al alterno y reporte a la inspección'] },
+  { id:'piezas', k:'comp', x:365, y:210, w:200, h:175, name:'Piezas de proveedor (5)', tag:'Capa anticorrupción', lines:['Traducen el protocolo y verifican la firma','RES-07, RES-08, RES-09'], d:['L3C',0] },
+  { id:'api', k:'comp', x:365, y:520, w:200, h:200, name:'API de saldo', tag:'API del módulo', lines:['Única entrada para otros módulos','RES-02, RES-18'], d:['L3C',1] },
+  { id:'puerto', k:'comp', x:690, y:230, w:225, h:125, name:'AplicarOperacion', tag:'Puerto de entrada', lines:['Petición común · RES-07'], d:['L3C',2] },
+  { id:'admision', k:'comp', x:690, y:405, w:225, h:110, name:'Admisión', lines:['Tope de 6.500/s; prioridad por tipo','RES-13, RES-14'], d:['L3C',3] },
+  { id:'caso', k:'comp', x:690, y:560, w:225, h:130, name:'Caso de uso: operación de saldo', lines:['Pide el paso indivisible','RES-05, RES-19'], d:['L3C',4] },
+  { id:'puertoLibreta', k:'comp', x:1030, y:420, w:230, h:115, name:'LibretaEnUnPaso', tag:'Puerto de salida', lines:['RES-05, RES-06'], d:['L3C',6] },
+  { id:'puertoRechazos', k:'comp', x:1030, y:230, w:230, h:110, name:'RegistroDeRechazos', tag:'Puerto de salida', lines:['RES-10'], d:['L3C',7] },
+  { id:'puertoLectura', k:'comp', x:1030, y:640, w:230, h:125, name:'LecturaDeLibreta', tag:'Puerto de salida', lines:['Operaciones terminadas desde una posición','RES-04, RES-17, RES-21'], d:['L3C',8] },
+  { id:'dominio', k:'comp', x:760, y:820, w:420, h:120, name:'Libreta y regla de repetidos', lines:['Saldo nunca negativo; misma clave','con datos distintos se rechaza','RES-02, RES-06'], d:['L3C',5] },
+  { id:'jdbc', k:'comp', x:1372, y:420, w:238, h:170, name:'Libreta en PostgreSQL', tag:'JDBC, transacción explícita', lines:['RES-01, RES-03, RES-05, RES-19, RES-20'], d:['L3C',9] },
+  { id:'archivo', k:'comp', x:1372, y:230, w:238, h:110, name:'Rechazos en archivo', tag:'Archivo de solo agregar', lines:['RES-10'], d:['L3C',10] },
+  { id:'base', k:'db', x:1740, y:445, w:205, h:120, name:'Base del saldo', tag:'PostgreSQL x3', lines:[], d:['L2A',0] },
+  { id:'rechazos', k:'db', x:1740, y:225, w:205, h:120, name:'Registro de rechazos', tag:'Archivo local', lines:[], d:['L2A',2] }
+]};
+/* Límites. s: system (punteado), ring (anillo), core (núcleo sombreado). */
+const BOUNDS = {
+n2: [
+  { x:425, y:195, w:1320, h:755, name:'Casino Andino', tag:'Sistema de software' }
+],
+n3: [
+  { x:255, y:120, w:1440, h:905, name:'Módulo de saldo e integraciones', tag:'Proceso de peticiones' },
+  { s:'ring', x:285, y:190, w:290, h:235, name:'Adaptadores de entrada' },
+  { s:'core', x:625, y:180, w:680, h:795, name:'Núcleo · no importa el framework, JDBC ni protocolos' },
+  { s:'ring', x:645, y:205, w:640, h:580, name:'Aplicación' },
+  { s:'ring', x:645, y:805, w:640, h:150, name:'Dominio' },
+  { s:'ring', x:1335, y:205, w:305, h:580, name:'Adaptadores de salida' }
+]};
+/* a: true si la línea es punteada (no espera; en el nivel 3, "implementa").
+   t: líneas de la etiqueta tal cual. p: recorrido; l: centro de la etiqueta;
+   wrap: deja partir la etiqueta en el ancho mw. */
+const EDGES = {
+n1: [
+  { from:'jugador', to:'casino', t:['Registro, depósitos, retiros y saldo','[HTTPS]'], p:[[1260,202],[1260,290],[1170,290],[1170,360]], l:[1260,244], d:['L1R',0] },
+  { from:'oficial', to:'casino', t:['Revisa retiros y alertas','[HTTPS]'], p:[[760,202],[760,360]], l:[760,281], d:['L1R',9] },
+  { from:'operacion', to:'casino', t:['Opera y atiende cuentas','[HTTPS]'], p:[[1005,202],[1005,360]], l:[1005,281], d:['L1R',10] },
+  { from:'casino', to:'seguridad', a:true, t:['Alertas de rechazos','[correo]'], p:[[740,508],[370,508]], l:[555,508], d:['L1R',11] },
+  { from:'jugador', to:'proveedores', t:['Juega en el cliente del proveedor','[HTTPS]'], p:[[1490,144],[1730,144],[1730,330]], l:[1730,237], d:['L1R',1] },
+  { from:'proveedores', to:'casino', t:['Descuento, abono y reversión firmados','[HTTPS, protocolo de cada uno]'], p:[[1580,390],[1220,390]], l:[1400,390], d:['L1R',2] },
+  { from:'casino', to:'proveedores', t:['Lanzamiento de juego','[HTTPS]'], p:[[1220,450],[1580,450]], l:[1400,450], d:['L1R',3] },
+  { from:'casino', to:'pasarela', t:['Cobro y orden de transferencia','[HTTPS]'], p:[[1190,550],[1190,650],[1420,650],[1420,760]], l:[1305,650], d:['L1R',4] },
+  { from:'pasarela', to:'casino', a:true, t:['Confirmación del pago','[HTTPS, notificación]'], p:[[1500,760],[1500,505],[1220,505]], l:[1500,578], d:['L1R',5] },
+  { from:'casino', to:'listas', t:['Consulta y descarga de listas','[HTTPS]'], p:[[1120,550],[1120,760]], l:[1120,705], d:['L1R',6] },
+  { from:'casino', to:'alterno', a:true, t:['Copia de las operaciones','[canal cifrado]'], p:[[850,550],[850,760]], l:[850,705], d:['L1R',7] },
+  { from:'casino', to:'inspeccion', a:true, t:['Transacciones confirmadas','[XML de Coljuegos]'], p:[[790,550],[790,640],[550,640],[550,760]], l:[670,640], d:['L1R',8] },
+  { from:'oficial', to:'uiaf', a:true, t:['Reportes','[canal de la UIAF]'], p:[[520,144],[240,144],[240,250]], l:[240,197], d:['L1R',12] }
+],
+n2: [
+  { from:'proveedores', to:'app', t:['Operación de saldo firmada','[HTTPS] · RES-01, RES-07, RES-08'], p:[[1530,98],[1240,98],[1240,245]], l:[1385,98], d:['L2R',0] },
+  { from:'jugador', to:'app', t:['Páginas del jugador','[HTTPS]'], p:[[1090,146],[1090,245]], l:[1090,172], d:['L2R',3] },
+  { from:'personal', to:'app', t:['Panel del operador','[HTTPS]'], p:[[780,98],[940,98],[940,245]], l:[860,98], d:['L2R',4] },
+  { from:'app', to:'base', t:['Operación e identificador en un paso','[JDBC, 2 de 3 en disco] · RES-01, RES-05'], p:[[1060,445],[1060,690]], l:[1050,568], d:['L2R',1] },
+  { from:'app', to:'rechazos', a:true, t:['Evento de rechazo','[archivo] · RES-10'], p:[[868,415],[790,415],[790,568],[695,568]], l:[790,490], d:['L2R',2] },
+  { from:'app', to:'lista', a:true, t:['Lista nueva','[archivo] · RES-11'], p:[[1275,445],[1275,587],[1480,587]], l:[1378,587], d:['L2R',9] },
+  { from:'app', to:'pasarela', t:['Cobro y transferencia','[HTTPS] · RES-15'], p:[[1312,300],[1770,300]], l:[1430,300], d:['L2R',5] },
+  { from:'pasarela', to:'app', a:true, t:['Confirmación del pago','[HTTPS, notificación]'], p:[[1770,355],[1312,355]], l:[1595,355], d:['L2R',6] },
+  { from:'app', to:'proveedores', t:['Lanzamiento de juego','[HTTPS]'], p:[[1312,265],[1700,265],[1700,146]], l:[1700,171], d:['L2R',7] },
+  { from:'app', to:'listas', t:['Consulta y descarga','[HTTPS] · RES-11'], p:[[1312,425],[1770,425]], l:[1430,425], d:['L2R',8] },
+  { from:'copia', to:'base', a:true, t:['Libreta desde su posición','[JDBC] · RES-04, RES-17'], p:[[685,782],[890,782]], l:[787,782], d:['L2R',10] },
+  { from:'copia', to:'alterno', a:true, t:['Operaciones confirmadas','[HTTPS mutuo] · RES-04'], p:[[445,722],[210,722]], l:[327,722], d:['L2R',11] },
+  { from:'copia', to:'inspeccion', a:true, t:['Transacciones','[XML de Coljuegos] · RES-17'], p:[[445,846],[210,846]], l:[327,846], d:['L2R',12] },
+  { from:'reconsulta', to:'lista', a:true, t:['Carga la lista','[archivo]'], p:[[1600,712],[1600,650]], l:[1600,681], d:['L2R',13] },
+  { from:'reconsulta', to:'base', a:true, t:['Marcas, 50 cuentas/s','[JDBC] · RES-12'], p:[[1490,820],[1240,820]], l:[1365,820], d:['L2R',14] },
+  { from:'alertas', to:'rechazos', a:true, t:['Rechazos nuevos','[archivo] · RES-10'], p:[[565,400],[565,500]], l:[565,450], d:['L2R',15] },
+  { from:'alertas', to:'personal', a:true, t:['Alerta por origen, ≤ 1 min','[correo] · RES-10'], p:[[565,245],[565,146]], l:[565,172], d:['L2R',16] }
+],
+n3: [
+  { from:'proveedores', to:'piezas', t:['Petición firmada [HTTPS]'], p:[[230,305],[365,305]], l:[297,305], wrap:true, mw:118 },
+  { from:'piezas', to:'puerto', t:['Petición común verificada'], p:[[565,292],[690,292]], l:[627,292], wrap:true, mw:108, d:['L3R',0] },
+  { from:'piezas', to:'puertoRechazos', t:['Firma inválida'], p:[[500,210],[500,155],[1145,155],[1145,230]], l:[830,155], d:['L3R',1] },
+  { from:'cuenta', to:'api', t:['Depósito o retiro'], p:[[230,550],[365,550]], l:[297,550], wrap:true, mw:118, d:['L3R',2] },
+  { from:'api', to:'puerto', t:['Petición común'], p:[[565,580],[602,580],[602,330],[690,330]], l:[602,455], wrap:true, mw:96, d:['L3R',2] },
+  { from:'copia', to:'api', t:['Operaciones desde su posición'], p:[[230,690],[365,690]], l:[297,690], wrap:true, mw:118, d:['L3R',3] },
+  { from:'api', to:'puertoLectura', t:['Lectura por posición'], p:[[465,720],[465,995],[1145,995],[1145,765]], l:[800,995], d:['L3R',3] },
+  { from:'puerto', to:'admision', t:[], p:[[802,355],[802,405]], d:['L3R',4] },
+  { from:'admision', to:'caso', t:['Operación admitida'], p:[[802,515],[802,560]], l:[802,537], d:['L3R',4] },
+  { from:'caso', to:'dominio', t:['Aplica la regla'], p:[[802,690],[802,820]], l:[802,745], d:['L3R',6] },
+  { from:'caso', to:'puertoLibreta', t:['Paso indivisible'], p:[[915,610],[1145,610],[1145,535]], l:[1070,610], d:['L3R',5] },
+  { from:'caso', to:'puertoRechazos', t:['Repetición con datos distintos'], p:[[915,580],[980,580],[980,300],[1030,300]], l:[980,445], wrap:true, mw:96, d:['L3R',7] },
+  { from:'jdbc', to:'puertoLibreta', a:true, t:['implementa'], p:[[1372,478],[1260,478]], l:[1316,478], d:['L3R',8] },
+  { from:'archivo', to:'puertoRechazos', a:true, t:['implementa'], p:[[1372,285],[1260,285]], l:[1316,285], d:['L3R',8] },
+  { from:'jdbc', to:'puertoLectura', a:true, t:['implementa'], p:[[1440,590],[1440,700],[1260,700]], l:[1350,700], d:['L3R',8] },
+  { from:'jdbc', to:'base', t:['Transacción [JDBC]'], p:[[1610,505],[1740,505]], l:[1675,505], wrap:true, mw:110 },
+  { from:'archivo', to:'rechazos', t:['Línea nueva'], p:[[1610,285],[1740,285]], l:[1675,285] }
+]};
+
+/* ---------- diagrama dinámico ----------
+   lanes: participantes (name: líneas tal cual) y su posición x.
+   items en orden: zone/zoneEnd (rect), note (over), msg (n: número del paso;
+   k: call ->>, reply -->>, async -), lost -x), frame/else/frameEnd (opt, alt).
+   row: fila de la tabla de pasos que lo describe. */
+const SEQ = {
+d1: {
+  lanes: [
+    { id:'P', k:'ext', x:140, w:210, name:['Proveedor de juego','(crash)'] },
+    { id:'A', k:'cont', x:430, w:210, name:['Proceso de peticiones'] },
+    { id:'R', k:'db', x:690, w:200, name:['Registro de rechazos'] },
+    { id:'B', k:'db', x:950, w:210, name:['Base del saldo','servidor que atiende'] },
+    { id:'Q', k:'db', x:1210, w:210, name:['Base del saldo','réplicas (2)'] },
+    { id:'C', k:'cont', x:1470, w:210, name:['Proceso de copia','y reporte'] },
+    { id:'S', k:'ext', x:1700, w:170, name:['Sistema alterno'] },
+    { id:'I', k:'ext', x:1895, w:190, name:['Sistema de inspección'] }
+  ],
+  items: [
+    { t:'zone', c:'blue' },
+    { t:'note', over:['P','Q'], text:['Camino de la respuesta. p99 ≤ 250 ms medido en el operador [S14]'] },
+    { t:'msg', n:1, from:'P', to:'A', k:'call', text:'Abono firmado, con su identificador [HTTPS, protocolo del proveedor]', row:0 },
+    { t:'note', over:['A'], text:['Pieza del proveedor: traduce y verifica la firma, 0,045 ms [F36]'], row:1 },
+    { t:'frame', kind:'opt', label:'Firma inválida (ADR-04)' },
+    { t:'msg', n:2, from:'A', to:'R', k:'async', text:'Evento de rechazo [archivo de solo agregar]', row:2 },
+    { t:'msg', n:3, from:'A', to:'P', k:'reply', text:'Rechazo, sin tocar el saldo', row:3 },
+    { t:'frameEnd' },
+    { t:'note', over:['A'], text:['Admisión: 3.000/s de un tope de 6.500/s [S48]. Un abono pasa aun en el tope'], row:4 },
+    { t:'msg', n:4, from:'A', to:'B', k:'call', text:'Paso indivisible: busca el identificador, aplica la regla, anota operación e identificador [JDBC]', row:5 },
+    { t:'msg', n:5, from:'B', to:'Q', k:'call', text:'Registro de la libreta [replicación síncrona, quórum ANY 1]', row:6 },
+    { t:'msg', n:6, from:'Q', to:'B', k:'reply', text:'En disco en la más rápida de las dos', row:7 },
+    { t:'msg', n:7, from:'B', to:'A', k:'reply', text:'Confirmado, 2 de 3 en disco', row:8 },
+    { t:'msg', n:8, from:'A', to:'P', k:'reply', text:'Resultado y saldo nuevo. ~43 ms de 250 ms', row:9 },
+    { t:'zoneEnd' },
+    { t:'zone', c:'gray' },
+    { t:'note', over:['C','I'], text:['Después de responder. Nadie en el camino de la respuesta espera esto (RES-04, RES-17)'] },
+    { t:'msg', n:9, from:'C', to:'B', k:'call', text:'Libreta desde la última posición, solo transacciones terminadas (RES-21) [JDBC]', row:10 },
+    { t:'msg', n:10, from:'B', to:'C', k:'reply', text:'Operaciones confirmadas, en orden', row:11 },
+    { t:'msg', n:11, from:'C', to:'S', k:'call', text:'Operaciones confirmadas [HTTPS con autenticación mutua]', row:12 },
+    { t:'msg', n:12, from:'S', to:'C', k:'reply', text:'Acuse de recibo', row:13 },
+    { t:'msg', n:13, from:'C', to:'I', k:'call', text:'Transacciones confirmadas [XML de Coljuegos]', row:14 },
+    { t:'msg', n:14, from:'I', to:'C', k:'reply', text:'Acuse de recibo', row:15 },
+    { t:'zoneEnd' }
+  ]
+},
+d2: {
+  lanes: [
+    { id:'P', k:'ext', x:190, w:230, name:['Proveedor de juego','(crash)'] },
+    { id:'A', k:'cont', x:600, w:230, name:['Proceso de peticiones'] },
+    { id:'B', k:'db', x:1000, w:230, name:['Base del saldo','servidor que atiende'] },
+    { id:'Q', k:'db', x:1360, w:230, name:['Base del saldo','réplicas (2)'] }
+  ],
+  items: [
+    { t:'msg', n:1, from:'P', to:'A', k:'call', text:'Abono firmado, con su identificador [HTTPS]', row:0 },
+    { t:'msg', n:2, from:'A', to:'B', k:'lost', text:'Paso indivisible, sin confirmar: el servidor deja de responder', row:1 },
+    { t:'zone', c:'coral' },
+    { t:'note', over:['B','Q'], text:['Elección: vence el candado (20 s), las réplicas lo notan (≤ 5 s)','y Patroni promueve a la que tiene la libreta completa (~3 s)','≈ 28 s ≤ 30 s [S52][S40]'], row:2 },
+    { t:'note', over:['P','A'], text:['Sin respuesta en ~3 s [S14]: el proveedor reenvía','con el mismo identificador, hasta 4 envíos [F24][S46]'] },
+    { t:'msg', n:3, from:'P', to:'A', k:'call', text:'Reenvío', row:3 },
+    { t:'msg', n:4, from:'A', to:'P', k:'reply', text:'Error: no hay servidor que atienda', row:4 },
+    { t:'zoneEnd' },
+    { t:'note', over:['A','Q'], text:['El controlador prueba los 3 servidores y se queda con el que acepta escrituras [F49]'], row:5 },
+    { t:'msg', n:5, from:'P', to:'A', k:'call', text:'Reenvío, mismo identificador', row:6 },
+    { t:'msg', n:6, from:'A', to:'Q', k:'call', text:'Paso indivisible en la réplica promovida [JDBC]', row:7 },
+    { t:'frame', kind:'alt', label:'La operación original no se había confirmado' },
+    { t:'note', over:['B','Q'], text:['No está en la libreta: se aplica una vez (RES-03)'], row:8 },
+    { t:'else', label:'Se había confirmado y se perdió la respuesta' },
+    { t:'note', over:['B','Q'], text:['Está en la libreta: devuelve la respuesta guardada,','sin aplicarla otra vez (ADR-03)'], row:8 },
+    { t:'frameEnd' },
+    { t:'msg', n:7, from:'Q', to:'A', k:'reply', text:'Confirmado, 2 de 3 en disco: la promovida y la otra réplica', row:9 },
+    { t:'msg', n:8, from:'A', to:'P', k:'reply', text:'Resultado y saldo', row:10 },
+    { t:'note', over:['P','Q'], text:['Drenaje de ~90.000 operaciones [F24] a 6.900/s: 13,0 s, ~52 s con 4 envíos','p99 ≤ 250 ms antes de 5 min [S24]'] }
+  ]
+}};
+</script>
+
+<script>
+/* =====================================================================
+   VISOR. Pinta las constantes; no tiene contenido propio.
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), world = $('#world'), panel = $('#panel');
+const NS = 'http://www.w3.org/2000/svg';
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const isRef = s => /^(ADR|RES)-/.test(s);
+const el = (tag, cls, css) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) Object.assign(e.style, css); return e; };
+const px = n => n + 'px';
+/* Una sola línea que termina en [tecnología] se muestra en dos: texto y tecnología. */
+function splitTech(t) {
+  if (t.length !== 1) return t;
+  const m = t[0].match(/^(.*\S) (\[[^\]]+\])$/);
+  return m ? [m[1], m[2]] : t;
+}
+const labelHTML = t => { const [a, b] = splitTech(t); return `<span class="a">${esc(a)}</span>${b ? `<span class="b">${esc(b)}</span>` : ''}`; };
+
+const ICONS = {
+  sistema:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/>',
+  cont:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+  comp:'<path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M12 12l8-4.6M12 12v9.2M12 12L4 7.4"/>',
+  otro:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 12h8"/>',
+  ext:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 14l7-7M12 7h5v5"/>'
+};
+const icon = k => ICONS[k] ? `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>` : '';
+
+/* ---------- leyenda ---------- */
+const SW = {
+  persona:['Persona','var(--c-persona)'], sistema:['Sistema','var(--c-sistema)'], cont:['Contenedor','var(--c-cont)'],
+  comp:['Componente','var(--c-comp)'], otro:['Otro módulo','var(--c-otro)'], ext:['Sistema externo','var(--c-ext)']
+};
+const line = (dash, tip) => `<svg class="ln" width="40" height="12"><line x1="0" y1="6" x2="${tip === 'x' ? 30 : 32}" y2="6" stroke="var(--edge)" stroke-width="2"${dash ? ' stroke-dasharray="5 4"' : ''}/>${
+  tip === 'open' ? '<path d="M29 1.5l9 4.5-9 4.5" fill="none" stroke="var(--edge)" stroke-width="1.8"/>' :
+  tip === 'x' ? '<path d="M30 1l8 10M38 1l-8 10" stroke="var(--edge)" stroke-width="2"/>' :
+  '<path d="M30 1l8 5-8 5z" fill="var(--edge)"/>'}</svg>`;
+const zoneSw = v => `<span class="sw" style="background:var(${v});border:1px solid var(--line)"></span>`;
+const LEG = {
+  db:'<svg width="22" height="22" viewBox="0 0 22 22"><path d="M2 5v12c0 1.7 4 3 9 3s9-1.3 9-3V5" fill="var(--c-cont)"/><ellipse cx="11" cy="5" rx="9" ry="3" fill="var(--c-cont)" stroke="rgba(255,255,255,.6)"/></svg>Almacén',
+  sync:line(false) + 'Espera la respuesta', async:line(true) + 'No espera',
+  call:line(false) + 'Llamada', impl:line(true) + 'Implementa (del adaptador al puerto)',
+  boundary:'<span class="sw" style="border:2px dashed var(--boundary)"></span>Límite',
+  ring:'<span class="sw" style="border:1.5px solid var(--ring)"></span>Anillo',
+  core:'<span class="sw" style="background:var(--core);border:1.5px solid var(--boundary)"></span>Núcleo',
+  tech:'<code style="font:13px var(--mono);width:26px;text-align:center">[ ]</code>Tecnología',
+  'm-call':line(false) + 'Espera la respuesta', 'm-reply':line(true) + 'Respuesta',
+  'm-async':line(false, 'open') + 'No espera', 'm-lost':line(false, 'x') + 'No llega',
+  num:'<span class="sw" style="width:22px;height:22px;border-radius:50%;background:var(--edge);color:var(--bg);font:600 12px/22px var(--mono);text-align:center">1</span>Paso',
+  'z-blue':zoneSw('--z-blue') + 'Camino de la respuesta', 'z-gray':zoneSw('--z-gray') + 'Después de responder',
+  'z-coral':zoneSw('--z-coral') + 'Elección del servidor que atiende',
+  note:'<span class="sw" style="background:var(--note);border:1px solid var(--note-line)"></span>Nota',
+  frame:'<span class="sw" style="border:1.5px solid var(--boundary)"></span>Caso condicional'
+};
+const legendItem = k => `<span class="it">${SW[k] ? `<span class="sw" style="background:${SW[k][1]}"></span>${SW[k][0]}` : LEG[k]}</span>`;
+
+/* ---------- formas ---------- */
+function roundedPath(pts, r = 12) {
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [px0, py0] = pts[i - 1], [cx, cy] = pts[i], [nx, ny] = pts[i + 1];
+    const l1 = Math.hypot(cx - px0, cy - py0), l2 = Math.hypot(nx - cx, ny - cy);
+    const rr = Math.min(r, l1 / 2, l2 / 2);
+    d += ` L${cx - (cx - px0) / l1 * rr},${cy - (cy - py0) / l1 * rr} Q${cx},${cy} ${cx + (nx - cx) / l2 * rr},${cy + (ny - cy) / l2 * rr}`;
+  }
+  const last = pts[pts.length - 1];
+  return d + ` L${last[0]},${last[1]}`;
+}
+function cylinder(w, h, ry = 13) {
+  return `<svg class="cyl" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <path class="body" d="M0,${ry} A${w / 2},${ry} 0 0 1 ${w},${ry} V${h - ry} A${w / 2},${ry} 0 0 1 0,${h - ry} Z"/>
+    <path class="lid" d="M1,${ry} A${w / 2 - 1},${ry} 0 0 0 ${w - 1},${ry}"/></svg>`;
+}
+function nodeHTML(n) {
+  const desc = n.lines.filter(s => !isRef(s)), refs = n.lines.filter(isRef);
+  return `${n.k === 'db' ? cylinder(n.w, n.h) : ''}${n.k === 'persona' ? '<span class="head"></span>' : ''}${icon(n.k)}
+    <div class="nm">${esc(n.name)}</div>
+    ${n.tag ? `<div class="tg">[${esc(n.tag)}]</div>` : ''}
+    ${desc.length ? `<div class="ds">${desc.map(esc).join(' ')}</div>` : ''}
+    ${refs.map(r => `<div class="rf">${esc(r)}</div>`).join('')}`;
+}
+
+/* ---------- estado ---------- */
+let VIEW = null, byId = {}, recs = [], steps = [], stepAt = -1, svg = null;
+
+function frameWorld(v) {
+  world.innerHTML = ''; byId = {}; recs = []; steps = []; stepAt = -1;
+  world.style.width = px(v.w);
+  const tt = el('div', 'vtitle', { left:px(v.titleAt[0]), top:px(v.titleAt[1]), width:px(v.titleAt[2]) });
+  tt.innerHTML = `<div class="k">${esc(v.kicker)}</div><h1>${esc(v.title)}</h1>`;
+  world.appendChild(tt);
+  const lg = el('div', 'legend' + (v.legendAt[2] === 'row' ? ' row' : ''), { left:px(v.legendAt[0]), top:px(v.legendAt[1]) });
+  lg.innerHTML = '<span class="t">Leyenda</span>' + v.legend.map(legendItem).join('');
+  world.appendChild(lg);
+  svg = document.createElementNS(NS, 'svg');
+  svg.innerHTML = `<defs><marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L12,6 L0,11.5 Z"/></marker></defs>`;
+  world.appendChild(svg);
+}
+function sizeWorld(w, h) {
+  world.style.height = px(h); svg.setAttribute('width', w); svg.setAttribute('height', h);
+}
+function addNode(n, cls) {
+  const e = el('div', `node k-${n.k}${cls ? ' ' + cls : ''}`, { left:px(n.x), top:px(n.y), width:px(n.w), height:n.h ? px(n.h) : 'auto' });
+  e.dataset.id = n.id;
+  world.appendChild(e);
+  byId[n.id] = { n, el:e, recs:[] };
+  e.addEventListener('mouseenter', () => lens({ node:n.id }));
+  e.addEventListener('mouseleave', restoreLens);
+  e.addEventListener('click', ev => { if (!moved) { ev.stopPropagation(); selectNode(n.id); } });
+  return e;
+}
+function hook(rec, targets) {
+  targets.forEach(t => {
+    t.addEventListener('mouseenter', () => lens({ rec }));
+    t.addEventListener('mouseleave', restoreLens);
+    t.addEventListener('click', ev => { if (!moved) { ev.stopPropagation(); selectRec(rec); } });
+  });
+}
+
+/* ---------- niveles 1 a 3 ---------- */
+function renderGraph(v) {
+  frameWorld(v); sizeWorld(v.w, v.h);
+  (BOUNDS[v.id] || []).forEach(b => {
+    const e = el('div', 'boundary' + (b.s ? ' ' + b.s : ''), { left:px(b.x), top:px(b.y), width:px(b.w), height:px(b.h) });
+    e.innerHTML = `<span>${esc(b.name)}${b.tag ? ` · <i>[${esc(b.tag)}]</i>` : ''}</span>`;
+    world.insertBefore(e, svg);
+  });
+  NODES[v.id].forEach(n => { addNode(n).innerHTML = nodeHTML(n); });
+  EDGES[v.id].forEach(e => {
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'edge' + (e.a ? ' async' : ''));
+    const d = roundedPath(e.p);
+    g.innerHTML = `<path class="l" d="${d}" marker-end="url(#arrow)"/><path class="hit" d="${d}"/>`;
+    svg.appendChild(g);
+    const rec = { type:'edge', e, from:e.from, to:e.to, parts:[g], i:recs.length };
+    if (e.t.length) {
+      const lb = el('div', 'elabel' + (e.wrap ? ' wrap' : ''), { left:px(e.l[0]), top:px(e.l[1]), maxWidth:px(e.mw || 360) });
+      lb.innerHTML = labelHTML(e.t);
+      world.appendChild(lb); rec.parts.push(lb);
+    }
+    recs.push(rec); byId[e.from].recs.push(rec); byId[e.to].recs.push(rec);
+    hook(rec, [g.querySelector('.hit'), ...rec.parts.slice(1)]);
+  });
+}
+
+/* ---------- diagrama dinámico ---------- */
+function renderSeq(v) {
+  frameWorld(v);
+  const S0 = SEQ[v.id], lane = {};
+  const cardTop = 128;
+  let cardBottom = 0;
+  S0.lanes.forEach(L => {
+    const n = { id:L.id, k:L.k, x:L.x - L.w / 2, y:cardTop, w:L.w, name:L.name.join(' '), lines:[] };
+    const e = addNode(n, 'part');
+    e.innerHTML = `${L.k === 'db' ? '' : icon(L.k)}<div class="nm">${L.name.map(esc).join('<br>')}</div>`;
+    lane[L.id] = L;
+  });
+  const hMax = Math.max(...S0.lanes.map(L => byId[L.id].el.offsetHeight));
+  cardBottom = cardTop + hMax;
+  S0.lanes.forEach(L => {
+    const e = byId[L.id].el; e.style.height = px(hMax);
+    if (L.k === 'db') e.insertAdjacentHTML('afterbegin', cylinder(L.w, hMax));
+  });
+
+  const xs = S0.lanes.map(L => L.x), left = Math.min(...xs) - 125, right = Math.max(...xs) + 125;
+  let y = cardBottom + 34;
+  const zones = [], frames = [];
+  const extend = (a, b) => frames.forEach(f => { f.minX = Math.min(f.minX, a); f.maxX = Math.max(f.maxX, b); });
+
+  S0.items.forEach(it => {
+    if (it.t === 'zone') { zones.push({ c:it.c, y0:y - 12 }); y += 6; return; }
+    if (it.t === 'zoneEnd') {
+      const z = zones.pop(), ze = el('div', 'zone ' + z.c, { left:px(left - 10), top:px(z.y0), width:px(right - left + 20), height:px(y - z.y0 + 4) });
+      world.insertBefore(ze, svg); y += 30; return;
+    }
+    if (it.t === 'frame') { frames.push({ kind:it.kind, label:it.label, y0:y, minX:Infinity, maxX:-Infinity, elses:[] }); y += 40; return; }
+    if (it.t === 'else') { frames[frames.length - 1].elses.push({ y, label:it.label }); y += 40; return; }
+    if (it.t === 'frameEnd') {
+      const f = frames.pop(), x0 = f.minX - 30, x1 = f.maxX + 30;
+      const fe = el('div', 'frame', { left:px(x0), top:px(f.y0), width:px(x1 - x0), height:px(y - f.y0 + 4) });
+      fe.innerHTML = `<div class="fh">${f.kind}<i>${esc(f.label)}</i></div>` +
+        f.elses.map(s => `<div class="else" style="top:${s.y - f.y0}px"><span><b>else</b>${esc(s.label)}</span></div>`).join('');
+      world.insertBefore(fe, svg); y += 26; return;
+    }
+    if (it.t === 'note') {
+      const lx = it.over.map(id => lane[id].x);
+      const a = Math.min(...lx), b = Math.max(...lx);
+      const x0 = it.over.length === 1 ? a - 175 : a - 80, x1 = it.over.length === 1 ? a + 175 : b + 80;
+      const ne = el('div', 'seqnote' + (it.row !== undefined ? ' click' : ''), { left:px(x0), top:px(y), width:px(x1 - x0) });
+      ne.innerHTML = it.text.map(esc).join('<br>');
+      world.appendChild(ne);
+      extend(x0, x1);
+      const rec = { type:'note', it, parts:[ne], lanes:it.over, i:recs.length };
+      recs.push(rec);
+      if (it.row !== undefined) { hook(rec, [ne]); steps[it.row] = steps[it.row] || rec; }
+      y += ne.offsetHeight + 22; return;
+    }
+    /* mensaje */
+    const x1 = lane[it.from].x, x2 = lane[it.to].x, dir = Math.sign(x2 - x1);
+    const span = Math.abs(x2 - x1);
+    const lw = Math.max(span - 30, 330);
+    const lb = el('div', 'mlabel', { width:px(lw), left:px((x1 + x2) / 2 - lw / 2), top:px(y) });
+    lb.innerHTML = labelHTML([it.text]);
+    world.appendChild(lb);
+    const ay = y + lb.offsetHeight + 17;
+    const xa = x1 + dir * 16, xb = x2 - dir * (it.k === 'lost' ? 40 : 3);
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'msg ' + it.k);
+    const tip = it.k === 'async' ? `<path class="tip open" d="M${xb - dir * 12},${ay - 6} L${xb},${ay} L${xb - dir * 12},${ay + 6}"/>`
+      : it.k === 'lost' ? `<path class="tip" d="M${xb - 7},${ay - 7} L${xb + 7},${ay + 7} M${xb + 7},${ay - 7} L${xb - 7},${ay + 7}"/>`
+      : `<path class="tip" d="M${xb - dir * 13},${ay - 6.5} L${xb},${ay} L${xb - dir * 13},${ay + 6.5} Z"/>`;
+    const end = it.k === 'lost' ? xb : xb - dir * 10;
+    g.innerHTML = `<path class="l" d="M${xa},${ay} L${end},${ay}"/>${tip}<path class="hit" d="M${xa},${ay} L${xb},${ay}"/>`;
+    svg.appendChild(g);
+    const num = el('div', 'num', { left:px(x1), top:px(ay) });
+    num.textContent = it.n;
+    world.appendChild(num);
+    extend(Math.min(x1, x2) - 20, Math.max(x1, x2) + 20);
+    const rec = { type:'msg', it, from:it.from, to:it.to, parts:[g, lb, num], i:recs.length };
+    recs.push(rec); byId[it.from].recs.push(rec); byId[it.to].recs.push(rec);
+    hook(rec, [g.querySelector('.hit'), lb]);
+    steps[it.row] = rec;
+    y = ay + 30;
+  });
+  const h = y + 30;
+  S0.lanes.forEach(L => {
+    const ln = document.createElementNS(NS, 'line');
+    ln.setAttribute('class', 'lifeline');
+    ln.setAttribute('x1', L.x); ln.setAttribute('x2', L.x); ln.setAttribute('y1', cardBottom); ln.setAttribute('y2', h - 20);
+    svg.insertBefore(ln, svg.firstChild.nextSibling);
+  });
+  v.h = h; sizeWorld(v.w, h);
+  /* Cabecera fija: copia de los participantes, visible al bajar. */
+  const heads = $('#heads'); heads.innerHTML = '';
+  S0.lanes.forEach(L => {
+    const c = byId[L.id].el.cloneNode(true);
+    c.classList.remove('on', 'sel'); c.style.top = '0px';
+    heads.appendChild(c);
+  });
+  heads.style.width = px(v.w); heads.style.height = px(cardBottom - cardTop);
+  v.cardBottom = cardBottom;
+}
+
+function render(v) {
+  VIEW = v;
+  (v.type === 'seq' ? renderSeq : renderGraph)(v);
+  $('#stepbar').classList.toggle('on', v.type === 'seq');
+  updateStepbar();
+  closePanel(); fit();
+}
+
+/* ---------- lente y selección ---------- */
+let selected = null;
+function clearOn() { world.querySelectorAll('.on').forEach(x => x.classList.remove('on')); world.classList.remove('lens'); }
+function mark(rec) {
+  rec.parts.forEach(p => p.classList.add('on'));
+  [rec.from, rec.to, ...(rec.lanes || [])].forEach(id => id && byId[id] && byId[id].el.classList.add('on'));
+}
+function lens(t) {
+  clearOn(); world.classList.add('lens');
+  if (t.node) { byId[t.node].el.classList.add('on'); byId[t.node].recs.forEach(mark); }
+  else mark(t.rec);
+}
+function restoreLens() { selected ? lens(selected) : clearOn(); }
+function clearSel() { world.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); }
+
+function rowDL(ref, skip) {
+  if (!ref) return '';
+  const t = TABLES[ref[0]], row = t.rows[ref[1]];
+  return '<dl>' + t.cols.map((c, i) => skip.includes(i) ? '' : `<div><dt>${c}</dt><dd>${row[i]}</dd></div>`).join('') + '</dl>';
+}
+const KIND = { persona:'Persona', sistema:'Sistema de software', cont:'Contenedor', comp:'Componente', otro:'Otro módulo', ext:'Sistema externo', db:'Almacén de datos' };
+const MSGK = { call:'espera la respuesta', reply:'respuesta', async:'no espera', lost:'no llega' };
+const recTitle = r => r.type === 'msg' ? `${r.it.n} · ${r.it.text}` : r.type === 'note' ? r.it.text.join(' ') : r.e.t.join(' ') || '(sin etiqueta)';
+function selectNode(id) {
+  const o = byId[id], n = o.n;
+  selected = { node:id }; clearSel(); o.el.classList.add('sel'); lens(selected);
+  const rel = o.recs.map(r => {
+    const out = r.from === id, other = byId[out ? r.to : r.from].n.name;
+    const how = r.type === 'msg' ? MSGK[r.it.k] : VIEW.id === 'n3' ? (r.e.a ? 'implementa' : 'llamada') : (r.e.a ? 'no espera' : 'espera');
+    return `<li><button type="button" data-rec="${r.i}"><span class="dir">${out ? '→ ' : '← '}${esc(other)} · ${how}</span>${esc(recTitle(r))}</button></li>`;
+  }).join('');
+  const desc = n.lines.filter(x => !isRef(x));
+  openPanel(`<div class="k">${VIEW.type === 'seq' ? 'Participante · ' : ''}${KIND[n.k]}</div><h2>${esc(n.name)}</h2>
+    ${n.tag ? `<div class="tag">[${esc(n.tag)}]</div>` : ''}
+    ${desc.length ? `<p style="margin:10px 0 0;font-size:14.5px">${desc.map(esc).join(' ')}</p>` : ''}
+    ${n.lines.filter(isRef).map(x => `<div class="tag" style="margin-top:6px">${esc(x)}</div>`).join('')}
+    ${n.d ? '<h3>Ficha</h3>' + rowDL(n.d, [0]) : ''}
+    <h3>${VIEW.type === 'seq' ? 'Mensajes' : 'Relaciones'} (${o.recs.length})</h3><ul>${rel}</ul>`);
+  reveal(o.el);
+}
+function selectRec(r) {
+  selected = { rec:r }; clearSel(); r.parts.forEach(p => p.classList.add('sel')); lens(selected);
+  if (r.type === 'edge') {
+    const f = byId[r.from].n, t = byId[r.to].n;
+    const how = VIEW.id === 'n3' ? (r.e.a ? 'implementa' : 'llamada') : (r.e.a ? 'no espera la respuesta' : 'espera la respuesta');
+    const [a, b] = splitTech(r.e.t);
+    openPanel(`<div class="k">Relación · ${how}</div><h2>${esc(a || '(sin etiqueta)')}</h2>${b ? `<div class="tag">${esc(b)}</div>` : ''}
+      <h3>Extremos</h3><ul>
+        <li><button type="button" data-node="${f.id}"><span class="dir">Origen</span>${esc(f.name)}</button></li>
+        <li><button type="button" data-node="${t.id}"><span class="dir">Destino</span>${esc(t.name)}</button></li></ul>
+      ${r.e.d ? '<h3>Ficha</h3>' + rowDL(r.e.d, []) : ''}`);
+    reveal(r.parts[1] || r.parts[0]);
+  } else {
+    const row = r.it.row, ref = row !== undefined ? [VIEW.table, row] : null;
+    const pos = row !== undefined ? ` · ${row + 1} de ${TABLES[VIEW.table].rows.length}` : '';
+    if (r.type === 'msg') {
+      const [a, b] = splitTech([r.it.text]);
+      openPanel(`<div class="k">Paso ${r.it.n} · ${MSGK[r.it.k]}${pos}</div><h2>${esc(a)}</h2>${b ? `<div class="tag">${esc(b)}</div>` : ''}
+        <h3>Ficha</h3>${rowDL(ref, [0])}`);
+    } else {
+      openPanel(`<div class="k">Nota${pos}</div><h2 style="font-size:22px">${r.it.text.map(esc).join(' ')}</h2>
+        ${ref ? '<h3>Ficha</h3>' + rowDL(ref, [0]) : ''}`);
+    }
+    stepAt = row !== undefined ? row : stepAt; updateStepbar();
+    reveal(r.parts[r.type === 'msg' ? 1 : 0]);
+  }
+}
+function openPanel(html) { $('#pBody').innerHTML = html; panel.classList.add('open'); }
+function closePanel() { panel.classList.remove('open'); selected = null; clearSel(); clearOn(); }
+$('#pBody').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.rec) selectRec(recs[+b.dataset.rec]);
+  if (b.dataset.node) selectNode(b.dataset.node);
+});
+$('#pClose').addEventListener('click', closePanel);
+panel.addEventListener('pointerdown', ev => ev.stopPropagation());
+panel.addEventListener('wheel', ev => ev.stopPropagation());
+
+/* Si el panel tapa lo elegido, corre la vista. */
+function reveal(target) {
+  const st = stage.getBoundingClientRect(), b = target.getBoundingClientRect();
+  const limit = st.right - panel.offsetWidth - 24;
+  let dx = 0, dy = 0;
+  if (b.right > limit) dx = -Math.min(b.right - limit, b.left - st.left - 24);
+  if (VIEW.type === 'seq') dy = (st.top + st.height * 0.42) - (b.top + b.height / 2);
+  else if (b.top < st.top + 24 || b.bottom > st.bottom - 24) dy = (st.top + st.height / 2) - (b.top + b.height / 2);
+  if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+    world.classList.add('anim'); TX += dx; TY += dy; apply();
+    setTimeout(() => world.classList.remove('anim'), 300);
+  }
+}
+
+/* ---------- paso a paso (dinámico) ---------- */
+function updateStepbar() {
+  if (!VIEW || VIEW.type !== 'seq') return;
+  const n = TABLES[VIEW.table].rows.length;
+  $('#stepPos').textContent = stepAt < 0 ? `${n} filas en la tabla` : `Fila ${stepAt + 1} de ${n}`;
+}
+function goStep(d) {
+  if (!VIEW || VIEW.type !== 'seq') return;
+  const n = TABLES[VIEW.table].rows.length;
+  let i = stepAt;
+  do { i += d; } while (i >= 0 && i < n && !steps[i]);
+  if (i < 0 || i >= n) return;
+  if (S < 0.95) { const r = stage.getBoundingClientRect(); zoomAt(1 / S, r.width / 2, r.height / 2); }
+  selectRec(steps[i]);
+}
+$('#stepPrev').addEventListener('click', () => goStep(-1));
+$('#stepNext').addEventListener('click', () => goStep(1));
+
+/* ---------- zoom y desplazamiento ---------- */
+let S = 1, TX = 0, TY = 0, moved = false;
+function apply() {
+  world.style.transform = `translate(${TX}px,${TY}px) scale(${S})`;
+  const g = 24 * S;
+  stage.style.backgroundSize = `${g}px ${g}px`;
+  stage.style.backgroundPosition = `${TX}px ${TY}px`;
+  $('#zPct').textContent = Math.round(S * 100) + ' %';
+  const heads = $('#heads');
+  if (VIEW && VIEW.type === 'seq' && TY + VIEW.cardBottom * S < 0) {
+    heads.classList.add('on'); heads.style.transform = `translate(${TX}px,12px) scale(${S})`;
+  } else heads.classList.remove('on');
+}
+function fit() {
+  const r = stage.getBoundingClientRect(), m = 16;
+  if (VIEW.type === 'seq') {
+    S = Math.min(1.1, (r.width - 2 * m) / VIEW.w);
+    TX = (r.width - VIEW.w * S) / 2; TY = m;
+  } else {
+    S = Math.min((r.width - 2 * m) / VIEW.w, (r.height - 2 * m) / VIEW.h);
+    TX = (r.width - VIEW.w * S) / 2;
+    TY = m + (r.height - 2 * m - VIEW.h * S) / 2;
+  }
+  apply();
+}
+function zoomAt(f, cx, cy) {
+  const ns = Math.min(3, Math.max(0.2, S * f));
+  TX = cx - (cx - TX) * ns / S; TY = cy - (cy - TY) * ns / S; S = ns; apply();
+}
+function zoomCenter(f) { const r = stage.getBoundingClientRect(); zoomAt(f, r.width / 2, r.height / 2); }
+stage.addEventListener('wheel', ev => {
+  ev.preventDefault();
+  const r = stage.getBoundingClientRect();
+  if (VIEW.type === 'seq' && !ev.ctrlKey) {
+    if (ev.shiftKey) TX -= ev.deltaY; else { TX -= ev.deltaX; TY -= ev.deltaY; }
+    TY = Math.min(16, Math.max(r.height - VIEW.h * S - 80, TY));
+    return apply();
+  }
+  zoomAt(Math.exp(-ev.deltaY * 0.0015), ev.clientX - r.left, ev.clientY - r.top);
+}, { passive:false });
+let drag = null;
+stage.addEventListener('pointerdown', ev => {
+  if (ev.target.closest('.panel, .stepbar')) return;
+  drag = { x:ev.clientX, y:ev.clientY, tx:TX, ty:TY }; moved = false;
+});
+addEventListener('pointermove', ev => {
+  if (!drag) return;
+  const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+  if (!moved && Math.hypot(dx, dy) > 4) { moved = true; stage.classList.add('drag'); }
+  if (moved) { TX = drag.tx + dx; TY = drag.ty + dy; apply(); }
+});
+addEventListener('pointerup', () => { drag = null; stage.classList.remove('drag'); setTimeout(() => moved = false, 0); });
+stage.addEventListener('click', ev => { if (!moved && !ev.target.closest('.node, .elabel, .mlabel, .seqnote.click, .panel, .stepbar')) closePanel(); });
+$('#zIn').addEventListener('click', () => zoomCenter(1.2));
+$('#zOut').addEventListener('click', () => zoomCenter(1 / 1.2));
+$('#zFit').addEventListener('click', fit);
+addEventListener('resize', () => VIEW && fit());
+
+/* ---------- vistas, tema y presentación ---------- */
+const nav = $('#views');
+VIEWS.forEach(v => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.role = 'tab'; b.dataset.view = v.id;
+  b.innerHTML = `<kbd>${v.key}</kbd>${v.tab}`;
+  b.addEventListener('click', () => go(v.id));
+  nav.appendChild(b);
+});
+function go(id) {
+  const v = VIEWS.find(x => x.id === id) || VIEWS[0];
+  nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v.id));
+  history.replaceState(null, '', '#' + v.id);
+  $('#backLink').href = 'Casino-Andino-Bloque-4.html#' + (v.type === 'seq' ? 'dinamico' : 'c4');
+  render(v);
+}
+function toggleTheme() {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('ca-c4-theme', t); } catch (_) {}
+}
+function togglePresent() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.().catch(() => {});
+}
+document.addEventListener('fullscreenchange', () => {
+  document.documentElement.classList.toggle('present', !!document.fullscreenElement);
+  setTimeout(fit, 60);
+});
+$('#themeBtn').addEventListener('click', toggleTheme);
+$('#presentBtn').addEventListener('click', togglePresent);
+addEventListener('keydown', ev => {
+  if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const v = VIEWS.find(x => x.key === ev.key);
+  if (v) return go(v.id);
+  if (ev.key === '+' || ev.key === '=') zoomCenter(1.2);
+  else if (ev.key === '-') zoomCenter(1 / 1.2);
+  else if (ev.key === '0') fit();
+  else if (ev.key === 't' || ev.key === 'T') toggleTheme();
+  else if (ev.key === 'f' || ev.key === 'F') togglePresent();
+  else if (ev.key === 'Escape') closePanel();
+  else if (ev.key === 'ArrowRight') { ev.preventDefault(); goStep(1); }
+  else if (ev.key === 'ArrowLeft') { ev.preventDefault(); goStep(-1); }
+});
+addEventListener('hashchange', () => go(location.hash.slice(1)));
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => go(location.hash.slice(1) || 'n1'));
+</script>
+</body>
+</html>

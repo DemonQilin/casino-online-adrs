@@ -4,7 +4,7 @@ Proyecto final de Arquitectura de Software (ITM, Equipo 8). Desarrolla de forma 
 
 ## Empieza por aquí
 
-- **La entrega más reciente:** la [presentación del Bloque 4](./bloque-4/Casino%20Andino.html) (ábrela en el navegador), el [ADR de estilo](./bloque-4/08-adr-estilo.md) (ADR-06) y la [plantilla de la entrega](./bloque-4/plantilla-entrega.md).
+- **La entrega más reciente:** la [presentación del Bloque 4](./bloque-4/Casino-Andino-Bloque-4.html) (ábrela en el navegador), el [ADR de estilo](./bloque-4/08-adr-estilo.md) (ADR-06) y la [plantilla de la entrega](./bloque-4/plantilla-entrega.md).
 - **Las decisiones de las que sale el estilo:** los [ADR aceptados](./bloque-3/06-adrs.md) del Bloque 3, con su Decision, su "hasta dónde" y sus Consequences.
 - **De dónde salen los ADR:** los [escenarios](./bloque-2/06-escenarios.md) y las [opciones consideradas](./bloque-2/07-adrs.md) del Bloque 2.
 - **Cómo se llegó:** lee las fases de cada bloque en orden.
@@ -16,7 +16,7 @@ Proyecto final de Arquitectura de Software (ITM, Equipo 8). Desarrolla de forma 
 |:-:|---|---|---|
 | 2 | Atributos de calidad, escenarios y ADR | Entregado | [Casino Andino.html](./bloque-2/Casino%20Andino.html) |
 | 3 | Tácticas y sizing | Entregado | [Casino Andino.html](./bloque-3/Casino%20Andino.html) |
-| 4 | Estilos arquitectónicos y modelado C4 | Entregado | [Casino Andino.html](./bloque-4/Casino%20Andino.html) |
+| 4 | Estilos arquitectónicos y modelado C4 | Entregado | [Casino-Andino-Bloque-4.html](./bloque-4/Casino-Andino-Bloque-4.html) y el [visor C4](./bloque-4/Casino-Andino-C4.html) |
 
 ## Índice del Bloque 4 · Estilos arquitectónicos y modelado C4
 
@@ -35,6 +35,7 @@ Proyecto final de Arquitectura de Software (ITM, Equipo 8). Desarrolla de forma 
 | 10 | [Revisión integral](./bloque-4/10-revision.md) | Autoevaluación, hallazgos H26 a H38 y riesgos; prevalece sobre las fases |
 | 11 | [Integración](./bloque-4/11-integracion.md) | El punto débil, lo que el equipo reconoce y lo que se integró en la entrega |
 | 12 | [Limpieza de la entrega](./bloque-4/12-limpieza-de-la-entrega.md) | La entrega sin referencias internas, y dónde vive lo que se quitó |
+| 13 | [Visor C4](./bloque-4/13-visor-c4.md) | Los cinco diagramas sacados de la presentación a un visor a pantalla completa |
 | — | [Plantilla de la entrega](./bloque-4/plantilla-entrega.md) | El resumen en texto plano que lee el docente, transcrito de las fases |
 
 ## Índice del Bloque 3 · Tácticas y sizing
