@@ -218,7 +218,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
       <p class="sub">Las diez tácticas compran garantías, no capacidad. Con ellas el sistema sigue aguantando ~10.000 operaciones de saldo por segundo; al superarlo ya no se pierde dinero ni se duplica nada: se pierde la jugada.</p>
     </div>
     <div class="card">
-      <div class="card-head"><h3>Operaciones de saldo por segundo</h3><span class="src">base única · límite 10.000–14.000 /s · F34 S36</span></div>
+      <div class="card-head"><h3>Operaciones de saldo por segundo</h3><span class="src">base única · límite 7.000–14.000 /s (diseño 10.000) · F34 S36 S47</span></div>
       <div id="rulerMain"></div>
     </div>
     <div class="stats">
@@ -579,6 +579,7 @@ function renderRuler(el, marks){
 const RULER_MAIN = [
   {v:3000, n:'3.000', t:'pico · S6', c:'cyan', pos:'top'},
   {v:10000, n:'~10.000', t:'límite · 3,3 × el pico', c:'amber', pos:'top'},
+  {v:7500, n:'7.500', t:'ADR-02 (a)', c:'ink', pos:'top'},
   {v:15000, n:'15.000', t:'X1 · pico × 5', c:'red', pos:'top'},
   {v:4000, n:'4.000', t:'ráfaga', c:'cyan', pos:'bot'},
   {v:6500, n:'6.500', t:'admisión ADR-05', c:'ink', pos:'bot'},

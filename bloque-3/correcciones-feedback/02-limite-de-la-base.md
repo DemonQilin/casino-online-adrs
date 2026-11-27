@@ -148,7 +148,7 @@ Reemplaza la tabla de `08` §5. Valores con L = 10.000.
 | `plantilla-entrega.md` §7 | Margen sobre el pico como rango; primer componente que se satura, con la salvedad del §3 |
 | `plantilla-entrega.md` §8 | TAC-03 desde ~7.100/s con 4 copias; tope de 6.500/s (65 % de L), 57 % rechazadas, drenaje 229 s, margen 1,3 |
 | `plantilla-entrega.md` §10 | Puntos débiles 1 y 2 reescritos: el límite ya no sostiene un margen; las copias tienen fuente |
-| `Casino Andino.html` | `LIM`, `X1STEP`, `X1TAC`, `ADR` (ADR-02 condición (a)), bloque del tope de X1, `RULER_MAIN` y `RULER_X1` (marca de 6.500 en lugar de 7.500 como tope de ADR-05; la de 7.500 se queda como "deja de caber la ráfaga"), resumen de la portada |
+| `Casino Andino.html` | `LIM`, `X1STEP`, `X1TAC`, `ADR` (ADR-02 condición (a)), bloque del tope de X1, `RULER_MAIN` y `RULER_X1` (marca de 6.500 en lugar de 7.500 como tope de ADR-05; la de 7.500 se queda como condición (a) de ADR-02: "ADR-02 (a)" en `RULER_MAIN`, "deja de caber la ráfaga" en `RULER_BASE` y en la escalera `X1STEP`; en `RULER_X1` no cabe junto a la de ~7.100), y el encabezado de la regla de la portada pasa a "límite 7.000–14.000 /s (diseño 10.000)", resumen de la portada |
 
 ---
 
