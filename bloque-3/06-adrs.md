@@ -429,3 +429,22 @@ Nota agregada al final de `bloque-2/07-adrs.md` al cerrar el punto de control. E
 | 3 | Redacción de cada Decision | **La de §2 a §5** | — |
 
 La fase 7 (interacción y límites) puede arrancar.
+
+---
+
+## 10. Notas del Bloque 4 (27 de noviembre de 2026)
+
+Estas notas no cambian ninguna Decision. Enlazan lo que el Bloque 4 encontró al deducir el estilo y modelarlo (`bloque-4/08-adr-estilo.md`, ADR-06).
+
+**ADR-02.**
+- *La detección no es de 150 a 300 ms.* Con la tecnología elegida para la base (`bloque-4/05-modelo-c4.md` §1.4), la caída del servidor que atiende se declara cuando vence un candado de 20 s, no con la señal de vida de TAC-02. La detección pasa de ≤ 0,3 s a ~25 s, y la elección completa toma ≈ 28 s [S52]. La medida se sigue cumpliendo: ≤ 30 s [S40], 0 operaciones confirmadas perdidas y las mismas ~90.000 reenviadas [F24]. Lo que no se cumple es el mecanismo literal de TAC-02, y el margen para reconectar se reduce a ~2 s.
+- *Con dos de tres servidores caídos, la base deja de confirmar* (H1, `bloque-4/06-diagrama-dinamico.md` §5.1). No confirma con una sola copia.
+- *La aplicación no cancela la espera de la confirmación* (H2 y RES-20, mismo archivo, §5.2). Una espera cancelada haría visible una operación que no se copió.
+- *La condición de revisión (a)*, ya corregida al 75 % del límite medido, es también el umbral para separar más del ADR-06.
+
+**ADR-03.** Su Decision, con el identificador y el saldo en el mismo paso indivisible (RES-05), es la que fija un solo despliegue y una sola base en ADR-06. Si se cruza el umbral para separar más, el registro de identificadores se reparte junto con el saldo, por la misma cuenta, para que esa Decision siga en pie dentro de cada grupo de servidores.
+
+**ADR-05** (Decision en `correcciones-feedback/02-limite-de-la-base.md` §5).
+- *El tope necesita un solo conteo* (RES-13), y es una de las razones por las que ADR-06 descarta los microservicios.
+- *En X1, con dos servidores de aplicación,* el tope de 6.500/s se reparte fijo entre los dos procesos de peticiones, 3.250/s cada uno (`bloque-4/05-modelo-c4.md` §4.1).
+- *Su 65 % del límite medido* es el umbral para volver a juntar del ADR-06.
