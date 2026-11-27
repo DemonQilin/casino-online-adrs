@@ -304,3 +304,26 @@ Si el punto de control saca o fusiona alguna, las demás conservan su número (i
 | 3 | Validación | **Validadas** las 14 restricciones de tácticas y ADR (§2), lo que no produce regla (§3) y el registro de TAC-11 y TAC-12 (§1.2) | — |
 
 La fase 3 (matriz y retrato) puede arrancar.
+
+---
+
+## 10. Cambio posterior al punto de control (27 de noviembre de 2026)
+
+**Qué cambia.** Entran dos restricciones nuevas, de origen "framework", como prevén §7 de esta fase y la tarea 5.0 del plan. Nacen en `bloque-4/05-modelo-c4.md` §2, donde se eligió el framework; el texto aprobado de esta fase no se toca.
+
+**RES-18**
+- Viene de: framework (`bloque-4/05-modelo-c4.md` §1.2). El contenedor de inyección permite que cualquier componente dependa de cualquier otro.
+- Restricción: Como construimos sobre un framework cuyo contenedor de inyección conecta cualquier componente con cualquier otro, nuestro sistema **ya no puede** confiar en las carpetas para separar módulos y anillos: **siempre debe** verificar con una prueba automática que ningún módulo entra a otro fuera de su API y que el núcleo del saldo no depende de los adaptadores.
+- Eje que afecta: código.
+
+**RES-19**
+- Viene de: framework (`bloque-4/05-modelo-c4.md` §1.2). La transacción declarada se abre solo cuando la llamada entra por el intermediario del framework [F51].
+- Restricción: Como construimos sobre un framework que abre una transacción declarada solo cuando la llamada entra desde otro componente, el paso indivisible de RES-05 **ya no puede** depender de una anotación en el núcleo ni de una llamada interna del mismo componente: **siempre debe** abrirse de forma explícita en el adaptador de persistencia, detrás de un puerto que el caso de uso invoca.
+- Eje que afecta: código.
+
+**Resumen por eje, actualizado** (§2.1): código pasa a RES-06, RES-07, RES-08, RES-14, RES-18 y RES-19; los demás ejes no cambian. Total: 6 + 3 + 7 + 3 = 19 restricciones por eje principal.
+
+**Correspondencia con la plantilla** (§6): RES-18 → R18 y RES-19 → R19.
+
+**Archivos tocados:** `bloque-4/02-arqueologia.md` (esta sección), `bloque-4/03-matriz-y-retrato.md` §12 y `bloque-4/05-modelo-c4.md` §2 y §8.
+

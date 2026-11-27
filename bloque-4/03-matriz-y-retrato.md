@@ -276,3 +276,19 @@ La transcripción completa se hace en la fase 11, desde la tabla de §2. El retr
 | 3 | Validación | **Validados** la matriz (§2), los filtros (§5) y el retrato (§6), con las dos frases sin presión de §7 | — |
 
 La fase 4 (estilo deducido y alternativa descartada) puede arrancar.
+
+---
+
+## 12. Cambio posterior al punto de control (27 de noviembre de 2026)
+
+**Qué cambia.** La matriz recibe las dos filas de las restricciones del framework (`bloque-4/02-arqueologia.md` §10), nacidas en `bloque-4/05-modelo-c4.md` §2. El texto aprobado de esta fase no se toca.
+
+| RES | Atributo | Táctica u origen | Restricción que impone | Estilo que empuja | Eje |
+|-----|----------|------------------|------------------------|-------------------|-----|
+| RES-18 | Mantenibilidad (modularidad) | Framework: inyección sin fronteras | Las fronteras de módulo y de anillo se verifican con una prueba, no con carpetas | **No cambia el estilo**: es lo que vuelve verificable al monolito modular y a la hexagonal (fase 7, tarea 7.2) | Código |
+| RES-19 | Compatibilidad | Framework: transacción por intermediario | El paso indivisible se abre de forma explícita en el adaptador, detrás de un puerto | **Hexagonal**: la transacción es infraestructura y queda fuera del núcleo | Código |
+
+**Lectura.** Ninguna de las dos cambia el estilo de un eje, la combinación de la fase 4 ni el retrato (§6). En la lectura por eje (§4), RES-19 se suma a las filas que empujan hexagonal en el saldo, y RES-18 no empuja estilo: obliga a verificar el que ya existe.
+
+**Archivos tocados:** `bloque-4/03-matriz-y-retrato.md` (esta sección), `bloque-4/02-arqueologia.md` §10 y `bloque-4/05-modelo-c4.md` §2 y §8.
+
