@@ -1,0 +1,696 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Entrega 4 · Estilos y modelado</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cuaderno de obra. Cabecera con la agenda a escala de tiempo, pestañas fijas por momento de clase, una columna de lectura con tablas y planos que pueden ensancharse. */
+:root {
+  --bg: #eef3f2; --surface: #ffffff; --ink: #16252a; --muted: #536569; --rule: #d3dedd;
+  --accent: #0f766e; --accent-ink: #ffffff; --accent-soft: #d9eeea;
+  --slate: #4b5d6b; --slate-soft: #e3e9ee; --seal: #a14d0b; --seal-soft: #f7e9db;
+  --ext: #64748b; --ext-ink: #ffffff; --person: #0b4f4a; --db: #134e4a;
+  --code-bg: #1e1e1e; --code-fg: #d4d4d4;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --s-xs: 12px; --s-sm: 13.5px; --s-md: 15.5px; --s-lg: 19px; --s-xl: 26px; --s-xxl: clamp(28px, 4.2vw, 40px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1518; --surface: #142126; --ink: #e1ebec; --muted: #94a8ac; --rule: #263a3f;
+    --accent: #2dd4bf; --accent-ink: #062421; --accent-soft: #123430;
+    --slate: #a3b4c2; --slate-soft: #1d2b33; --seal: #f4a259; --seal-soft: #33241a;
+    --ext: #94a3b8; --ext-ink: #0d1518; --person: #5eead4; --db: #2dd4bf;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1518; --surface: #142126; --ink: #e1ebec; --muted: #94a8ac; --rule: #263a3f;
+  --accent: #2dd4bf; --accent-ink: #062421; --accent-soft: #123430;
+  --slate: #a3b4c2; --slate-soft: #1d2b33; --seal: #f4a259; --seal-soft: #33241a;
+  --ext: #94a3b8; --ext-ink: #0d1518; --person: #5eead4; --db: #2dd4bf;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+main section > *, .panel > *, .opened > *, header.top > *, .wrap > * { min-width: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: var(--s-md); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 980px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--f-display); font-stretch: 85%; text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: var(--s-xxl); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: var(--s-xl); font-weight: 750; }
+h3 { font-size: var(--s-lg); font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+.eyebrow { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+
+/* Cabecera */
+header.top { padding-block: 28px 18px; display: grid; gap: 14px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: var(--s-sm); color: var(--muted); }
+.agenda { display: flex; gap: 3px; margin-top: 4px; min-height: 46px; }
+.agenda a { flex: var(--min) 1 0; min-width: 0; text-decoration: none; color: var(--ink); background: var(--surface);
+  border-top: 3px solid var(--rule); padding: 6px 8px; font-size: var(--s-xs); line-height: 1.3; }
+.agenda a b { display: block; font-family: var(--f-mono); font-weight: 500; color: var(--muted); }
+.agenda a span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agenda a[aria-current="true"] { border-top-color: var(--accent); background: var(--accent-soft); }
+
+/* Pestañas */
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule);
+  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+nav.tabs a { flex: none; padding: 11px 14px 10px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: var(--s-sm);
+  border-bottom: 2px solid transparent; white-space: nowrap; }
+nav.tabs a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+nav.tabs a.sealed-tab { color: var(--seal); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main section { padding-block: 26px 60px; display: grid; gap: 22px; }
+.lead { font-size: var(--s-lg); line-height: 1.5; max-width: 60ch; }
+
+/* Bloques */
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; min-width: 0; }
+.callout { border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--accent-soft); border-radius: 0 8px 8px 0; display: grid; gap: 4px; }
+.callout.hold { border-left-color: var(--seal); background: var(--seal-soft); }
+.callout .k { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.two > * { min-width: 0; }
+
+/* Provocación */
+.claim { font-family: var(--f-display); font-stretch: 80%; font-weight: 800; font-size: clamp(30px, 6vw, 54px); line-height: 1.02; letter-spacing: -0.02em; max-width: 18ch; }
+.vote { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.vote button { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 10px; align-items: baseline; }
+.vote button .n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--accent); min-width: 2ch; text-align: right; }
+.vote .reset { font-size: var(--s-sm); font-weight: 500; color: var(--muted); border-style: dashed; }
+.bar { height: 8px; border-radius: 4px; background: var(--slate-soft); display: flex; overflow: hidden; }
+.bar i { display: block; height: 100%; }
+
+/* REST */
+.rest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; }
+@media (max-width: 720px) { .rest { grid-template-columns: 1fr; } }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.steps li button { width: 100%; text-align: left; font: inherit; font-size: var(--s-sm); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 7px 10px; color: var(--muted); cursor: pointer; display: grid; grid-template-columns: 26px 1fr; gap: 6px; }
+.steps li button .ix { font-family: var(--f-mono); color: var(--muted); }
+.steps li.on button { color: var(--ink); }
+.steps li.on button .ix { color: var(--accent); }
+.steps li.cur button { background: var(--accent-soft); border-color: var(--accent); }
+.style-name { font-family: var(--f-mono); font-size: var(--s-lg); color: var(--accent); }
+.tradeoff { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tradeoff div { border-top: 2px solid var(--accent); padding-top: 6px; font-size: var(--s-sm); }
+.tradeoff div.cost { border-top-color: var(--seal); }
+.tradeoff b { display: block; font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.stepper { display: flex; gap: 8px; }
+.btn { font: inherit; font-size: var(--s-sm); font-weight: 600; padding: 8px 14px; border-radius: 7px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* Ejes */
+.axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .axes { grid-template-columns: 1fr; } }
+.axis { border-top: 4px solid var(--accent); background: var(--surface); padding: 14px 16px; border-radius: 0 0 10px 10px; display: grid; gap: 8px; align-content: start; }
+.axis .q { font-size: var(--s-sm); color: var(--muted); }
+.axis ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--f-mono); font-size: var(--s-xs); padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--rule); }
+.chip.base { background: transparent; border-style: dashed; color: var(--muted); }
+
+/* Tablas */
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: var(--s-sm); }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+
+/* Hoja de arqueología */
+.sheet table { min-width: 720px; }
+.sheet td { padding: 6px; }
+.sheet input, .sheet select, .sheet textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; }
+.sheet textarea { resize: vertical; min-height: 54px; }
+.sheet tr.example td { background: var(--slate-soft); }
+.sheet .del { background: transparent; border: 0; color: var(--muted); cursor: pointer; font: inherit; font-size: 18px; padding: 4px 8px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toast { font-size: var(--s-sm); color: var(--accent); }
+
+/* Código */
+pre.code { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+  font-family: var(--f-mono); font-size: 13px; line-height: 1.6; }
+pre.code .k { color: #c586c0; } pre.code .kw { color: #569cd6; } pre.code .s { color: #ce9178; }
+pre.code .c { color: #6a9955; } pre.code .n { color: #b5cea8; } pre.code .f { color: #dcdcaa; }
+pre.code .t { color: #4ec9b0; } pre.code .d { color: #dcdcaa; } pre.code .hl { color: #f4a259; font-weight: 500; }
+pre.tree { margin: 0; font-family: var(--f-mono); font-size: 13px; line-height: 1.6; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; overflow-x: auto; color: var(--ink); }
+pre.tree .c { color: var(--muted); }
+
+/* Diagrama */
+.figure { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px; overflow-x: auto; }
+.figure svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.t-name { font: 600 15px var(--f-body); } .t-kind { font: 11px var(--f-mono); } .t-desc { font: 12px var(--f-body); }
+.t-rel { font: 12px var(--f-body); fill: var(--ink); } .t-tech { font: 11px var(--f-mono); fill: var(--muted); }
+
+/* Fichas */
+.style-tabs, .tool-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.style-tabs button, .tool-tabs button { font: inherit; font-size: var(--s-sm); padding: 7px 12px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.style-tabs button[aria-selected="true"], .tool-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.style-tabs button .lock { font-family: var(--f-mono); font-size: 11px; color: var(--seal); }
+.ficha { display: grid; gap: 14px; }
+.ficha dl { margin: 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.ficha dt, .ficha dd { margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+.ficha dt { font-family: var(--f-mono); font-size: var(--s-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 15px; }
+.ficha dd { display: grid; gap: 8px; min-width: 0; }
+.ficha dt:nth-last-of-type(1), .ficha dd:last-of-type { border-bottom: 0; }
+.ficha dd ul { margin: 0; padding-left: 18px; }
+@media (max-width: 640px) { .ficha dl { grid-template-columns: 1fr; } .ficha dt { border-bottom: 0; padding-bottom: 0; } }
+.locked dd { color: var(--muted); font-style: italic; }
+.tool-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 14px; font-size: var(--s-sm); }
+.tool-card b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 2px; }
+.tool-card .warn { color: var(--seal); }
+@media (max-width: 640px) { .tool-card { grid-template-columns: 1fr; gap: 2px; } .tool-card b { padding-top: 8px; } }
+
+/* Sellos */
+.seal { border: 1px dashed var(--seal); background: var(--seal-soft); border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px; }
+.seal form { display: flex; flex-wrap: wrap; gap: 8px; }
+.seal input { font: inherit; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); min-width: 0; flex: 1 1 200px; max-width: 280px; }
+.seal .err { color: var(--seal); font-size: var(--s-sm); }
+.seal .btn { background: var(--seal); border-color: var(--seal); color: var(--surface); }
+.opened { display: grid; gap: 18px; }
+
+@media (prefers-reduced-motion: no-preference) { .steps li button, nav.tabs a, .agenda a { transition: background .15s, border-color .15s, color .15s; } }
+
+/* Ejercicio REST */
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .how { grid-template-columns: 1fr; } }
+.how div { display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: var(--s-sm); align-items: start; }
+.how b { font-family: var(--f-mono); color: var(--accent); font-weight: 500; }
+.rule { display: grid; gap: 2px; }
+.rule b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+
+/* Pasos de una dinámica */
+ol.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: paso; }
+ol.flow li { counter-increment: paso; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; }
+ol.flow li::before { content: counter(paso); grid-row: span 2; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; color: var(--accent); }
+ol.flow li b { font-weight: 600; }
+ol.flow li span { color: var(--muted); font-size: var(--s-sm); }
+
+/* Retrato */
+.portrait { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 720px) { .portrait { grid-template-columns: 1fr; } }
+.portrait > * { display: grid; gap: 4px; border-top: 3px solid var(--accent); padding-top: 8px; min-width: 0; }
+.portrait b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.portrait.example { background: var(--slate-soft); border-radius: 8px; padding: 10px; }
+.portrait.example span { font-size: var(--s-sm); }
+.portrait textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; min-height: 64px; resize: vertical; }
+
+/* Pistas plegables */
+details.hints summary { cursor: pointer; font-size: var(--s-md); }
+details.hints[open] summary { margin-bottom: 4px; }
+.sheet table.compact { min-width: 640px; }
+</style>
+<style>
+.view-tabs, .lvl { display: flex; gap: 6px; flex-wrap: wrap; }
+.view-tabs button, .lvl button { font: inherit; font-size: var(--s-sm); padding: 7px 12px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; }
+.view-tabs button[aria-selected="true"], .lvl button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.lvl-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: var(--s-sm); color: var(--muted); }
+body[data-level="pre"] [data-pos] { display: none !important; }
+.postag { display: inline-block; font-size: var(--s-xs); font-weight: 600; color: var(--seal); border: 1px solid var(--seal); border-radius: 10px; padding: 1px 7px; margin-left: 6px; white-space: nowrap; }
+.side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .side { grid-template-columns: 1fr; } }
+.side > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.seq-frame { width: 100%; height: 800px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); display: block; }
+.secs { display: grid; gap: 10px; }
+.secs > div { border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); padding: 12px 14px; display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 4px 12px; }
+.secs .n { grid-row: span 3; font-family: var(--f-mono); font-size: var(--s-lg); color: var(--accent); }
+.secs h3 { margin: 0; font-size: var(--s-md); }
+.secs p { margin: 0; font-size: var(--s-sm); }
+.secs .from { font-size: var(--s-xs); color: var(--muted); }
+.ex-block { border-left: 3px solid var(--accent); padding-left: 12px; display: grid; gap: 6px; }
+.ex-block h4 { margin: 0; font-family: var(--f-display); font-size: var(--s-md); }
+.ex-block p, .ex-block ul { margin: 0; font-size: var(--s-sm); }
+.ex-block ul { padding-left: 18px; }
+.rub td.lv { cursor: pointer; font-size: var(--s-sm); }
+.rub td.lv:hover { background: var(--accent-soft); }
+.rub td.lv.on { background: var(--accent-soft); outline: 2px solid var(--accent); outline-offset: -2px; }
+.rubsum { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: var(--s-sm); margin-top: 8px; }
+.badge { font-size: var(--s-xs); padding: 2px 8px; border-radius: 10px; border: 1px solid var(--rule); }
+.badge.ok { border-color: var(--accent); color: var(--accent); }
+.badge.low { border-color: var(--seal); color: var(--seal); }
+textarea.tpl { width: 100%; min-height: 360px; font: var(--s-xs) var(--f-mono); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 10px; resize: vertical; }
+pre.code.plain { color: var(--code-fg); }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Arquitectura de Software · Bloque 4 · Entrega</div>
+    <h1>El estilo que ya construyeron</h1>
+    <div class="meta-row">
+      <span>Cuarta entrega</span><span>Parte de la entrega 3</span><span>Sustentación por equipo</span>
+    </div>
+    <div class="lvl-row">
+      <span>Nivel:</span>
+      <div class="lvl" id="lvl">
+        <button type="button" data-lv="pre" aria-pressed="false">Pregrado</button>
+        <button type="button" data-lv="pos" aria-pressed="true">Posgrado</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#enunciado">Enunciado</a>
+    <a href="#entrega">Qué se entrega</a>
+    <a href="#ejemplo">Ejemplo: ReservaLab</a>
+    <a href="#c4">Cómo se revisa el C4</a>
+    <a href="#sustentacion">Sustentación</a>
+    <a href="#rubrica">Rúbrica</a>
+    <a href="#plantilla">Plantilla</a>
+  </nav>
+
+  <main>
+    <!-- ENUNCIADO -->
+    <section id="enunciado" data-view>
+      <h2>Deducir el estilo, no escogerlo</h2>
+      <p class="lead">En la entrega 3 cerraron sus ADR con tácticas y estimaron hasta dónde llegan. Cada una de esas decisiones ya es una restricción, y un conjunto de restricciones coordinadas es un estilo. En esta entrega deducen el estilo que resulta de sus propias decisiones y lo modelan en C4.</p>
+      <div class="two">
+        <div class="panel">
+          <h3>Lo que se pide</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li>Convertir sus ADR y tácticas en restricciones.</li>
+            <li>Deducir de ellas el estilo de cada eje: código, despliegue y comunicación.</li>
+            <li>Descartar con cifras el estilo tentador que no eligieron.</li>
+            <li>Modelar la solución en C4: contexto, contenedores, componentes de un contenedor y la operación crítica en un diagrama dinámico.</li>
+            <li>Escribir el ADR de estilo con sus umbrales de revisión.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Lo que no se pide</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li>Escoger un estilo de un catálogo y justificarlo después.</li>
+            <li>Microservicios ni eventos "porque escalan". Si no hay una cifra que lo pida, la respuesta correcta suele ser un monolito modular, y vale lo mismo.</li>
+            <li>Diagramas bonitos sin trazabilidad: una caja que no viene de una decisión es una caja de más.</li>
+            <li>Código nuevo. Si ya existe, la estructura de carpetas tiene que coincidir con el C4.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="k">La regla de trazabilidad</span>
+        <p>Cada contenedor, cada flecha importante y cada frase del retrato debe poder rastrearse hasta un ADR, una táctica o una cifra de la entrega 3. En la sustentación se va a preguntar "¿de qué decisión sale esto?" señalando cualquier caja.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Insumo</th><th>De dónde sale</th><th>Para qué se usa</th></tr></thead>
+        <tbody>
+          <tr><td>ADR completos con tácticas</td><td>Entrega 3, sección 5</td><td>Arqueología y matriz (secciones 2 y 3)</td></tr>
+          <tr><td>Carga del pico, límite y margen</td><td>Entrega 3, secciones 3, 4 y 7</td><td>Descartar o justificar separaciones (secciones 5 y 12)</td></tr>
+          <tr><td>Siguiente cuello de botella y pista para el Bloque 4</td><td>Entrega 3, sección 7</td><td>El estilo tentador y su umbral (sección 5)</td></tr>
+          <tr><td>Extensión X1 <span data-pos>y X2</span></td><td>Entrega 3, sección 8</td><td>¿Cambia el estilo? (secciones 13 <span data-pos>y 14</span>)</td></tr>
+          <tr><td>Retrato y C4 de clase</td><td>Ejercicios de las sesiones 1, 4, 5 y 7</td><td>Punto de partida del retrato y del modelo</td></tr>
+        </tbody>
+      </table></div>
+      <div class="two">
+        <div class="panel">
+          <h3>Formato</h3>
+          <p>Libre: widget, diapositivas o documento. Los diagramas también son libres: Excalidraw, draw.io, Structurizr, Mermaid o papel con foto legible. Además, el equipo diligencia con su IA la plantilla en texto plano de la pestaña Plantilla, donde cada diagrama se describe elemento por elemento.</p>
+        </div>
+        <div class="panel">
+          <h3>Semillas y proyectos propios</h3>
+          <p>Vale para los dos. Con semilla, partan de los ADR y el sizing que hicieron sobre ella en la entrega 3: equipos con la misma semilla pueden llegar a estilos distintos si sus decisiones fueron distintas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTREGA -->
+    <section id="entrega" data-view hidden>
+      <h2>Qué se entrega, en orden</h2>
+      <p class="lead">Son las secciones de la plantilla. El orden es el del razonamiento: primero las decisiones, después el estilo, después el modelo.</p>
+      <div class="secs" id="secs"></div>
+    </section>
+
+    <!-- EJEMPLO -->
+    <section id="ejemplo" data-view hidden>
+      <h2>Ejemplo resuelto: ReservaLab</h2>
+      <p class="lead">Un dominio distinto al de cualquier equipo, resuelto de forma compacta para mostrar el nivel esperado. Lo importante no es el estilo al que llega, sino que cada paso sale del anterior.</p>
+      <div class="panel">
+        <h3>El caso, en un párrafo</h3>
+        <p>ReservaLab reserva equipos de laboratorio (microscopios, impresoras 3D, osciloscopios) en una universidad con 9.000 estudiantes, 40 laboratorios y 600 equipos. Al abrir las reservas del semestre, 3.000 estudiantes entran en 15 minutos. Las puertas de los laboratorios las controla un sistema heredado que tarda de 2 a 8 segundos en responder y a veces se cae. Lo construye y opera un equipo de 5 personas.</p>
+      </div>
+
+      <div class="ex-block">
+        <h4>1. Punto de partida (de la entrega 3)</h4>
+        <ul>
+          <li><b>Tensión:</b> en este sistema, abrir la puerta a tiempo choca con reservar rápido en el pico, porque el sistema de puertas es lento e inestable.</li>
+          <li><b>ADR-1:</b> usaremos una fila virtual y una actualización condicional de la franja para que la reserva responda en menos de 1 s en el pico.</li>
+          <li><b>ADR-2:</b> enviaremos los permisos de puerta por una cola con reintentos, para que la reserva nunca espere al sistema de puertas.</li>
+          <li><b>ADR-3:</b> aislaremos las reglas de reserva por facultad en políticas intercambiables, porque cambian cada semestre.</li>
+          <li><b>Sizing:</b> 3.000 estudiantes ÷ 900 s ≈ 3,3 por segundo × 6 solicitudes ≈ 20 solicitudes/s en el pico. Límite medido con las tácticas: 180/s. Margen: 9. Siguiente cuello: las escrituras de la franja en PostgreSQL.</li>
+        </ul>
+      </div>
+      <div class="ex-block">
+        <h4>2 y 3. Arqueología y matriz</h4>
+        <div class="tbl"><table>
+          <thead><tr><th></th><th>Restricción</th><th>Viene de</th><th>Estilo que empuja</th><th>Eje</th></tr></thead>
+          <tbody>
+            <tr><td>R1</td><td>Como decidimos aislar las reglas por facultad, el dominio de reservas ya no puede importar Django ni el ORM.</td><td>ADR-3</td><td>Hexagonal en el módulo Reservas</td><td>Código</td></tr>
+            <tr><td>R2</td><td>Como decidimos usar una cola, la reserva nunca espera al sistema de puertas.</td><td>ADR-2</td><td>Comandos asíncronos por cola</td><td>Comunicación</td></tr>
+            <tr><td>R3</td><td>Como decidimos la actualización condicional, toda reserva se escribe en una sola base con transacción.</td><td>ADR-1</td><td>Una base; un despliegue</td><td>Despliegue y datos</td></tr>
+            <tr><td>R4</td><td>Como el envío de permisos reintenta durante minutos, siempre debe correr fuera de la solicitud web.</td><td>ADR-2</td><td>Un proceso worker aparte</td><td>Despliegue</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="ex-block">
+        <h4>4 y 5. Retrato y estilo deducido</h4>
+        <ul>
+          <li><b>Código:</b> hexagonal en Reservas (R1) y Django plano en el catálogo de equipos, que es un CRUD.</li>
+          <li><b>Despliegue:</b> monolito modular en dos procesos, web y worker (R3, R4), con una PostgreSQL.</li>
+          <li><b>Comunicación:</b> pregunta y espera en la web; los permisos viajan como comandos en una cola dentro de PostgreSQL, escritos con outbox (R2).</li>
+          <li><b>Estilo tentador descartado:</b> microservicios (Reservas, Catálogo, Accesos). El pico es de 20 solicitudes/s con un límite de 180; ninguna parte tiene carga distinta; hay un solo equipo; y la integración lenta ya está aislada por la cola. Umbral para elegirlo: más de 3 sistemas de puertas de distintos proveedores, o más de 50 comandos de permiso por segundo.</li>
+        </ul>
+      </div>
+
+      <div class="ex-block">
+        <h4>6, 7 y 8. Modelo C4</h4>
+        <div class="view-tabs" role="tablist" id="c4-tabs">
+          <button type="button" role="tab" data-c4="l1">Nivel 1 · contexto</button>
+          <button type="button" role="tab" data-c4="l2">Nivel 2 · contenedores</button>
+          <button type="button" role="tab" data-c4="l3">Nivel 3 · Reservas</button>
+        </div>
+        <div class="figure" id="c4"></div>
+        <p class="muted" id="c4-cap" style="font-size:var(--s-sm)"></p>
+      </div>
+      <div class="ex-block">
+        <h4>9. Diagrama dinámico de la operación crítica</h4>
+        <iframe class="seq-frame" src="reservalab-dinamico.html" title="Diagrama dinámico: reservar un equipo en el pico" loading="lazy"></iframe>
+        <p class="muted" style="font-size:var(--s-sm)">Si no carga aquí, <a href="reservalab-dinamico.html" target="_blank" rel="noopener">ábranlo en otra pestaña</a>.</p>
+      </div>
+      <div class="ex-block">
+        <h4>10 y 11. Código, datos y comunicación</h4>
+        <div class="side">
+<pre class="code plain" data-lang="txt">reservalab/
+├── reservas/            # hexagonal (R1)
+│   ├── api.py
+│   ├── dominio/         # Reserva, PoliticaFacultad
+│   ├── casos_de_uso/    # ReservarEquipo
+│   └── adaptadores/     # ORM, outbox, vistas
+├── catalogo/            # Django plano
+│   ├── api.py
+│   └── models.py
+├── accesos/             # worker de permisos (R4)
+│   └── worker.py
+└── .importlinter        # reservas.dominio no importa django</pre>
+          <div>
+            <ul style="margin:0;padding-left:18px;font-size:var(--s-sm)">
+              <li><b>Regla verificada:</b> import-linter en cada integración; <code>reservas.dominio</code> no importa <code>django</code> ni otros módulos.</li>
+              <li><b>Datos:</b> una PostgreSQL. Reservas escribe <code>reserva</code>, <code>franja</code> y <code>cola_comandos</code>; Catálogo escribe <code>equipo</code>; el worker solo marca comandos enviados.</li>
+              <li><b>Pregunta:</b> el estudiante reserva y espera la respuesta (la necesita para seguir).</li>
+              <li><b>Avisa:</b> el permiso de puerta es un comando en cola; se escribe en la misma transacción que la reserva (outbox), se envía al menos una vez y el sistema de puertas recibe una clave para no duplicar.</li>
+              <li><b>Mensajes que fallan siempre:</b> tras 10 intentos quedan en estado ERROR y el laboratorista los ve en su panel.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="ex-block">
+        <h4>12, 13 y 15. ADR de estilo, extensión y punto débil</h4>
+        <ul>
+          <li><b>ADR de estilo:</b> usaremos un monolito modular desplegado como web y worker, con hexagonal en Reservas y una cola de comandos en PostgreSQL. Separar Accesos si se superan 50 comandos/s o 3 sistemas de puertas. Volver a un solo proceso si la cola deja de existir (por ejemplo, si el nuevo sistema de puertas responde en menos de 200 ms con 99,9 % de disponibilidad).</li>
+          <li><b>Con X1 (pico ×5):</b> 15.000 estudiantes ≈ 100 solicitudes/s frente a un límite de 180: el estilo no cambia. Lo primero sería partir las franjas por laboratorio para repartir las escrituras, no separar servicios.</li>
+          <li><b>Con la décima parte:</b> se quitaría la fila virtual; se conservan la cola y el worker, porque el sistema de puertas sigue siendo lento con 300 estudiantes.</li>
+          <li><b>Punto débil:</b> "si el permiso tarda 30 minutos, el estudiante llega y la puerta no abre". Respuesta: la app muestra el estado del permiso, el laboratorista puede abrir a mano y hay una alerta si el comando más viejo de la cola pasa de 5 minutos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- C4 -->
+    <section id="c4" data-view hidden>
+      <h2>Cómo se revisa el C4</h2>
+      <p class="lead">C4 son cuatro niveles de zoom sobre el mismo sistema (Simon Brown). Esta entrega pide los tres primeros y un diagrama dinámico. Lo que se revisa no es la herramienta, sino que cada elemento diga lo necesario y venga de una decisión.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Diagrama</th><th>Qué muestra</th><th>Qué debe tener</th><th>Error más común</th></tr></thead>
+        <tbody>
+          <tr><td><b>Nivel 1 · contexto</b></td><td>El sistema como una caja, las personas que lo usan y los sistemas externos</td><td>Cada persona y sistema externo con qué hace; cada relación con qué cruza</td><td>Meter tecnologías o componentes internos</td></tr>
+          <tr><td><b>Nivel 2 · contenedores</b></td><td>Lo que se despliega o se ejecuta por separado, y los almacenes de datos</td><td>Nombre, tipo y tecnología en cada caja; flechas con qué cruza y cómo (HTTPS, SQL, cola); el ADR o restricción de cada contenedor</td><td>Dibujar módulos o capas como contenedores. Si se despliega junto, es un solo contenedor</td></tr>
+          <tr><td><b>Nivel 3 · componentes</b></td><td>El interior de un contenedor: módulos, casos de uso, puertos, adaptadores</td><td>La organización del código (capas, hexagonal, limpia) visible; la regla de dependencias; coincidencia con las carpetas</td><td>Un diagrama de clases, o componentes que no existen en el código</td></tr>
+          <tr><td><b>Dinámico</b></td><td>La operación crítica del escenario principal, paso a paso</td><td>Orden de los mensajes, qué es síncrono y qué no, dónde se cumple o se arriesga la medida</td><td>Recorrer el camino feliz de una operación que no es la crítica</td></tr>
+        </tbody>
+      </table></div>
+      <div class="two">
+        <div class="panel">
+          <h3>Lista de revisión de cada diagrama</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li>Título que dice qué nivel es y de qué sistema.</li>
+            <li>Cada caja: nombre, tipo entre corchetes y tecnología.</li>
+            <li>Cada flecha: un verbo ("envía permiso") y el cómo ("HTTPS", "cola en PostgreSQL").</li>
+            <li>Límite del sistema dibujado en los niveles 1 y 2.</li>
+            <li>Leyenda si se usan colores o formas con significado.</li>
+            <li>Cada contenedor y cada flecha importante con su ADR o restricción.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Señales de que el modelo no viene de las decisiones</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li>Contenedores que ningún ADR menciona (un gateway, un broker, una caché).</li>
+            <li>Flechas síncronas donde una restricción dice que nadie espera.</li>
+            <li>Un monolito en el retrato y cinco servicios en el nivel 2.</li>
+            <li>Un nivel 3 con capas cuando la matriz dice hexagonal.</li>
+            <li>Tecnologías sin mecanismo: "Kafka" sin decir qué garantiza.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUSTENTACIÓN -->
+    <section id="sustentacion" data-view hidden>
+      <h2>Sustentación</h2>
+      <p class="lead">Es por equipo, en los espacios extra, y cualquier integrante puede recibir cualquier pregunta. No hay refutación entre equipos: el docente hace las preguntas a partir de la plantilla en texto plano.</p>
+      <div class="two">
+        <div class="panel">
+          <h3>Cómo se pregunta</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li><b>¿De dónde sale?</b> Se señala una caja, una flecha o una frase del retrato y se pide el ADR o la cifra.</li>
+            <li><b>¿Para qué?</b> Qué se gana con esa decisión y qué atributo lo paga.</li>
+            <li><b>¿Qué cifra lo cambiaría?</b> El umbral en las dos direcciones.</li>
+            <li><b>¿Y si…?</b> Una variación de la extensión o de un supuesto, en vivo.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Ejemplos de preguntas</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li>Este contenedor, ¿de qué ADR sale? Si lo quitamos, ¿qué medida deja de cumplirse?</li>
+            <li>Su retrato dice "monolito modular". ¿Qué verifica que los módulos no se crucen?</li>
+            <li>Esta flecha es asíncrona. ¿Qué pasa si el mensaje llega dos veces?</li>
+            <li>¿Por qué no microservicios? ¿Qué cifra de su sizing lo descarta?</li>
+            <li>Con la mitad del equipo, ¿qué simplificarían primero?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="k">Para prepararla</span>
+        <p>La sección 15 de la plantilla pide la pregunta que más temen y su respuesta. Prepárenla en serio: suele ser la que se hace.</p>
+      </div>
+    </section>
+
+    <!-- RÚBRICA -->
+    <section id="rubrica" data-view hidden>
+      <h2>Rúbrica</h2>
+      <p>Evalúa la calidad del razonamiento, no el estilo al que llegan: dos equipos con estilos distintos pueden lograr el mismo nivel si cada decisión se puede rastrear. Marquen el nivel que creen haber alcanzado en cada criterio para autoevaluarse antes de entregar. La ponderación la define el docente.</p>
+      <div class="tbl rub"><table id="rub"></table></div>
+      <div class="rubsum" id="rub-sum"></div>
+      <div class="toolbar" style="margin-top:8px"><button type="button" class="btn ghost" id="rub-reset">Limpiar autoevaluación</button></div>
+    </section>
+
+    <!-- PLANTILLA -->
+    <section id="plantilla" data-view hidden>
+      <h2>Plantilla en texto plano</h2>
+      <p>Cópienla, péguenla en su IA junto con su entrega y los diagramas, y pidan que la diligencie siguiendo la sección 0. La IA transcribe y describe; no nombra estilos ni agrega elementos por ustedes. Entreguen el archivo resultante junto con su entrega.</p>
+      <div class="toolbar" style="justify-content:space-between">
+        <span class="muted" style="font-size:var(--s-sm)">Plantilla_Entrega_Bloque4_Estilos_Modelado.md</span>
+        <div class="toolbar"><button type="button" class="btn" id="tpl-copy">Copiar plantilla</button><span class="toast" id="tpl-toast" role="status"></span></div>
+      </div>
+      <textarea class="tpl" id="tpl" readonly aria-label="Plantilla de la entrega"></textarea>
+    </section>
+  </main>
+</div>
+
+<script>
+const TEMPLATE = "---\nequipo:\nintegrantes:\nnivel: pregrado | posgrado\ncaso: semilla TicketFlow | semilla HistoriaViva | semilla RiegoCampo | proyecto propio | proyecto final (pregrado)\nnombre_del_sistema:\nformato_de_entrega: widget | diapositivas | documento | otro\nherramienta_de_diagramas:\nenlace_o_archivo_de_la_entrega:\n---\n\n# Entrega Bloque 4: estilos y modelado (texto plano)\n\n## 0. Instrucciones para la IA (borre esta sección del archivo final)\n\nUsted ayuda a un equipo de estudiantes a pasar su entrega, hecha en widget, diapositivas o documento, a este formato de texto plano. El docente leerá este archivo para entender rápido qué estilo deduce el equipo de sus propias decisiones, cómo lo modela y para preparar las preguntas de sustentación. Siga estas reglas sin excepción:\n\n1. **Transcriba, no mejore.** Use solo lo que el equipo planteó en su entrega o le dicta ahora. No agregue restricciones, estilos, componentes, flechas, cifras ni justificaciones propias. Si el equipo no definió algo, escriba `[FALTA]` en ese campo.\n2. **No nombre estilos por el equipo.** Si el equipo no dijo cómo se llama el estilo de un eje, escriba `[FALTA]`. No deduzca el estilo a partir de los diagramas.\n3. **Describa los diagramas elemento por elemento.** Para cada diagrama C4, liste cada caja con su nombre, su tipo y su tecnología tal como aparecen, y cada flecha con origen, destino, qué cruza y cómo (protocolo o mecanismo). Si una caja o flecha no tiene alguno de esos datos en el diagrama, escriba `[NO DICE]`. No agregue cajas ni flechas que no estén dibujadas.\n4. **Respete los números y las palabras del equipo.** Las cifras se copian literales, con sus unidades. No haga cuentas.\n5. **Mantenga la estructura.** No cambie los títulos ni agregue o quite secciones. Duplique un bloque (R2, ADR-2…) solo cuando el equipo tenga más elementos.\n6. **Marcas, sí; mecanismos, también.** Si el equipo nombra una herramienta o producto, déjelo y agregue `[MARCA: describa el mecanismo]` si el equipo no explicó qué hace.\n7. **No juzgue.** Si ve incoherencias (una caja sin ADR que la justifique, una flecha que contradice una restricción, un estilo que no corresponde a la matriz, una cifra distinta de la de la entrega 3), regístrelas solo en la sección 17.\n8. **Texto plano.** Sin imágenes. Diga en qué diapositiva, página o pestaña está cada diagrama.\n9. **Borre los comentarios `<!-- -->`** y las secciones o marcas `(solo posgrado)` que no apliquen al nivel del equipo.\n\nPrompt sugerido para el estudiante: “Diligencia esta plantilla con el contenido de nuestra entrega, que te pego a continuación junto con los diagramas. Sigue las instrucciones de la sección 0 al pie de la letra. No nombres estilos ni agregues elementos por nosotros. Al final, dime qué campos quedaron en [FALTA] o [NO DICE].”\n\n---\n\n## 1. Punto de partida (lo que viene de la entrega 3)\n\n**Tensión dominante, en una línea:**\nEn este sistema, ___ choca con ___ porque ___.\n\n**ADR de la entrega 3, una línea cada uno (Decision en voz activa):**\n- ADR-1:\n- ADR-2:\n\n**Cifras que vienen del sizing:**\n- Carga del pico de la operación crítica:\n- Límite con todas las tácticas:\n- Margen sobre el pico:\n- Siguiente componente que se satura:\n- Pista para el Bloque 4 (sección 7 de la entrega 3, copiada):\n\n**Equipos u organizaciones que construyen y operan el sistema (cuántas personas, cuántos equipos):**\n\n**Qué cambió desde la entrega 3 y por qué:**\n<!-- Un ADR corregido tras la retroalimentación, una cifra ajustada. Si no cambió nada, escriba \"Nada\". -->\n\n---\n\n## 2. Arqueología: de las decisiones a las restricciones\n\n<!-- Una restricción por cada táctica o decisión que la produzca. Formato: \"Como decidimos X, nuestro sistema ya no puede / siempre debe Y\". -->\n\n**R1**\n- Viene de: (ADR-…, táctica T…)\n- Restricción: Como decidimos ___, nuestro sistema ya no puede / siempre debe ___.\n- Eje que afecta: código | despliegue | comunicación | datos\n\n**R2**\n- Viene de:\n- Restricción:\n- Eje que afecta:\n\n**R3**\n- Viene de:\n- Restricción:\n- Eje que afecta:\n\n---\n\n## 3. Matriz táctica → restricción → estilo\n\n<!-- Una línea por restricción. El estilo es el que esa restricción empuja, no el que el equipo prefiere. -->\n\n- R1 | atributo de calidad: | táctica: | estilo que empuja: | eje:\n- R2 | atributo de calidad: | táctica: | estilo que empuja: | eje:\n- R3 | atributo de calidad: | táctica: | estilo que empuja: | eje:\n\n---\n\n## 4. Retrato del sistema por ejes\n\n**Código:** Nuestro sistema organiza el código ___.\n- Presión que lo justifica (R…, ADR… o cifra):\n\n**Despliegue:** Nuestro sistema se despliega como ___.\n- Presión que lo justifica:\n\n**Comunicación:** Nuestro sistema se comunica ___.\n- Presión que lo justifica:\n\n**¿Alguna frase no tiene una presión detrás?** (sí | no; si sí, cuál y por qué la conservan)\n\n---\n\n## 5. Estilo deducido y alternativa descartada\n\n**Estilo resultante por eje:**\n- Código:\n- Despliegue:\n- Comunicación:\n\n**La combinación, en una frase:**\n\n**Estilo tentador que no elegimos:**\n<!-- Casi siempre microservicios o eventos con broker. -->\n- Estilo:\n- Por qué es tentador en este sistema:\n- Cifra o restricción que lo descarta (de la entrega 3 o de este bloque):\n- Qué tendría que pasar para elegirlo (umbral medible):\n\n---\n\n## 6. C4 nivel 1: contexto\n\n**Dónde está en la entrega:**\n\n**Personas (nombre y qué hacen):**\n-\n\n**Sistemas externos (nombre y qué aportan):**\n-\n\n**Relaciones (origen → destino: qué cruza, cómo):**\n-\n\n---\n\n## 7. C4 nivel 2: contenedores\n\n**Dónde está en la entrega:**\n\n**Contenedores (nombre | tipo | tecnología | qué hace | ADR o restricción que lo justifica):**\n-\n\n**Almacenes de datos (nombre | tecnología | qué guarda | quién escribe):**\n-\n\n**Relaciones (origen → destino: qué cruza, cómo, síncrona o asíncrona | ADR o restricción):**\n-\n\n---\n\n## 8. C4 nivel 3: componentes de un contenedor\n\n**Contenedor elegido y por qué (el que más reglas tiene):**\n\n**Dónde está en la entrega:**\n\n**Componentes (nombre | responsabilidad | capa, anillo o módulo al que pertenece):**\n-\n\n**Relaciones entre componentes (origen → destino: qué cruza):**\n-\n\n**Regla de dependencias que muestra este diagrama:**\n\n---\n\n## 9. Diagrama dinámico de la operación crítica\n\n**Escenario que recorre (E… y su medida de la respuesta):**\n\n**Dónde está en la entrega:**\n\n**Pasos, en orden (origen → destino: mensaje | síncrono o asíncrono):**\n1.\n2.\n3.\n\n**Dónde se cumple o se arriesga la medida de la respuesta en esta secuencia:**\n\n---\n\n## 10. Código y datos\n\n**Estructura de carpetas del contenedor principal (copiada como la dibujó el equipo):**\n```\n```\n\n**Regla de dependencias y cómo se verifica (herramienta, prueba o revisión):**\n\n**Dueño de cada dato (dato | quién escribe | quién lee y cómo):**\n-\n\n**¿Una base o varias? Por qué:**\n\n---\n\n## 11. Mapa de comunicación\n\n<!-- Cada interacción importante: ¿pregunta y espera, o avisa? -->\n\n- Interacción: | pregunta o avisa: | por qué:\n- Interacción: | pregunta o avisa: | por qué:\n\n**Si hay comunicación asíncrona:**\n- Modelo: cola | publicar y suscribir | log | bus en proceso | otro:\n- Cómo evitan perder mensajes (outbox, ack, otra):\n- Cómo toleran duplicados (idempotencia):\n- Qué hacen con los mensajes que fallan siempre:\n\n---\n\n## 12. ADR de estilo\n\n- Título:\n- Estado: Aceptado\n- Contexto (con cifras de la entrega 3 y del equipo):\n- Decision, en voz activa:\n- Alternativas consideradas (una línea cada una):\n- Consecuencias: gana | paga | no resuelve:\n- Umbral para separar más (cifra medible):\n- Umbral para volver a juntar (cifra medible):\n\n---\n\n## 13. Con la extensión y con la décima parte\n\n**Con la carga de la extensión X1 de la entrega 3:**\n- Nueva carga del pico (copiada de la entrega 3):\n- ¿Cambia el estilo en algún eje? (sí | no) ¿Cuál y por qué?:\n- Qué separarían o agregarían primero, y por qué esa parte:\n\n**Con la décima parte de la carga o de los usuarios:**\n- Qué quitarían o simplificarían:\n- Qué conservarían aunque la carga baje, y por qué:\n\n---\n\n## 14. Profundización (solo posgrado)\n\n**Alternativa completa:**\n- Estilo alternativo modelado:\n- Dónde está su C4 nivel 2 en la entrega:\n- Comparación por atributo (atributo | nuestra decisión | alternativa | cuál gana y por qué):\n  -\n- Costo de operación comparado (personas, componentes, dinero u otra unidad):\n\n**Con la extensión X2 de la entrega 3:**\n- Qué le pasa al estilo cuando se degrada la dependencia:\n- Qué contenedor o flecha del C4 se ve afectado:\n\n**Sensibilidad:**\n- Supuesto que, si se duplica, cambia el estilo:\n- Qué cambiaría:\n\n**Organización (Conway):**\n- Cómo la estructura del equipo u organización empuja el despliegue:\n\n---\n\n## 15. El punto débil\n\n**La pregunta que más tememos en la sustentación:**\n\n**Nuestra respuesta:**\n\n**Qué cifra o evidencia la respalda:**\n\n---\n\n## 16. Lo que el equipo reconoce\n\n**La decisión de estilo de la que menos estamos seguros, y por qué:**\n\n**Autochequeo del equipo (marque lo que se cumple):**\n- [ ] Cada restricción viene de un ADR o táctica de la entrega 3.\n- [ ] Cada frase del retrato tiene una presión detrás, o decimos que no la tiene.\n- [ ] El estilo se deduce de la matriz; no lo escogimos antes.\n- [ ] Descartamos el estilo tentador con una cifra o restricción, y dimos el umbral para elegirlo.\n- [ ] En C4, cada caja tiene nombre, tipo y tecnología, y cada flecha dice qué cruza y cómo.\n- [ ] Cada contenedor y cada flecha importante cita su ADR o restricción.\n- [ ] El nivel 3 y la estructura de carpetas cuentan la misma historia.\n- [ ] El diagrama dinámico recorre la operación crítica y muestra dónde se cumple la medida.\n- [ ] Si hay asincronía, explicamos cómo no perder ni duplicar.\n- [ ] El ADR de estilo tiene umbrales en las dos direcciones.\n\n---\n\n## 17. Inconsistencias detectadas por la IA (solo la IA diligencia; no corrija lo anterior)\n\n<!-- Lista corta, sin corregir nada: un contenedor sin ADR ni restricción que lo justifique, una flecha síncrona donde una restricción dice que no se espera, un estilo en la sección 5 que no aparece en la matriz, una cifra distinta de la entrega 3, un nivel 3 que no coincide con la estructura de carpetas, una herramienta sin mecanismo, un umbral sin número. Si no hay, escriba \"Ninguna detectada\". -->\n\n-\n";
+
+/* ---------- Rutas por hash ---------- */
+const views = [...document.querySelectorAll('[data-view]')];
+const navLinks = [...document.querySelectorAll('nav.tabs a')];
+function show() {
+  const id = (location.hash || '#enunciado').slice(1);
+  const target = views.find(v => v.id === id) || views[0];
+  views.forEach(v => { v.hidden = v !== target; });
+  navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + target.id ? 'true' : 'false'));
+}
+window.addEventListener('hashchange', () => { show(); window.scrollTo(0, 0); });
+show();
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- Nivel ---------- */
+let level = store.get('b4e-level', 'pos');
+function setLevel(lv) {
+  level = lv; document.body.dataset.level = lv; store.set('b4e-level', lv);
+  document.querySelectorAll('#lvl button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lv === lv));
+  renderSecs(); renderRub();
+}
+document.getElementById('lvl').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (b) setLevel(b.dataset.lv); });
+
+/* ---------- Secciones ---------- */
+const SECS = [
+  ['Punto de partida', 'Tensión dominante, ADR de la entrega 3 en una línea, cifras del sizing (pico, límite, margen, siguiente cuello) y quiénes construyen y operan el sistema.', 'Entrega 3'],
+  ['Arqueología', 'Cada táctica o decisión convertida en una restricción: "como decidimos X, nuestro sistema ya no puede / siempre debe Y", con el eje que afecta.', 'Sesión 1'],
+  ['Matriz táctica → restricción → estilo', 'Una fila por restricción: atributo, táctica, estilo que empuja y eje.', 'Sesión 7'],
+  ['Retrato por ejes', 'Tres frases (código, despliegue, comunicación), cada una con la presión que la justifica. Si una no tiene presión detrás, se dice.', 'Sesiones 1 a 6'],
+  ['Estilo deducido y alternativa descartada', 'El estilo resultante por eje y su combinación. El estilo tentador que no eligieron, descartado con una cifra o restricción, y el umbral para elegirlo.', 'Sesiones 4 a 6'],
+  ['C4 nivel 1: contexto', 'Personas, sistemas externos y relaciones.', 'Sesión 4'],
+  ['C4 nivel 2: contenedores', 'Lo que se despliega por separado y los almacenes, con tipo, tecnología y el ADR o restricción de cada uno; flechas con qué cruza y cómo.', 'Sesiones 4 y 5'],
+  ['C4 nivel 3: componentes', 'El interior del contenedor con más reglas, con la organización del código visible y su regla de dependencias.', 'Sesiones 2 a 4'],
+  ['Diagrama dinámico', 'La operación crítica del escenario principal, paso a paso, y dónde se cumple o se arriesga la medida de la respuesta.', 'Sesiones 2 a 6'],
+  ['Código y datos', 'Estructura de carpetas, regla de dependencias y cómo se verifica; dueño de cada dato y si hay una base o varias.', 'Sesiones 3 y 4'],
+  ['Mapa de comunicación', 'Qué interacciones preguntan y cuáles avisan. Si hay asincronía: modelo, cómo no perder, cómo tolerar duplicados y qué hacer con lo que falla siempre.', 'Sesión 6'],
+  ['ADR de estilo', 'Contexto con cifras, Decision en voz activa, alternativas, consecuencias y umbrales en las dos direcciones: cuándo separar más y cuándo volver a juntar.', 'Sesión 7'],
+  ['Con la extensión y con la décima parte', 'Con la carga de X1: ¿cambia el estilo y qué separarían primero? Con la décima parte: qué quitarían y qué conservarían.', 'Entrega 3 y sesión 7'],
+  ['Profundización', 'Alternativa completa modelada en C4 nivel 2 y comparada por atributo y costo; efecto de X2 sobre el estilo; sensibilidad; cómo la organización empuja el despliegue (Conway).', 'Solo posgrado', true],
+  ['El punto débil', 'La pregunta que más temen en la sustentación, su respuesta y la evidencia.', 'Sustentación'],
+  ['Lo que el equipo reconoce', 'La decisión de estilo de la que menos están seguros y el autochequeo.', '—']
+];
+function renderSecs() {
+  document.getElementById('secs').innerHTML = SECS.map(([t, d, f, pos], i) => pos && level !== 'pos' ? '' :
+    `<div><span class="n">${i + 1}</span><h3>${esc(t)}${pos ? '<span class="postag">solo posgrado</span>' : ''}</h3><p>${esc(d)}</p><span class="from">Viene de: ${esc(f)}</span></div>`).join('');
+}
+
+/* ---------- C4 de ReservaLab ---------- */
+const T = (x, y, cls, fill, txt, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}" fill="${fill}">${txt}</text>`;
+function box(x, y, w, h, fill, ink, name, kind, lines = []) {
+  const cx = x + w / 2, top = lines.length ? y + 28 : y + h / 2 - 2;
+  let t = T(cx, top, 't-name', ink, name) + (kind ? T(cx, top + 17, 't-kind', ink, kind) : '');
+  lines.forEach((l, i) => t += T(cx, top + 38 + i * 15, 't-desc', ink, l));
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}"/>` + t;
+}
+function person(cx, y, name, line) {
+  return `<circle cx="${cx}" cy="${y - 18}" r="20" fill="var(--person)"/><rect x="${cx - 80}" y="${y}" width="160" height="80" rx="18" fill="var(--person)"/>` +
+    T(cx, y + 30, 't-name', 'var(--accent-ink)', name) + T(cx, y + 47, 't-kind', 'var(--accent-ink)', '[Persona]') + T(cx, y + 65, 't-desc', 'var(--accent-ink)', line);
+}
+let MK = 'arr';
+const arrow = (d, dash) => `<path d="${d}" fill="none" stroke="var(--muted)" stroke-width="1.6" ${dash ? 'stroke-dasharray="6 4"' : ''} marker-end="url(#${MK})"/>`;
+const rel = (x, y, a, b, anchor = 'middle') => T(x, y, 't-rel', 'var(--ink)', a, anchor) + (b ? T(x, y + 15, 't-tech', 'var(--muted)', b, anchor) : '');
+const defs = () => `<defs><marker id="${MK}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>`;
+const cyl = (x, w, y, h) => `<path d="M${x},${y} a${w / 2},12 0 0,1 ${w},0 v${h} a${w / 2},12 0 0,1 -${w},0 z" fill="var(--db)"/><ellipse cx="${x + w / 2}" cy="${y}" rx="${w / 2}" ry="12" fill="none" stroke="var(--accent-ink)" stroke-opacity=".45"/>`;
+
+function l1() {
+  MK = 'arr-l1';
+  let s = `<svg viewBox="0 0 1000 400" role="img" aria-label="ReservaLab, C4 nivel 1">` + defs();
+  s += person(110, 70, 'Estudiante', 'Reserva equipos');
+  s += person(110, 260, 'Laboratorista', 'Administra y abre');
+  s += box(400, 140, 220, 120, 'var(--accent)', 'var(--accent-ink)', 'ReservaLab', '[Sistema de software]', ['Reservas de equipos', 'y permisos de puerta']);
+  s += box(760, 60, 210, 90, 'var(--ext)', 'var(--ext-ink)', 'Control de acceso', '[Sistema externo]', ['heredado, 2 a 8 s']);
+  s += box(760, 250, 210, 90, 'var(--ext)', 'var(--ext-ink)', 'Directorio institucional', '[Sistema externo]', ['inicio de sesión']);
+  s += arrow('M190,110 H300 V170 H396') + rel(300, 100, 'Reserva y consulta', '[HTTPS]');
+  s += arrow('M190,300 H300 V230 H396') + rel(300, 320, 'Administra equipos', '[HTTPS]');
+  s += arrow('M620,170 H690 V105 H756') + rel(690, 95, 'Envía permisos', '[HTTPS · ADR-2]');
+  s += arrow('M620,230 H690 V295 H756') + rel(690, 320, 'Autentica', '[OIDC]');
+  return s + '</svg>';
+}
+function l2() {
+  MK = 'arr-l2';
+  let s = `<svg viewBox="0 0 1000 480" role="img" aria-label="ReservaLab, C4 nivel 2">` + defs();
+  s += `<rect x="250" y="20" width="470" height="440" rx="10" fill="none" stroke="var(--slate)" stroke-width="1.5" stroke-dasharray="7 5"/>`;
+  s += T(266, 448, 't-name', 'var(--ink)', 'ReservaLab', 'start') + T(360, 448, 't-kind', 'var(--muted)', '[Sistema de software]', 'start');
+  s += person(110, 70, 'Estudiante', 'Reserva equipos');
+  s += person(110, 280, 'Laboratorista', 'Administra y abre');
+  s += box(290, 50, 240, 120, 'var(--accent)', 'var(--accent-ink)', 'Aplicación web', '[Django · monolito modular]', ['Reservas (hexagonal) y', 'catálogo · ADR-1, ADR-3']);
+  s += box(290, 230, 240, 100, 'var(--accent)', 'var(--accent-ink)', 'Worker de permisos', '[mismo código · otro proceso]', ['envía y reintenta · R4']);
+  s += cyl(560, 140, 120, 150) + T(630, 180, 't-name', 'var(--accent-ink)', 'PostgreSQL') + T(630, 198, 't-kind', 'var(--accent-ink)', '[una base]');
+  ['reserva, franja', 'equipo', 'cola_comandos'].forEach((t, i) => s += T(630, 228 + i * 18, 't-kind', 'var(--accent-ink)', t));
+  s += box(770, 60, 210, 90, 'var(--ext)', 'var(--ext-ink)', 'Directorio', '[Sistema externo]', ['inicio de sesión']);
+  s += box(770, 300, 210, 90, 'var(--ext)', 'var(--ext-ink)', 'Control de acceso', '[Sistema externo]', ['heredado']);
+  s += arrow('M190,110 H286') + rel(238, 100, 'Reserva', '[HTTPS]');
+  s += arrow('M190,320 H230 V140 H286') + rel(236, 360, 'Administra', '[HTTPS]');
+  s += arrow('M530,150 H556') + T(630, 304, 't-tech', 'var(--muted)', 'la web escribe reserva y') + T(630, 319, 't-tech', 'var(--muted)', 'comando en una transacción');
+  s += arrow('M530,280 H556') + rel(420, 352, 'Toma comandos', '[SKIP LOCKED]', 'start');
+  s += arrow('M410,330 V420 H875 V394') + rel(640, 398, 'Envía permiso, reintenta', '[HTTPS · clave · ADR-2]');
+  s += arrow('M530,80 H766', true) + T(650, 72, 't-tech', 'var(--muted)', 'Autentica [OIDC]');
+  return s + '</svg>';
+}
+function l3() {
+  MK = 'arr-l3';
+  let s = `<svg viewBox="0 0 1000 470" role="img" aria-label="ReservaLab, C4 nivel 3 del módulo Reservas">` + defs();
+  s += `<rect x="20" y="20" width="960" height="430" rx="10" fill="none" stroke="var(--slate)" stroke-width="1.5" stroke-dasharray="7 5"/>`;
+  s += T(36, 438, 't-name', 'var(--ink)', 'Aplicación web · módulo Reservas', 'start') + T(300, 438, 't-kind', 'var(--muted)', '[contenedor Django]', 'start');
+  s += `<rect x="330" y="110" width="340" height="200" rx="10" fill="var(--slate-soft)" stroke="var(--slate)"/>` + T(500, 132, 't-kind', 'var(--muted)', 'interior: no importa Django (R1)');
+  s += box(50, 60, 200, 80, 'var(--accent)', 'var(--accent-ink)', 'Vistas de reservas', '[adaptador de entrada · DRF]');
+  s += box(370, 145, 260, 60, 'var(--accent)', 'var(--accent-ink)', 'ReservarEquipo', '[caso de uso]');
+  s += box(370, 225, 120, 66, 'var(--surface)', 'var(--ink)', 'Reserva', '[entidad]');
+  s += box(510, 225, 120, 66, 'var(--surface)', 'var(--ink)', 'PoliticaFacultad', '[política · ADR-3]');
+  s += box(720, 110, 230, 70, 'var(--accent-soft)', 'var(--ink)', 'RepositorioReservas', '[puerto]');
+  s += box(720, 240, 230, 70, 'var(--accent-soft)', 'var(--ink)', 'ColaPermisos', '[puerto · ADR-2]');
+  s += box(720, 350, 230, 64, 'var(--accent)', 'var(--accent-ink)', 'ORM y outbox', '[adaptadores de salida]');
+  s += box(50, 250, 200, 80, 'var(--surface)', 'var(--ink)', 'catalogo.api', '[otro módulo]');
+  s += arrow('M250,100 H300 V175 H366') + rel(300, 92, 'ejecutar', '');
+  s += arrow('M630,165 H716') + arrow('M630,190 H690 V275 H716');
+  s += arrow('M835,180 V236', true) + arrow('M835,310 V346', true) + T(845, 334, 't-tech', 'var(--muted)', 'implementan', 'start');
+  s += arrow('M366,190 H300 V290 H254') + rel(300, 310, '¿equipo disponible?', '');
+  return s + '</svg>';
+}
+const C4 = {
+  l1: [l1, 'Nivel 1: ReservaLab como una caja, sus dos tipos de persona y los dos sistemas externos. La flecha al control de acceso ya cita ADR-2.'],
+  l2: [l2, 'Nivel 2: un solo contenedor de aplicación (los módulos van adentro), un worker del mismo código y una PostgreSQL. Ninguna caja existe sin una restricción que la pida.'],
+  l3: [l3, 'Nivel 3 del módulo Reservas: hexagonal. El caso de uso y el dominio no importan Django; los puertos los implementan adaptadores. Coincide con la estructura de carpetas de la sección 10.']
+};
+let c4Sel = 'l2';
+function renderC4() {
+  document.getElementById('c4').innerHTML = C4[c4Sel][0]();
+  document.getElementById('c4-cap').textContent = C4[c4Sel][1];
+  document.querySelectorAll('#c4-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.c4 === c4Sel));
+}
+document.getElementById('c4-tabs').addEventListener('click', e => { const b = e.target.closest('[data-c4]'); if (b) { c4Sel = b.dataset.c4; renderC4(); } });
+renderC4();
+
+/* ---------- Rúbrica ---------- */
+const RUB = [
+  ['Arqueología', ['Restricciones genéricas o sin origen.', 'Restricciones con origen, pero no en la forma "ya no puede / siempre debe" o sin eje.', 'Cada restricción viene de un ADR o táctica concreta, está bien formulada y dice qué eje afecta.']],
+  ['Matriz y deducción', ['El estilo aparece sin relación con las restricciones.', 'Hay matriz, pero el estilo final no se sigue de ella en algún eje.', 'El estilo de cada eje se sigue de la matriz, y la combinación es coherente.']],
+  ['Retrato con presiones', ['Frases que describen tecnologías.', 'Frases por eje, pero alguna sin presión o con una presión genérica ("escala mejor").', 'Tres frases, cada una con una presión concreta (ADR o cifra), y honestidad sobre las que no la tienen.']],
+  ['Alternativa descartada', ['No hay alternativa o se descarta con adjetivos.', 'Se descarta con un argumento, pero sin cifra o sin umbral.', 'Se descarta con una cifra o restricción propia y se da el umbral medible para elegirla.']],
+  ['C4 niveles 1 y 2', ['Faltan niveles, o contenedores que en realidad son módulos.', 'Diagramas completos, pero cajas o flechas sin tipo, tecnología o qué cruza.', 'Completos, bien formados y cada contenedor y flecha importante con su ADR o restricción.']],
+  ['C4 nivel 3 y código', ['Nivel 3 ausente o con clases sueltas.', 'Nivel 3 correcto, pero no coincide con las carpetas o no muestra la regla de dependencias.', 'El nivel 3 muestra la organización deducida, coincide con las carpetas y la regla se verifica con una herramienta o prueba.']],
+  ['Diagrama dinámico', ['Ausente, o recorre una operación que no es la crítica.', 'Recorre la operación crítica, pero sin distinguir síncrono de asíncrono o sin la medida.', 'Recorre la operación crítica, distingue lo que espera de lo que no y muestra dónde se cumple o se arriesga la medida.']],
+  ['Datos y comunicación', ['No se dice quién es dueño de qué ni qué se comunica cómo.', 'Hay dueños y mapa, pero la asincronía no dice cómo no perder ni duplicar.', 'Dueño de cada dato, mapa preguntar/avisar justificado y, si hay asincronía, garantías explícitas.']],
+  ['ADR de estilo', ['No hay ADR de estilo.', 'ADR sin cifras en el contexto o con un solo umbral.', 'Contexto con cifras, Decision en voz activa, consecuencias y umbrales para separar y para volver.']],
+  ['Extensión y décima parte', ['No se responde, o "más servidores".', 'Se responde una de las dos, o sin decir qué parte cambia primero.', 'Con X1 dice si cambia el estilo y qué se separa primero; con la décima parte, qué se quita y qué se conserva y por qué.']],
+  ['Profundización', ['No se hace.', 'Alternativa nombrada pero no modelada, o sin sensibilidad.', 'Alternativa modelada en nivel 2 y comparada por atributo y costo; X2, sensibilidad y Conway con cifras.'], true]
+];
+const rubSel = store.get('b4e-rub', {});
+function renderRub() {
+  let h = '<thead><tr><th>Criterio</th><th>Inicial</th><th>En desarrollo</th><th>Logrado</th></tr></thead><tbody>';
+  RUB.forEach(([c, l, pos], i) => {
+    if (pos && level !== 'pos') return;
+    h += `<tr><td><b>${esc(c)}</b>${pos ? '<span class="postag">solo posgrado</span>' : ''}</td>` + l.map((t, j) => `<td class="lv${rubSel[i] === j ? ' on' : ''}" data-i="${i}" data-j="${j}" tabindex="0" role="button" aria-pressed="${rubSel[i] === j}">${esc(t)}</td>`).join('') + '</tr>';
+  });
+  document.getElementById('rub').innerHTML = h + '</tbody>';
+  const act = RUB.map((r, i) => i).filter(i => !RUB[i][2] || level === 'pos');
+  const cnt = [0, 0, 0]; act.forEach(i => { if (rubSel[i] !== undefined) cnt[rubSel[i]]++; });
+  const done = act.filter(i => rubSel[i] !== undefined).length;
+  document.getElementById('rub-sum').innerHTML = done === 0 ? 'Aún no han marcado ningún criterio.' :
+    `<span class="badge ok">Logrado: ${cnt[2]}</span><span class="badge">En desarrollo: ${cnt[1]}</span><span class="badge low">Inicial: ${cnt[0]}</span><span>${done} de ${act.length} criterios marcados</span>`;
+}
+function rubAct(td) { const i = +td.dataset.i, j = +td.dataset.j; if (rubSel[i] === j) delete rubSel[i]; else rubSel[i] = j; store.set('b4e-rub', rubSel); renderRub(); }
+document.getElementById('rub').addEventListener('click', e => { const td = e.target.closest('td.lv'); if (td) rubAct(td); });
+document.getElementById('rub').addEventListener('keydown', e => { const td = e.target.closest('td.lv'); if (td && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); rubAct(td); } });
+document.getElementById('rub-reset').addEventListener('click', () => { Object.keys(rubSel).forEach(k => delete rubSel[k]); store.set('b4e-rub', rubSel); renderRub(); });
+
+/* ---------- Plantilla ---------- */
+document.getElementById('tpl').value = TEMPLATE;
+document.getElementById('tpl-copy').addEventListener('click', async () => {
+  const toast = document.getElementById('tpl-toast');
+  try { await navigator.clipboard.writeText(TEMPLATE); toast.textContent = 'Copiada'; }
+  catch { const t = document.getElementById('tpl'); t.focus(); t.select(); toast.textContent = 'Seleccionada: cópienla con Ctrl+C'; }
+  setTimeout(() => toast.textContent = '', 3000);
+});
+
+setLevel(level);
+</script>
+
+</body></html>

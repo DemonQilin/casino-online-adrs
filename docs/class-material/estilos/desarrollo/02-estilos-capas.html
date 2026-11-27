@@ -1,0 +1,781 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Estilos · Sesión 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cuaderno de obra. Cabecera con la agenda a escala de tiempo, pestañas fijas por momento de clase, una columna de lectura con tablas y planos que pueden ensancharse. */
+:root {
+  --bg: #eef3f2; --surface: #ffffff; --ink: #16252a; --muted: #536569; --rule: #d3dedd;
+  --accent: #0f766e; --accent-ink: #ffffff; --accent-soft: #d9eeea;
+  --slate: #4b5d6b; --slate-soft: #e3e9ee; --seal: #a14d0b; --seal-soft: #f7e9db;
+  --ext: #64748b; --ext-ink: #ffffff; --person: #0b4f4a; --db: #134e4a;
+  --code-bg: #1e1e1e; --code-fg: #d4d4d4;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --s-xs: 12px; --s-sm: 13.5px; --s-md: 15.5px; --s-lg: 19px; --s-xl: 26px; --s-xxl: clamp(28px, 4.2vw, 40px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1518; --surface: #142126; --ink: #e1ebec; --muted: #94a8ac; --rule: #263a3f;
+    --accent: #2dd4bf; --accent-ink: #062421; --accent-soft: #123430;
+    --slate: #a3b4c2; --slate-soft: #1d2b33; --seal: #f4a259; --seal-soft: #33241a;
+    --ext: #94a3b8; --ext-ink: #0d1518; --person: #5eead4; --db: #2dd4bf;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1518; --surface: #142126; --ink: #e1ebec; --muted: #94a8ac; --rule: #263a3f;
+  --accent: #2dd4bf; --accent-ink: #062421; --accent-soft: #123430;
+  --slate: #a3b4c2; --slate-soft: #1d2b33; --seal: #f4a259; --seal-soft: #33241a;
+  --ext: #94a3b8; --ext-ink: #0d1518; --person: #5eead4; --db: #2dd4bf;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+main section > *, .panel > *, .opened > *, header.top > *, .wrap > * { min-width: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: var(--s-md); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 980px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--f-display); font-stretch: 85%; text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: var(--s-xxl); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: var(--s-xl); font-weight: 750; }
+h3 { font-size: var(--s-lg); font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+.eyebrow { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+
+/* Cabecera */
+header.top { padding-block: 28px 18px; display: grid; gap: 14px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: var(--s-sm); color: var(--muted); }
+.agenda { display: flex; gap: 3px; margin-top: 4px; min-height: 46px; }
+.agenda a { flex: var(--min) 1 0; min-width: 0; text-decoration: none; color: var(--ink); background: var(--surface);
+  border-top: 3px solid var(--rule); padding: 6px 8px; font-size: var(--s-xs); line-height: 1.3; }
+.agenda a b { display: block; font-family: var(--f-mono); font-weight: 500; color: var(--muted); }
+.agenda a span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agenda a[aria-current="true"] { border-top-color: var(--accent); background: var(--accent-soft); }
+
+/* Pestañas */
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule);
+  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+nav.tabs a { flex: none; padding: 11px 14px 10px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: var(--s-sm);
+  border-bottom: 2px solid transparent; white-space: nowrap; }
+nav.tabs a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+nav.tabs a.sealed-tab { color: var(--seal); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main section { padding-block: 26px 60px; display: grid; gap: 22px; }
+.lead { font-size: var(--s-lg); line-height: 1.5; max-width: 60ch; }
+
+/* Bloques */
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; min-width: 0; }
+.callout { border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--accent-soft); border-radius: 0 8px 8px 0; display: grid; gap: 4px; }
+.callout.hold { border-left-color: var(--seal); background: var(--seal-soft); }
+.callout .k { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.two > * { min-width: 0; }
+
+/* Provocación */
+.claim { font-family: var(--f-display); font-stretch: 80%; font-weight: 800; font-size: clamp(30px, 6vw, 54px); line-height: 1.02; letter-spacing: -0.02em; max-width: 18ch; }
+.vote { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.vote button { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 10px; align-items: baseline; }
+.vote button .n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--accent); min-width: 2ch; text-align: right; }
+.vote .reset { font-size: var(--s-sm); font-weight: 500; color: var(--muted); border-style: dashed; }
+.bar { height: 8px; border-radius: 4px; background: var(--slate-soft); display: flex; overflow: hidden; }
+.bar i { display: block; height: 100%; }
+
+/* REST */
+.rest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; }
+@media (max-width: 720px) { .rest { grid-template-columns: 1fr; } }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.steps li button { width: 100%; text-align: left; font: inherit; font-size: var(--s-sm); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 7px 10px; color: var(--muted); cursor: pointer; display: grid; grid-template-columns: 26px 1fr; gap: 6px; }
+.steps li button .ix { font-family: var(--f-mono); color: var(--muted); }
+.steps li.on button { color: var(--ink); }
+.steps li.on button .ix { color: var(--accent); }
+.steps li.cur button { background: var(--accent-soft); border-color: var(--accent); }
+.style-name { font-family: var(--f-mono); font-size: var(--s-lg); color: var(--accent); }
+.tradeoff { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tradeoff div { border-top: 2px solid var(--accent); padding-top: 6px; font-size: var(--s-sm); }
+.tradeoff div.cost { border-top-color: var(--seal); }
+.tradeoff b { display: block; font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.stepper { display: flex; gap: 8px; }
+.btn { font: inherit; font-size: var(--s-sm); font-weight: 600; padding: 8px 14px; border-radius: 7px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* Ejes */
+.axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .axes { grid-template-columns: 1fr; } }
+.axis { border-top: 4px solid var(--accent); background: var(--surface); padding: 14px 16px; border-radius: 0 0 10px 10px; display: grid; gap: 8px; align-content: start; }
+.axis .q { font-size: var(--s-sm); color: var(--muted); }
+.axis ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--f-mono); font-size: var(--s-xs); padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--rule); }
+.chip.base { background: transparent; border-style: dashed; color: var(--muted); }
+
+/* Tablas */
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: var(--s-sm); }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+
+/* Hoja de arqueología */
+.sheet table { min-width: 720px; }
+.sheet td { padding: 6px; }
+.sheet input, .sheet select, .sheet textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; }
+.sheet textarea { resize: vertical; min-height: 54px; }
+.sheet tr.example td { background: var(--slate-soft); }
+.sheet .del { background: transparent; border: 0; color: var(--muted); cursor: pointer; font: inherit; font-size: 18px; padding: 4px 8px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toast { font-size: var(--s-sm); color: var(--accent); }
+
+/* Código */
+pre.code { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+  font-family: var(--f-mono); font-size: 13px; line-height: 1.6; }
+pre.code .k { color: #c586c0; } pre.code .kw { color: #569cd6; } pre.code .s { color: #ce9178; }
+pre.code .c { color: #6a9955; } pre.code .n { color: #b5cea8; } pre.code .f { color: #dcdcaa; }
+pre.code .t { color: #4ec9b0; } pre.code .d { color: #dcdcaa; } pre.code .hl { color: #f4a259; font-weight: 500; }
+pre.tree { margin: 0; font-family: var(--f-mono); font-size: 13px; line-height: 1.6; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; overflow-x: auto; color: var(--ink); }
+pre.tree .c { color: var(--muted); }
+
+/* Diagrama */
+.figure { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px; overflow-x: auto; }
+.figure svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.t-name { font: 600 15px var(--f-body); } .t-kind { font: 11px var(--f-mono); } .t-desc { font: 12px var(--f-body); }
+.t-rel { font: 12px var(--f-body); fill: var(--ink); } .t-tech { font: 11px var(--f-mono); fill: var(--muted); }
+
+/* Fichas */
+.style-tabs, .tool-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.style-tabs button, .tool-tabs button { font: inherit; font-size: var(--s-sm); padding: 7px 12px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.style-tabs button[aria-selected="true"], .tool-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.style-tabs button .lock { font-family: var(--f-mono); font-size: 11px; color: var(--seal); }
+.ficha { display: grid; gap: 14px; }
+.ficha dl { margin: 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.ficha dt, .ficha dd { margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+.ficha dt { font-family: var(--f-mono); font-size: var(--s-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 15px; }
+.ficha dd { display: grid; gap: 8px; min-width: 0; }
+.ficha dt:nth-last-of-type(1), .ficha dd:last-of-type { border-bottom: 0; }
+.ficha dd ul { margin: 0; padding-left: 18px; }
+@media (max-width: 640px) { .ficha dl { grid-template-columns: 1fr; } .ficha dt { border-bottom: 0; padding-bottom: 0; } }
+.locked dd { color: var(--muted); font-style: italic; }
+.tool-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 14px; font-size: var(--s-sm); }
+.tool-card b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 2px; }
+.tool-card .warn { color: var(--seal); }
+@media (max-width: 640px) { .tool-card { grid-template-columns: 1fr; gap: 2px; } .tool-card b { padding-top: 8px; } }
+
+/* Sellos */
+.seal { border: 1px dashed var(--seal); background: var(--seal-soft); border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px; }
+.seal form { display: flex; flex-wrap: wrap; gap: 8px; }
+.seal input { font: inherit; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); min-width: 0; flex: 1 1 200px; max-width: 280px; }
+.seal .err { color: var(--seal); font-size: var(--s-sm); }
+.seal .btn { background: var(--seal); border-color: var(--seal); color: var(--surface); }
+.opened { display: grid; gap: 18px; }
+
+@media (prefers-reduced-motion: no-preference) { .steps li button, nav.tabs a, .agenda a { transition: background .15s, border-color .15s, color .15s; } }
+
+/* Ejercicio REST */
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .how { grid-template-columns: 1fr; } }
+.how div { display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: var(--s-sm); align-items: start; }
+.how b { font-family: var(--f-mono); color: var(--accent); font-weight: 500; }
+.rule { display: grid; gap: 2px; }
+.rule b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+
+/* Pasos de una dinámica */
+ol.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: paso; }
+ol.flow li { counter-increment: paso; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; }
+ol.flow li::before { content: counter(paso); grid-row: span 2; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; color: var(--accent); }
+ol.flow li b { font-weight: 600; }
+ol.flow li span { color: var(--muted); font-size: var(--s-sm); }
+
+/* Retrato */
+.portrait { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 720px) { .portrait { grid-template-columns: 1fr; } }
+.portrait > * { display: grid; gap: 4px; border-top: 3px solid var(--accent); padding-top: 8px; min-width: 0; }
+.portrait b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.portrait.example { background: var(--slate-soft); border-radius: 8px; padding: 10px; }
+.portrait.example span { font-size: var(--s-sm); }
+.portrait textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; min-height: 64px; resize: vertical; }
+
+/* Pistas plegables */
+details.hints summary { cursor: pointer; font-size: var(--s-md); }
+details.hints[open] summary { margin-bottom: 4px; }
+.sheet table.compact { min-width: 640px; }
+</style>
+<style>
+.view-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.view-tabs button { font: inherit; font-size: var(--s-sm); padding: 7px 12px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; }
+.view-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.layer { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; border-top: 1px solid var(--rule); padding-top: 14px; }
+.layer:first-child { border-top: 0; padding-top: 0; }
+.layer > header { display: grid; gap: 4px; align-content: start; }
+.layer > header b { font-family: var(--f-display); font-stretch: 85%; font-size: var(--s-lg); }
+.layer > header span { font-size: var(--s-sm); color: var(--muted); }
+.layer > div { display: grid; gap: 10px; min-width: 0; }
+@media (max-width: 640px) { .layer { grid-template-columns: 1fr; } }
+.cross { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .cross { grid-template-columns: 1fr; } }
+.cross > div { border: 1px solid var(--rule); border-radius: 10px; padding: 14px; background: var(--surface); display: grid; gap: 8px; }
+.cross .line { font-family: var(--f-mono); font-size: var(--s-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.cross .line::after { content: ""; flex: 1; border-top: 2px dashed var(--accent); }
+.cross .bad .line::after { border-top-color: var(--seal); }
+.ok { color: var(--accent); font-weight: 600; } .no { color: var(--seal); font-weight: 600; }
+.seq-frame { width: 100%; height: 760px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); display: block; }
+.ws input, .ws textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; }
+.ws textarea { min-height: 60px; resize: vertical; }
+.ws label { display: grid; gap: 4px; font-size: var(--s-sm); font-weight: 600; }
+.ws label span { font-weight: 400; color: var(--muted); }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Arquitectura de Software · Bloque 4 · Sesión 2</div>
+    <h1>Capas: una regla, tres canales</h1>
+    <div class="meta-row">
+      <span>2 horas</span><span>FleetCore v0 → v1</span>
+    </div>
+    <div class="agenda" aria-label="Agenda de la sesión, a escala de tiempo">
+      <a href="#retomar" style="--min:10"><b>10 min</b><span>Retomar v0</span></a>
+      <a href="#sobre-1" style="--min:20"><b>20 min</b><span>Sobre 1</span></a>
+      <a href="#v1" style="--min:25"><b>25 min</b><span>FleetCore v1</span></a>
+      <a href="#ficha" style="--min:25"><b>25 min</b><span>Ficha: capas</span></a>
+      <a href="#proyecto" style="--min:20"><b>20 min</b><span>Su proyecto</span></a>
+      <a href="#trampa" style="--min:20"><b>20 min</b><span>La trampa</span></a>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#retomar">Retomar v0</a>
+    <a href="#sobre-1" class="sealed-tab">Sobre 1</a>
+    <a href="#v1">FleetCore v1</a>
+    <a href="#ficha">Ficha: capas</a>
+    <a href="#proyecto">Su proyecto</a>
+    <a href="#trampa">La trampa</a>
+    <a href="#sobre-2" class="sealed-tab">Sobre 2</a>
+  </nav>
+
+  <main>
+    <!-- 1. RETOMAR -->
+    <section id="retomar" data-view>
+      <div class="eyebrow">Momento 1 · 10 min</div>
+      <h2>¿Qué estilo tenía FleetCore v0?</h2>
+      <p class="lead">Respondan con las tres preguntas de la sesión anterior y señalen la línea de código que lo demuestra.</p>
+      <div class="axes">
+        <div class="axis"><div class="eyebrow">Código</div><p class="q">¿Cómo está organizado por dentro? ¿Quién usa a quién?</p></div>
+        <div class="axis"><div class="eyebrow">Despliegue</div><p class="q">¿Una pieza o varias?</p></div>
+        <div class="axis"><div class="eyebrow">Comunicación</div><p class="q">¿Pide y espera, o avisa y sigue?</p></div>
+      </div>
+<pre class="code" data-lang="py"># entregas/views.py  (FleetCore v0)
+def marcar_entregada(request, entrega_id):
+    entrega = Entrega.objects.select_related("vehiculo").get(pk=entrega_id)
+    if entrega.estado == "ENTREGADA":                     # ← la regla de negocio
+        return HttpResponseBadRequest("La entrega ya fue cerrada")
+    pos = requests.get(f"{TRACKPOINT_URL}/vehicles/{entrega.vehiculo.placa}/position",
+                       timeout=5).json()
+    entrega.estado = "ENTREGADA"
+    entrega.lat, entrega.lon = pos["lat"], pos["lon"]
+    entrega.save()
+    send_mail("Tu pedido llegó", f"Entregado en {entrega.direccion}",
+              "avisos@fleetcore.co", [entrega.cliente_email])
+    return redirect("panel:entregas")                     # ← la respuesta es HTML</pre>
+      <div class="callout">
+        <span class="k">La pregunta que abre el sobre</span>
+        <p>La regla "no cerrar una entrega dos veces" está dentro de una función que recibe una petición web y devuelve una página. ¿Otro canal podría usar esa regla sin pasar por la página?</p>
+      </div>
+    </section>
+
+    <!-- 2. SOBRE 1 -->
+    <section id="sobre-1" data-view hidden>
+      <div class="eyebrow">Momento 2 · 20 min · Por equipo</div>
+      <h2>Sobre 1: la app de conductores</h2>
+      <div data-seal="sobre1"></div>
+      <div class="panel">
+        <h3>Lo que cada equipo entrega en 15 minutos</h3>
+        <ul style="margin:0;padding-left:18px">
+          <li>Un dibujo de cajas: qué partes separarían.</li>
+          <li>Flechas: qué parte puede usar a cuál.</li>
+          <li>Una frase: qué parte tiene que ser idéntica para los tres canales.</li>
+        </ul>
+        <p class="muted" style="font-size:var(--s-sm)">En los 5 minutos restantes, dos equipos muestran su dibujo. Luego se abre FleetCore v1 para comparar.</p>
+      </div>
+    </section>
+
+    <!-- 3. V1 -->
+    <section id="v1" data-view hidden>
+      <div class="eyebrow">Momento 3 · 25 min</div>
+      <h2>FleetCore v1: separar por responsabilidad</h2>
+      <p class="lead">El equipo de FleetCore resolvió el sobre partiendo la aplicación en tres capas. La regla vive ahora en un solo lugar y los tres canales la usan. El despliegue no cambió: sigue siendo una sola pieza.</p>
+
+      <div class="view-tabs" role="tablist" id="dg-tabs">
+        <button type="button" role="tab" data-dg="v0">v0 · contenedores</button>
+        <button type="button" role="tab" data-dg="v1">v1 · contenedores</button>
+        <button type="button" role="tab" data-dg="l3">v1 · dentro de la aplicación</button>
+      </div>
+      <div class="figure" id="dg"></div>
+      <p class="muted" id="dg-cap" style="font-size:var(--s-sm)"></p>
+
+      <h3>El código, capa por capa</h3>
+      <div class="panel">
+        <div class="layer">
+          <header><b>Presentación</b><span>Recibe la petición en el formato de cada canal y traduce la respuesta. No decide reglas.</span></header>
+          <div>
+<pre class="code" data-lang="py"># presentacion/web/views.py: panel del despachador
+def marcar_entregada(request, entrega_id):
+    try:
+        servicio_entregas().marcar_entregada(entrega_id)
+    except EntregaYaCerrada:
+        return HttpResponseBadRequest("La entrega ya fue cerrada")
+    return redirect("panel:entregas")</pre>
+<pre class="code" data-lang="py"># presentacion/api/entregas.py: app de conductores
+@require_POST
+def marcar_entregada(request, entrega_id):
+    try:
+        resultado = servicio_entregas().marcar_entregada(entrega_id)
+    except EntregaYaCerrada:
+        return JsonResponse({"error": "ya_cerrada"}, status=409)
+    return JsonResponse(resultado)</pre>
+            <p class="muted" style="font-size:var(--s-sm)">El comando nocturno hace lo mismo: recorre las entregas confirmadas y llama a <code>servicio_entregas().marcar_entregada(id)</code>.</p>
+          </div>
+        </div>
+        <div class="layer">
+          <header><b>Negocio</b><span>Contiene las reglas y el orden de los pasos. No sabe si quien llama es una página, una app o un comando.</span></header>
+          <div>
+<pre class="code" data-lang="py"># negocio/entregas.py
+from datos.repositorios import RepositorioEntregas
+from datos.trackpoint import ClienteTrackPoint
+from datos.correo import EnviadorAvisos
+
+class ServicioEntregas:
+    def __init__(self, repo: RepositorioEntregas, gps: ClienteTrackPoint, avisos: EnviadorAvisos):
+        self.repo, self.gps, self.avisos = repo, gps, avisos
+
+    def marcar_entregada(self, entrega_id: int) -> dict:
+        entrega = self.repo.obtener(entrega_id)
+        if entrega.estado == "ENTREGADA":                 # ← la regla, en un solo lugar
+            raise EntregaYaCerrada(entrega_id)
+        lat, lon = self.gps.posicion(entrega.vehiculo.placa)
+        self.repo.cerrar(entrega, lat, lon)
+        self.avisos.entrega_cerrada(entrega)
+        return {"id": entrega.id, "estado": "ENTREGADA"}</pre>
+          </div>
+        </div>
+        <div class="layer">
+          <header><b>Datos</b><span>Guarda, lee y habla con sistemas externos. No decide reglas.</span></header>
+          <div>
+<pre class="code" data-lang="py"># datos/repositorios.py
+from datos.models import Entrega
+
+class RepositorioEntregas:
+    def obtener(self, entrega_id: int) -> Entrega:
+        return Entrega.objects.select_related("vehiculo").get(pk=entrega_id)
+
+    def cerrar(self, entrega: Entrega, lat: float, lon: float) -> None:
+        entrega.estado, entrega.lat, entrega.lon = "ENTREGADA", lat, lon
+        entrega.save()
+
+# datos/trackpoint.py
+class ClienteTrackPoint:
+    def posicion(self, placa: str) -> tuple[float, float]:
+        r = requests.get(f"{TRACKPOINT_URL}/vehicles/{placa}/position", timeout=5)
+        return r.json()["lat"], r.json()["lon"]</pre>
+          </div>
+        </div>
+      </div>
+
+      <h3>Recorrido de una petición</h3>
+      <p>Así viaja "marcar entrega" desde la app de conductores por las tres capas. El diagrama es interactivo: pueden buscar, enfocar un participante o pausar la animación.</p>
+      <iframe class="seq-frame" src="secuencia-v1.html" title="Diagrama de secuencia: marcar una entrega en FleetCore v1" loading="lazy"></iframe>
+      <p class="muted" style="font-size:var(--s-sm)">Si el diagrama no carga aquí, <a href="secuencia-v1.html" target="_blank" rel="noopener">ábranlo en otra pestaña</a>.</p>
+
+      <h2>Frontera: por dónde se cruza y qué cruza</h2>
+      <p>Entre dos capas hay una <b>frontera</b>: el punto por donde una capa deja que otra la use. Toda frontera responde dos preguntas. <b>Dirección:</b> ¿quién puede cruzarla? <b>Contenido:</b> ¿qué datos pasan al otro lado?</p>
+      <div class="cross">
+        <div>
+          <div class="line">Presentación → Negocio</div>
+          <p><span class="ok">Dirección:</span> solo hacia abajo. El negocio nunca importa nada de <code>presentacion/</code>.</p>
+          <p><span class="ok">Contenido:</span> entra un <code>int</code>, sale un <code>dict</code> o una excepción del negocio. Nada de <code>request</code>, HTML o JSON.</p>
+        </div>
+        <div class="bad">
+          <div class="line">Negocio → Datos</div>
+          <p><span class="ok">Dirección:</span> solo hacia abajo, como dicta el estilo.</p>
+          <p><span class="no">Contenido:</span> el repositorio devuelve un <code>Entrega</code> de Django. El objeto del ORM cruza hacia el negocio y el negocio queda atado a él.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="k">Puente con el Bloque 1</span>
+        <p>Una frontera es el principio de responsabilidad única aplicado a escala de sistema: cada capa tiene una sola razón para cambiar. La pantalla cambia por el canal, el negocio por las reglas y los datos por la tecnología.</p>
+      </div>
+    </section>
+
+    <!-- 4. FICHA -->
+    <section id="ficha" data-view hidden>
+      <div class="eyebrow">Momento 4 · 25 min · Referencia</div>
+      <h2>Ficha: arquitectura en capas</h2>
+      <p class="muted">Pregunta que responde: organización del código.</p>
+      <div class="ficha"><dl>
+        <dt>Componentes principales</dt>
+        <dd><ul>
+          <li>Capas horizontales, cada una con una responsabilidad técnica.</li>
+          <li>La versión más común tiene tres: presentación, negocio y datos.</li>
+          <li>Hay versiones de cuatro: presentación, aplicación (orquesta pasos), dominio (reglas) e infraestructura.</li>
+        </ul></dd>
+        <dt>Qué va en cada capa</dt>
+        <dd>
+          <div class="tbl"><table>
+            <thead><tr><th>Capa</th><th>Sí va</th><th>No va</th></tr></thead>
+            <tbody>
+              <tr><td>Presentación</td><td>Rutas, vistas, controladores, validar formato de entrada, traducir errores a códigos HTTP o mensajes</td><td>Reglas de negocio, consultas a la base de datos</td></tr>
+              <tr><td>Negocio</td><td>Reglas, decisiones, orden de los pasos de un caso de uso, errores del dominio</td><td>Objetos <code>request</code>, HTML, JSON, SQL</td></tr>
+              <tr><td>Datos</td><td>Modelos del ORM, consultas, repositorios, clientes de APIs externas, correo</td><td>Decidir si algo está permitido</td></tr>
+            </tbody>
+          </table></div>
+        </dd>
+        <dt>Cómo se comunican</dt>
+        <dd>
+          <p>Llamadas a función en memoria, siempre de arriba hacia abajo. Los errores suben como excepciones del negocio y la presentación las traduce: la misma <code>EntregaYaCerrada</code> es un 400 en el panel y un 409 en la API.</p>
+          <p><b>Capas cerradas</b> (estrictas): cada capa solo usa la inmediatamente inferior. Se gana aislamiento.<br><b>Capas abiertas</b> (relajadas): una capa puede saltarse otra, por ejemplo una vista que consulta el ORM directo. Se escribe menos código, pero la regla puede terminar fuera del negocio.</p>
+        </dd>
+        <dt>Cómo se ve en código</dt>
+        <dd>
+          <p>Lo que delata el estilo no es la carpeta, son los <code>import</code>: cada archivo solo importa de su capa o de la de abajo.</p>
+<pre class="code" data-lang="py"># negocio/entregas.py
+from negocio.errores import EntregaYaCerrada       # misma capa: permitido
+from datos.repositorios import RepositorioEntregas # capa de abajo: permitido
+# from presentacion.api import ...                 # capa de arriba: prohibido</pre>
+        </dd>
+        <dt>Estructura de carpetas</dt>
+        <dd>
+          <div class="two">
+<pre class="tree"><span class="c"># Por capa (FleetCore v1)</span>
+fleetcore/
+├── presentacion/
+│   ├── web/          <span class="c"># vistas y plantillas</span>
+│   ├── api/          <span class="c"># JSON para la app</span>
+│   └── comandos/     <span class="c"># cierre nocturno</span>
+├── negocio/
+│   ├── entregas.py   <span class="c"># ServicioEntregas</span>
+│   └── errores.py
+└── datos/
+    ├── models.py     <span class="c"># ORM</span>
+    ├── repositorios.py
+    ├── trackpoint.py
+    └── correo.py</pre>
+<pre class="tree"><span class="c"># Por funcionalidad, con capas dentro</span>
+fleetcore/
+├── entregas/
+│   ├── web.py
+│   ├── api.py
+│   ├── servicio.py
+│   └── repositorio.py
+├── rutas/
+│   ├── web.py
+│   ├── servicio.py
+│   └── repositorio.py
+└── compartido/
+    └── correo.py</pre>
+          </div>
+          <p class="muted" style="font-size:var(--s-sm)">Por capa: fácil de ver qué hace cada capa, pero una funcionalidad queda repartida en tres carpetas. Por funcionalidad: todo lo de entregas junto, y las capas viven dentro de cada carpeta. En Django, los comandos tienen que vivir en <code>&lt;app&gt;/management/commands/</code>.</p>
+        </dd>
+        <dt>Cuándo escogerlo</dt>
+        <dd><ul>
+          <li>Varios canales (web, móvil, tareas programadas) usan las mismas reglas.</li>
+          <li>El equipo necesita una organización que todos entiendan sin entrenamiento.</li>
+          <li>La lógica de negocio es moderada y la tecnología de datos es estable.</li>
+          <li>Es un punto de partida razonable para casi cualquier monolito.</li>
+        </ul></dd>
+        <dt>Limitaciones</dt>
+        <dd><ul>
+          <li><b>Las dependencias apuntan hacia la base de datos.</b> El negocio no se puede probar ni reutilizar sin la capa de datos.</li>
+          <li><b>Capas que solo pasan la petición.</b> Si la mayoría de llamadas cruzan una capa sin que esta agregue nada, hay código ceremonial (Mark Richards lo llama <i>architecture sinkhole</i>).</li>
+          <li><b>Un cambio de funcionalidad atraviesa todas las capas.</b> Agregar un campo a la entrega toca vista, servicio, repositorio y modelo.</li>
+          <li><b>No cambia el despliegue.</b> Sigue siendo una sola pieza que escala como un todo.</li>
+          <li><b>Las carpetas no hacen cumplir nada.</b> Si nadie verifica los <code>import</code>, las capas se degradan.</li>
+        </ul></dd>
+        <dt>Herramientas</dt>
+        <dd id="tools"></dd>
+      </dl></div>
+      <div class="callout">
+        <span class="k">Lo que importa</span>
+        <p>Capas es una regla sobre la dirección de las dependencias: de arriba hacia abajo. Ningún framework la garantiza por sí solo; los cuatro permiten verificarla con pruebas automáticas.</p>
+      </div>
+    </section>
+
+    <!-- 5. PROYECTO -->
+    <section id="proyecto" data-view hidden>
+      <div class="eyebrow">Momento 5 · 20 min · Por equipo</div>
+      <h2>Las capas de su proyecto</h2>
+      <p class="lead">Vuelvan a la frase de "Código" de su retrato. Ahora la van a precisar con lo que vimos hoy. Esto alimenta directamente la entrega del bloque.</p>
+      <ol class="flow">
+        <li><b>Nombren sus capas</b><span>Como las llaman en su código, aunque no se llamen "capas". Para cada una: qué hace y a cuál puede llamar.</span></li>
+        <li><b>Busquen una regla fuera de su lugar</b><span>Una regla de negocio que esté en un controlador, una vista o una consulta. Anoten archivo y función.</span></li>
+        <li><b>Revisen una frontera</b><span>Entre presentación y negocio: ¿qué cruza? ¿Llegan objetos del framework web al negocio?</span></li>
+        <li><b>Miren los import del negocio</b><span>¿Su capa de negocio importa clases concretas de la capa de datos? ¿Cuáles?</span></li>
+      </ol>
+      <div class="panel ws sheet">
+        <div class="toolbar" style="justify-content:space-between">
+          <h3>Hoja del equipo</h3>
+          <div class="toolbar">
+            <button type="button" class="btn ghost" id="ly-add">Agregar capa</button>
+            <button type="button" class="btn" id="ws-copy">Copiar hoja</button>
+            <span class="toast" id="ws-toast" role="status"></span>
+          </div>
+        </div>
+        <div class="tbl">
+          <table class="compact">
+            <thead><tr><th style="width:24%">Capa (como la llaman)</th><th>Qué hace</th><th style="width:24%">Puede llamar a</th><th></th></tr></thead>
+            <tbody id="ly"></tbody>
+          </table>
+        </div>
+        <label>Regla de negocio fuera de su lugar <span>Archivo, función y por qué está mal ubicada</span><textarea id="ws-regla"></textarea></label>
+        <label>Qué cruza entre presentación y negocio <span>Tipos de datos que pasan</span><textarea id="ws-cruza"></textarea></label>
+        <label>Clases de datos que importa el negocio <span>Las que encontraron</span><textarea id="ws-imports"></textarea></label>
+        <label>Nueva frase de "Código" para su retrato<textarea id="ws-retrato" placeholder="Por dentro, nuestro código…"></textarea></label>
+        <p class="muted" style="font-size:var(--s-sm)">Se guarda solo en este navegador. Copien la hoja y péguenla en el canal del curso junto con su retrato.</p>
+      </div>
+    </section>
+
+    <!-- 6. TRAMPA -->
+    <section id="trampa" data-view hidden>
+      <div class="eyebrow">Momento 6 · 20 min · Todo el grupo</div>
+      <h2>La trampa de las capas</h2>
+      <p class="lead">FleetCore v1 resolvió el problema de los tres canales. Pero miren otra vez las primeras líneas del negocio.</p>
+<pre class="code" data-lang="py"># negocio/entregas.py
+from datos.repositorios import RepositorioEntregas    # ← el negocio conoce la base de datos
+from datos.trackpoint import ClienteTrackPoint        # ← el negocio conoce al proveedor de GPS
+from datos.correo import EnviadorAvisos               # ← el negocio conoce el correo</pre>
+      <div class="two">
+        <div class="panel">
+          <h3>Pregunta 1</h3>
+          <p>Si la empresa cambia de proveedor de GPS y el nuevo devuelve las posiciones en otro formato, ¿qué capas hay que tocar? ¿El negocio se entera?</p>
+        </div>
+        <div class="panel">
+          <h3>Pregunta 2</h3>
+          <p>Para probar automáticamente la regla "no cerrar dos veces", ¿qué tiene que estar funcionando? ¿Base de datos? ¿Internet?</p>
+        </div>
+      </div>
+      <div class="callout hold">
+        <span class="k">Todavía no se resuelve</span>
+        <p>Las dependencias de las capas apuntan hacia abajo, y abajo está la tecnología. La próxima sesión se abre el Sobre 2 y vamos a preguntarnos si la flecha podría apuntar al revés.</p>
+      </div>
+    </section>
+
+    <!-- 7. SOBRE 2 -->
+    <section id="sobre-2" data-view hidden>
+      <div class="eyebrow">Se abre al inicio de la sesión 3</div>
+      <h2>Sobre 2</h2>
+      <div data-seal="sobre2"></div>
+    </section>
+  </main>
+</div>
+
+<script type="application/json" id="blob-sobre1">{"salt":"3F6KTKUlPCU34Yt3GNWc2g==","iv":"x+SUbsjRVgnZ6UPF","ct":"UqyUPO4O3UOo+rA6VS9meocSB/UhtPWAKvItsRvZTOKoBHto/bADfxcXwCJ8fliVCpmntwo6Yv/FmtdlgJLiAS7JTSFYGK4h0ucr5QNStD7PYMxq6SDCTQRHAGLbrbxGf9hHq/TqhoswH2hKbqdqqPUf3001orive7J04pV0IBgFzSeWW8DNy2qkNdIop8ZGh4c1tEAi0DbQpo/e++8L5JrQGVuRc18ppD5I9Xcm7mhTQBop4pRLhrAVJSr2/bqQTEzk8JRYv62CsAZBgQztrlXzc4y8LCzs0hHr+M7cFF5qyOz+SYsNmmlvJXNleQ1JgI9Q13Xz2lUqpOs001hP3oLw6UCJEzc5RUsZGzc/tVYkoT8L0z4nRZ/6H0O7YWZTauUOFL2eZSQp0cb8bAgzCOL+oPXUdskyBRXKK9z5QWRxg+7yRveJCFfhyTX61ge+lVuc9BT8QqAoIzBhV/F8K8hKYERh0kZyEi0iMlpeqjbiGC7EXYjg+qGnISrcqL4hmO85rvl6OfoxC4dIRHfZnWtL7Ac2vcqpsXA/L7Y+IdF3D9AxDYYb5DYgzpI1NrL1uzDRoFFklxqYXzjb6TqtxiQHsQMjPV4BAqaSR0AxgZw1GdItPYpOqLAguNyXsS0VSHoKn4ZbC19ilVJgkwNz5/zcJZ5D+VoCsaLLXvD32KqcDMMNQ5lUiCWt8JQ1GUBEw5Dv8CGSDdcKJSLU4kMdB5FTmIOik28babvXlFG3aBS/XHLf+ruRPjesWZRvJnbXO8Q+f7oLdcB/pNwkPIY0hdYkpuSLRCmzsVXDj7xamdrgjnShCiReIwpDPQxNkX+cg40IBb8T1tK20WXiZOoQFuABGCnzfnsLLcG0iKLlNY2Sdbes3Nzk43/52HaL3FXiKht+2PFKmSd2mmhjhiGqDB8vUWej7N86zAJgMLDBUXJjn9hrWh0QJ/D2uXkNQMg7rgoldOJlm7MdVqVZPNZ1mJw6OdiPRNa8qK2o6RXq/nJS0314QOuWYmzuESGChakzPbNpWXhidjfY3HayvYHbqi1BAF9+SHVUHtrWoTyBzBYeDmaH2j3hqN+wUHl/2rCG+5lpVo91JYr0kNHUNKsf7XZlHBsSEN01BEWMcQ0bXERnmcc97WJX0JlKfpAj69xQLQ/kt8ILzMdPU5iefWXTM1caBnFnp1N3iix6vBKB/aWE2HrumUU+yUbzs9NNYIldfuDDu1tSD0IcyUjGEfrIJcTUiY8eWblVpWgmqLcF/zH3yCJ4MWNBpa7A3byYl7A2UKr1haeu0JJAdFiRzfpq0Su2kiCE2iwaPX/FTEwZ1ZhC3nL0gcXAZ41xYCJj8uVeQ9SqUSyp1basUPRuqU99ZqhdB0d4rRAZdip2L33yooGSo3fkxOQx51o1MfPD"}</script>
+
+<script type="application/json" id="blob-sobre2">{"salt":"9AqCewYfOzEdRJNA7S6K8w==","iv":"FPh3FSXFqip5wx5a","ct":"uXB4qApi/NpdUV9r28IdEjD9Yo3zjgYzFPYUdlAtQtRap8BVtEQRIsQd1VPyQZCq4nlK8dCWTmn91YOT1LFYnZgcun0yptp9/0EeHyM1p/0D2YCfto4GyllY3932ZZbhl+oAMSoTPGH6vfF8E8jRPE+rDsgT8pUcAAEfYGA7RG7r/l9t66tXsBaz6biYkyaHzo/fq4pSh+YjajX6TUome7DVzLiOHObC5gKgt9B9ZOdVLF4R6LET0wFTp3We0Cyv1Rv9/FOZr1jVFNoe6GAz3gB0/KBl+EWXf+7c0geRPEy4hWDoCQzCQLdlTka7BnTK9aPiUqoDhk/j+yi0DXtl2HGFFWnCkHGE8YVkZjV5zoE9MKr7eOXvhNpBjhLFvrdjZpzVTvwGVJLudzUVycexZjlXeL5CV8VpQV6c7cr5zaAPUCG6f+5SOkOCjaf+suaQI3i0zVeA67oMHguYHWE1VTsWKONwZqXrJmCGbfosfLg6se80BL9OagPFr9X9l6eSPFN+sW2AI0IKQwgvYU8mmU8gmX+mNPMLnuQWWlVZR0yxsvUmnqkJ+DdiySRaPjGAetE3VAyAKqked9jqnqqQpGz8YtsH+jGj48gzSl/mA17X5JzEEaBkmequVzvtcHp5TdnBbGzSjpMILzHs0fd3qbjXbGl/yLIusXRjVEked9uoYd2g0v1HIP3AY8oG2vqaCsI+XJJeeerAKt6jIv8mmhIkI3CxBF0JPwWzDuG0cyKVfjqnbOei9Vix71phP2CbAteexWenLWQorsNWIx8MHc8Ze0V5FO1HBDjx9PMd5/jV10hogyH96IBud9rb4mFjyq1P35l8i/96V0DMnjIvz4dKIrvIWM89CaC38Nxe5Qao07dOpIgPRIO7zVv1/UzxpFbC5CsjpMNjjzJkhEUKzn1id56oWFT6iqcNsEpPPWpvZMXNS68IHxICKMqGV3zZEjkKf0mrxjca0fMI022zu0SG2fFTKOl6z25Z0fIWy5G1AMlHhPsU9KwAl2kAqDQeWzrIOXGnggmffaZoSyCXkQntMe4i4tRimAdwX6dTdbLl3EBHOYYAtIFk8PH1qJ1uprNqX8dtomzzCnPyVL+OMMy89vmH4OgQPWYsdEGIkK1YspfEJXxqX8m4QfNRpMVQ5RXPHZedfMU9lqhCbu+ulAuXfzlohWldoLhbcV5DiBaW2sBG1Zm4M3jGHLc432/kbCenVoKyPzLRmGSLgitKOMx38ancunYihAoG82zZpiS8tUUcOxq1ZbzAmlkjUTmL87OROZ0KdeDA6xlTwTwOH37NCQNZO0vH7evOCSjJdjV/a8VzcJU4A03hfVnvyF7vxfGwiol1Ovpszu36iGfo6y8jz5DyrUY2up1Ee8tT1+hc5Z7VFiQFcbTWCOAJggXnXlBlutyKFLVjJ9DUrbvWgcD1ZL6BCg=="}</script>
+
+<script>
+/* ---------- Rutas por hash ---------- */
+const views = [...document.querySelectorAll('[data-view]')];
+const navLinks = [...document.querySelectorAll('nav.tabs a, .agenda a')];
+function show() {
+  const id = (location.hash || '#retomar').slice(1);
+  const target = views.find(v => v.id === id) || views[0];
+  views.forEach(v => { v.hidden = v !== target; });
+  navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + target.id ? 'true' : 'false'));
+  const t = document.querySelector('nav.tabs a[aria-current="true"]');
+  if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+window.addEventListener('hashchange', () => { show(); window.scrollTo(0, 0); });
+show();
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- Diagramas C4 ---------- */
+const T = (x, y, cls, fill, txt, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}" fill="${fill}">${txt}</text>`;
+function box(x, y, w, h, fill, ink, name, kind, lines, isNew) {
+  const cx = x + w / 2; let t = T(cx, y + 34, 't-name', ink, name) + T(cx, y + 52, 't-kind', ink, kind);
+  lines.forEach((l, i) => t += T(cx, y + 76 + i * 16, 't-desc', ink, l));
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}"/>` + (isNew ? `<rect x="${x - 5}" y="${y - 5}" width="${w + 10}" height="${h + 10}" rx="11" fill="none" stroke="var(--seal)" stroke-width="2" stroke-dasharray="5 4"/>${T(x + w - 6, y - 10, 't-kind', 'var(--seal)', 'nuevo', 'end')}` : '') + t;
+}
+function person(cx, y, name, lines, isNew) {
+  let t = T(cx, y + 36, 't-name', 'var(--accent-ink)', name) + T(cx, y + 54, 't-kind', 'var(--accent-ink)', '[Persona]');
+  lines.forEach((l, i) => t += T(cx, y + 76 + i * 16, 't-desc', 'var(--accent-ink)', l));
+  return `<circle cx="${cx}" cy="${y - 22}" r="24" fill="var(--person)"/><rect x="${cx - 100}" y="${y}" width="200" height="110" rx="22" fill="var(--person)"/>` + (isNew ? `<rect x="${cx - 106}" y="${y - 52}" width="212" height="168" rx="24" fill="none" stroke="var(--seal)" stroke-width="2" stroke-dasharray="5 4"/>${T(cx + 100, y - 58, 't-kind', 'var(--seal)', 'nuevo', 'end')}` : '') + t;
+}
+function cyl(x, y, w, h, name, kind, lines) {
+  const rx = w / 2; let t = T(x + rx, y + 46, 't-name', 'var(--accent-ink)', name) + T(x + rx, y + 64, 't-kind', 'var(--accent-ink)', kind);
+  lines.forEach((l, i) => t += T(x + rx, y + 88 + i * 16, 't-desc', 'var(--accent-ink)', l));
+  return `<path d="M${x},${y + 16} a${rx},16 0 0,1 ${w},0 v${h - 32} a${rx},16 0 0,1 -${w},0 z" fill="var(--db)"/><ellipse cx="${x + rx}" cy="${y + 16}" rx="${rx}" ry="16" fill="none" stroke="var(--accent-ink)" stroke-opacity=".45"/>` + t;
+}
+const arrow = (d, dash) => `<path d="${d}" fill="none" stroke="var(--muted)" stroke-width="1.6" ${dash ? 'stroke-dasharray="6 4"' : ''} marker-end="url(#arr)"/>`;
+const rel = (x, y, a, b, anchor = 'middle') => T(x, y, 't-rel', 'var(--ink)', a, anchor) + T(x, y + 16, 't-tech', 'var(--muted)', b, anchor);
+const defs = `<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>`;
+
+function containers(v1) {
+  let s = `<svg viewBox="0 0 1180 520" role="img" aria-label="Diagrama de contenedores de FleetCore ${v1 ? 'v1' : 'v0'}">` + defs;
+  s += `<rect x="300" y="24" width="640" height="${v1 ? 470 : 440}" rx="10" fill="none" stroke="var(--slate)" stroke-width="1.5" stroke-dasharray="7 5"/>`;
+  s += T(316, v1 ? 482 : 452, 't-name', 'var(--ink)', 'FleetCore', 'start') + T(400, v1 ? 482 : 452, 't-kind', 'var(--muted)', '[Sistema de software]', 'start');
+  s += person(140, 80, 'Despachador', ['Asigna rutas y vehículos']);
+  s += box(600, 60, 240, 150, 'var(--accent)', 'var(--accent-ink)', 'Aplicación FleetCore', '[Contenedor: Python / Django]',
+    v1 ? ['Panel web, API JSON y', 'comando nocturno sobre las', 'mismas reglas de negocio'] : ['Rutas, vehículos, entregas y', 'avisos; sirve las páginas', 'HTML del panel'], false);
+  s += cyl(630, 290, 180, 140, 'Base de datos', '[PostgreSQL]', ['Un único esquema']);
+  s += box(990, 60, 180, 120, 'var(--ext)', 'var(--ext-ink)', 'TrackPoint', '[Sistema externo]', ['Posiciones GPS']);
+  s += box(990, 250, 180, 120, 'var(--ext)', 'var(--ext-ink)', 'Servidor de correo', '[Sistema externo]', ['Avisos a clientes']);
+  s += arrow('M240,135 H596') + rel(420, 121, 'Usa', '[HTTPS / HTML]');
+  s += arrow('M720,210 V286') + rel(730, 244, 'Lee y escribe', '[SQL / ORM]', 'start');
+  s += arrow('M840,110 H986') + rel(913, 96, 'Consulta', '[REST]');
+  s += arrow('M840,180 H868 V310 H986', true) + rel(928, 296, 'Envía avisos', '[SMTP]');
+  if (v1) {
+    s += person(140, 330, 'Conductor', ['Marca entregas en ruta'], true);
+    s += box(330, 300, 200, 130, 'var(--accent)', 'var(--accent-ink)', 'App de conductores', '[Contenedor: app móvil]', ['Marca entregas desde', 'el teléfono'], true);
+    s += arrow('M240,385 H326') + T(283, 372, 't-rel', 'var(--ink)', 'Usa');
+    s += arrow('M530,330 H565 V185 H596') + rel(572, 236, 'Cierra entregas', '[HTTPS / JSON]', 'start');
+  }
+  return s + '</svg>';
+}
+function components() {
+  let s = `<svg viewBox="0 0 980 700" role="img" aria-label="Componentes de la aplicación FleetCore v1 organizados en capas">` + defs;
+  const band = (y, h, name) => `<rect x="20" y="${y}" width="940" height="${h}" rx="10" fill="var(--slate-soft)"/>` + T(36, y + 22, 't-kind', 'var(--muted)', name.toUpperCase(), 'start');
+  s += band(20, 150, 'Capa de presentación') + band(200, 150, 'Capa de negocio') + band(380, 150, 'Capa de datos');
+  s += box(60, 50, 240, 110, 'var(--accent)', 'var(--accent-ink)', 'Vistas web', '[Componente: Django views]', ['Panel del despachador']);
+  s += box(370, 50, 240, 110, 'var(--accent)', 'var(--accent-ink)', 'API JSON', '[Componente: Django views]', ['Para la app de conductores']);
+  s += box(680, 50, 240, 110, 'var(--accent)', 'var(--accent-ink)', 'Comando nocturno', '[Componente: management cmd]', ['Cierra entregas confirmadas']);
+  s += box(370, 230, 240, 110, 'var(--accent)', 'var(--accent-ink)', 'ServicioEntregas', '[Componente: Python]', ['Regla: no cerrar dos veces']);
+  s += box(60, 410, 240, 110, 'var(--accent)', 'var(--accent-ink)', 'RepositorioEntregas', '[Componente: ORM de Django]', ['Lee y guarda entregas']);
+  s += box(370, 410, 240, 110, 'var(--accent)', 'var(--accent-ink)', 'ClienteTrackPoint', '[Componente: requests]', ['Pide posiciones GPS']);
+  s += box(680, 410, 240, 110, 'var(--accent)', 'var(--accent-ink)', 'EnviadorAvisos', '[Componente: SMTP]', ['Avisa al cliente']);
+  s += cyl(90, 580, 180, 110, 'PostgreSQL', '[Base de datos]', []);
+  s += box(400, 590, 180, 90, 'var(--ext)', 'var(--ext-ink)', 'TrackPoint', '[Sistema externo]', []);
+  s += box(710, 590, 180, 90, 'var(--ext)', 'var(--ext-ink)', 'Servidor de correo', '[Sistema externo]', []);
+  s += arrow('M180,160 V195 H450 V226') + arrow('M490,160 V226') + arrow('M800,160 V195 H530 V226');
+  s += T(640, 190, 't-tech', 'var(--muted)', 'marcar_entregada(id)', 'start');
+  s += arrow('M430,340 V370 H180 V406') + arrow('M490,340 V406') + arrow('M550,340 V370 H800 V406');
+  s += `<text x="560" y="362" class="t-tech" style="fill:var(--seal)">importa clases concretas</text>`;
+  s += arrow('M180,520 V586') + arrow('M490,520 V586') + arrow('M800,520 V586');
+  return s + '</svg>';
+}
+const DG = {
+  v0: [containers(false), 'v0: un solo canal. La regla de negocio vive en la vista HTML.'],
+  v1: [containers(true), 'v1: aparecen el conductor y su app. El sistema sigue desplegándose como una sola pieza: lo que cambió está dentro de la aplicación.'],
+  l3: [components(), 'C4 nivel 3: los componentes de la aplicación, agrupados por capa. Los tres canales llaman al mismo servicio; las flechas siempre bajan.']
+};
+let dgSel = 'v1';
+function renderDg() {
+  document.getElementById('dg').innerHTML = DG[dgSel][0];
+  document.getElementById('dg-cap').textContent = DG[dgSel][1];
+  document.querySelectorAll('#dg-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.dg === dgSel));
+}
+document.getElementById('dg-tabs').addEventListener('click', e => { const b = e.target.closest('[data-dg]'); if (b) { dgSel = b.dataset.dg; renderDg(); } });
+renderDg();
+
+/* ---------- Herramientas de la ficha ---------- */
+const tools = {
+  py: { label: 'Python', fw: 'Django · FastAPI', rows: [
+    ['Qué abstrae', 'Django resuelve la presentación (vistas, plantillas; Django REST Framework para APIs) y los datos (ORM). No trae una capa de negocio: la convención más usada es un módulo <code>services.py</code> por app.'],
+    ['Forma típica', 'Vista → función o clase de servicio → modelo. En FastAPI, el servicio se inyecta en cada ruta con <code>Depends()</code>.'],
+    ['Restricción que impone', 'Ninguna sobre capas. El ORM es Active Record: <code>Entrega.objects</code> está disponible desde cualquier archivo.'],
+    ['Dónde deja escapar el estilo', '<span class="warn">Como cualquier vista puede llamar a <code>Model.objects</code>, es muy fácil saltarse el negocio (capas abiertas sin querer).</span> <code>import-linter</code> tiene un contrato de tipo <code>layers</code> que falla si una capa importa a la de arriba.']
+  ] },
+  java: { label: 'Java', fw: 'Spring Boot', rows: [
+    ['Qué abstrae', 'Los estereotipos marcan las capas: <code>@RestController</code> (presentación), <code>@Service</code> (negocio), <code>@Repository</code> (datos). Spring Data JPA genera los repositorios a partir de interfaces.'],
+    ['Forma típica', 'Controlador → servicio → repositorio, conectados por inyección en el constructor.'],
+    ['Restricción que impone', 'La inyección permite cualquier dependencia: un controlador puede pedir un repositorio sin pasar por el servicio.'],
+    ['Dónde deja escapar el estilo', '<span class="warn">Las entidades <code>@Entity</code> suelen llegar hasta el controlador y salir como JSON: el modelo de datos cruza todas las fronteras.</span> ArchUnit ofrece <code>layeredArchitecture()</code> para declarar las capas y verificarlas en una prueba.']
+  ] },
+  cs: { label: 'C#', fw: 'ASP.NET Core', rows: [
+    ['Qué abstrae', 'Controladores o Minimal APIs en presentación; servicios registrados en el contenedor de dependencias; Entity Framework Core en datos.'],
+    ['Forma típica', 'Una solución con proyectos <code>Web</code>, <code>Negocio</code> y <code>Datos</code>. Las referencias entre proyectos solo van hacia abajo, y el compilador impide las demás.'],
+    ['Restricción que impone', 'Separar en proyectos convierte las capas en una regla del compilador. En un solo proyecto, son solo carpetas.'],
+    ['Dónde deja escapar el estilo', '<span class="warn">El <code>DbContext</code> ya es un repositorio; envolverlo en un repositorio genérico que solo reenvía llamadas crea una capa que no aporta nada.</span> NetArchTest verifica dependencias entre espacios de nombres.']
+  ] },
+  ts: { label: 'TypeScript', fw: 'NestJS', rows: [
+    ['Qué abstrae', 'Controladores para presentación, providers (<code>@Injectable</code>) para servicios y repositorios con TypeORM o Prisma.'],
+    ['Forma típica', 'Dentro de cada módulo: <code>entregas.controller.ts</code> → <code>entregas.service.ts</code> → repositorio.'],
+    ['Restricción que impone', 'Nest organiza por módulos, no por capas: dentro de un módulo, cualquier provider se puede inyectar en cualquier otro.'],
+    ['Dónde deja escapar el estilo', '<span class="warn">Un controlador puede inyectar el repositorio directamente y saltarse el servicio.</span> dependency-cruiser permite reglas por carpeta o sufijo de archivo, como "<code>*.controller.ts</code> no puede importar <code>*.repository.ts</code>".']
+  ] }
+};
+let toolSel = 'py';
+function renderTools() {
+  const t = tools[toolSel];
+  document.getElementById('tools').innerHTML = `<div class="tool-tabs" role="tablist">${Object.entries(tools).map(([k, v]) => `<button type="button" role="tab" aria-selected="${k === toolSel}" data-tool="${k}">${v.label}</button>`).join('')}</div>
+    <p class="mono" style="font-size:var(--s-sm);color:var(--accent)">${t.fw}</p>
+    <div class="tool-card">${t.rows.map(([a, b]) => `<b>${a}</b><div>${b}</div>`).join('')}</div>`;
+}
+document.getElementById('tools').addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) { toolSel = b.dataset.tool; renderTools(); } });
+renderTools();
+
+/* ---------- Hoja del proyecto ---------- */
+let ly = store.get('b4s2-ly', null) || [{ n: '', q: '', c: '' }, { n: '', q: '', c: '' }, { n: '', q: '', c: '' }];
+const lyEl = document.getElementById('ly');
+function renderLy() {
+  lyEl.innerHTML = ly.map((r, i) => `<tr data-i="${i}"><td><input id="ly-n-${i}" data-f="n" value="${esc(r.n)}" aria-label="Capa"></td><td><input id="ly-q-${i}" data-f="q" value="${esc(r.q)}" aria-label="Qué hace"></td><td><input id="ly-c-${i}" data-f="c" value="${esc(r.c)}" aria-label="Puede llamar a"></td><td><button type="button" class="del" aria-label="Eliminar capa">×</button></td></tr>`).join('');
+}
+lyEl.addEventListener('input', e => { const f = e.target.dataset.f, tr = e.target.closest('tr[data-i]'); if (f && tr) { ly[+tr.dataset.i][f] = e.target.value; store.set('b4s2-ly', ly); } });
+lyEl.addEventListener('click', e => { if (!e.target.closest('.del')) return; ly.splice(+e.target.closest('tr').dataset.i, 1); if (!ly.length) ly.push({ n: '', q: '', c: '' }); store.set('b4s2-ly', ly); renderLy(); });
+document.getElementById('ly-add').addEventListener('click', () => { ly.push({ n: '', q: '', c: '' }); store.set('b4s2-ly', ly); renderLy(); });
+renderLy();
+const wsFields = ['regla', 'cruza', 'imports', 'retrato'];
+let ws = store.get('b4s2-ws', {});
+wsFields.forEach(k => { const el = document.getElementById('ws-' + k); el.value = ws[k] || ''; el.addEventListener('input', () => { ws[k] = el.value; store.set('b4s2-ws', ws); }); });
+document.getElementById('ws-copy').addEventListener('click', async () => {
+  const c = s => String(s || '').replace(/\|/g, '/').replace(/\n/g, ' ');
+  const md = ['| Capa | Qué hace | Puede llamar a |', '|---|---|---|', ...ly.filter(r => r.n || r.q || r.c).map(r => `| ${c(r.n)} | ${c(r.q)} | ${c(r.c)} |`), '',
+    `- Regla fuera de su lugar: ${c(ws.regla)}`, `- Qué cruza presentación → negocio: ${c(ws.cruza)}`, `- Clases de datos que importa el negocio: ${c(ws.imports)}`, `- Retrato, código: ${c(ws.retrato)}`].join('\n');
+  const toast = document.getElementById('ws-toast');
+  try { await navigator.clipboard.writeText(md); toast.textContent = 'Copiado'; }
+  catch { const ta = document.createElement('textarea'); ta.value = md; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast.textContent = 'Copiado'; } catch { toast.textContent = 'Seleccionen y copien manualmente'; } ta.remove(); }
+  setTimeout(() => toast.textContent = '', 2500);
+});
+
+/* ---------- Resaltado de código (estilo VS Code Dark+) ---------- */
+const KW = 'def class return if elif else for in while import from as with try except raise None True False and or not lambda pass async await self';
+function highlight(pre) {
+  const kws = new Set(KW.split(' '));
+  const re = /(#[^\n]*)|(f?"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(@\w+)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)(?=\s*\()|([A-Za-z_]\w*)/g;
+  const src = pre.textContent; let out = '', last = 0, m;
+  const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  while ((m = re.exec(src))) {
+    out += e(src.slice(last, m.index)); last = re.lastIndex;
+    const [, c, s, d, n, f, w] = m;
+    if (c) out += `<span class="${c.includes('←') || /prohibido/.test(c) ? 'hl' : 'c'}">${e(c)}</span>`;
+    else if (s) out += `<span class="s">${e(s)}</span>`;
+    else if (d) out += `<span class="d">${e(d)}</span>`;
+    else if (n) out += `<span class="n">${e(n)}</span>`;
+    else if (f) out += kws.has(f) ? `<span class="k">${e(f)}</span>` : /^[A-Z]/.test(f) ? `<span class="t">${e(f)}</span>` : `<span class="f">${e(f)}</span>`;
+    else if (w) out += kws.has(w) ? `<span class="${/^(return|if|elif|else|for|while|try|except|raise|import|from|await)$/.test(w) ? 'k' : 'kw'}">${e(w)}</span>` : /^[A-Z][a-z]/.test(w) ? `<span class="t">${e(w)}</span>` : e(w);
+  }
+  pre.innerHTML = out + e(src.slice(last));
+}
+document.querySelectorAll('pre.code').forEach(highlight);
+
+/* ---------- Secciones selladas ---------- */
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function openSeal(name, pass) {
+  const blob = JSON.parse(document.getElementById('blob-' + name).textContent);
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(blob.salt), iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(blob.iv) }, key, b64(blob.ct)));
+}
+document.querySelectorAll('[data-seal]').forEach(box => {
+  const name = box.dataset.seal;
+  box.innerHTML = `<div class="seal"><p><b>Sección sellada.</b> El profesor da la contraseña en clase.</p>
+    <form><input type="password" id="pw-${name}" autocomplete="off" placeholder="Contraseña" aria-label="Contraseña"><button class="btn" type="submit">Abrir</button></form><p class="err" role="status"></p></div>`;
+  const form = box.querySelector('form'), err = box.querySelector('.err');
+  const tryOpen = async (pass, silent) => {
+    try { box.innerHTML = await openSeal(name, pass); try { sessionStorage.setItem('seal-' + name, pass); } catch {} }
+    catch { if (!silent) err.textContent = 'Contraseña incorrecta. Revisen mayúsculas y guiones.'; }
+  };
+  form.addEventListener('submit', e => { e.preventDefault(); tryOpen(document.getElementById('pw-' + name).value.trim(), false); });
+  try { const p = sessionStorage.getItem('seal-' + name); if (p) tryOpen(p, true); } catch {}
+});
+</script>
+
+</body></html>

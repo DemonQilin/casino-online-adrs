@@ -1,0 +1,1173 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Estilos · Sesión 4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cuaderno de obra. Cabecera con la agenda a escala de tiempo, pestañas fijas por momento de clase, una columna de lectura con tablas y planos que pueden ensancharse. */
+:root {
+  --bg: #eef3f2; --surface: #ffffff; --ink: #16252a; --muted: #536569; --rule: #d3dedd;
+  --accent: #0f766e; --accent-ink: #ffffff; --accent-soft: #d9eeea;
+  --slate: #4b5d6b; --slate-soft: #e3e9ee; --seal: #a14d0b; --seal-soft: #f7e9db;
+  --ext: #64748b; --ext-ink: #ffffff; --person: #0b4f4a; --db: #134e4a;
+  --code-bg: #1e1e1e; --code-fg: #d4d4d4;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --s-xs: 12px; --s-sm: 13.5px; --s-md: 15.5px; --s-lg: 19px; --s-xl: 26px; --s-xxl: clamp(28px, 4.2vw, 40px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1518; --surface: #142126; --ink: #e1ebec; --muted: #94a8ac; --rule: #263a3f;
+    --accent: #2dd4bf; --accent-ink: #062421; --accent-soft: #123430;
+    --slate: #a3b4c2; --slate-soft: #1d2b33; --seal: #f4a259; --seal-soft: #33241a;
+    --ext: #94a3b8; --ext-ink: #0d1518; --person: #5eead4; --db: #2dd4bf;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1518; --surface: #142126; --ink: #e1ebec; --muted: #94a8ac; --rule: #263a3f;
+  --accent: #2dd4bf; --accent-ink: #062421; --accent-soft: #123430;
+  --slate: #a3b4c2; --slate-soft: #1d2b33; --seal: #f4a259; --seal-soft: #33241a;
+  --ext: #94a3b8; --ext-ink: #0d1518; --person: #5eead4; --db: #2dd4bf;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+main section > *, .panel > *, .opened > *, header.top > *, .wrap > * { min-width: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: var(--s-md); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 980px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--f-display); font-stretch: 85%; text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: var(--s-xxl); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: var(--s-xl); font-weight: 750; }
+h3 { font-size: var(--s-lg); font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+.eyebrow { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+
+/* Cabecera */
+header.top { padding-block: 28px 18px; display: grid; gap: 14px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: var(--s-sm); color: var(--muted); }
+.agenda { display: flex; gap: 3px; margin-top: 4px; min-height: 46px; }
+.agenda a { flex: var(--min) 1 0; min-width: 0; text-decoration: none; color: var(--ink); background: var(--surface);
+  border-top: 3px solid var(--rule); padding: 6px 8px; font-size: var(--s-xs); line-height: 1.3; }
+.agenda a b { display: block; font-family: var(--f-mono); font-weight: 500; color: var(--muted); }
+.agenda a span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agenda a[aria-current="true"] { border-top-color: var(--accent); background: var(--accent-soft); }
+
+/* Pestañas */
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule);
+  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+nav.tabs a { flex: none; padding: 11px 14px 10px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: var(--s-sm);
+  border-bottom: 2px solid transparent; white-space: nowrap; }
+nav.tabs a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+nav.tabs a.sealed-tab { color: var(--seal); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main section { padding-block: 26px 60px; display: grid; gap: 22px; }
+.lead { font-size: var(--s-lg); line-height: 1.5; max-width: 60ch; }
+
+/* Bloques */
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; min-width: 0; }
+.callout { border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--accent-soft); border-radius: 0 8px 8px 0; display: grid; gap: 4px; }
+.callout.hold { border-left-color: var(--seal); background: var(--seal-soft); }
+.callout .k { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.two > * { min-width: 0; }
+
+/* Provocación */
+.claim { font-family: var(--f-display); font-stretch: 80%; font-weight: 800; font-size: clamp(30px, 6vw, 54px); line-height: 1.02; letter-spacing: -0.02em; max-width: 18ch; }
+.vote { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.vote button { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 10px; align-items: baseline; }
+.vote button .n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--accent); min-width: 2ch; text-align: right; }
+.vote .reset { font-size: var(--s-sm); font-weight: 500; color: var(--muted); border-style: dashed; }
+.bar { height: 8px; border-radius: 4px; background: var(--slate-soft); display: flex; overflow: hidden; }
+.bar i { display: block; height: 100%; }
+
+/* REST */
+.rest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; }
+@media (max-width: 720px) { .rest { grid-template-columns: 1fr; } }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.steps li button { width: 100%; text-align: left; font: inherit; font-size: var(--s-sm); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 7px 10px; color: var(--muted); cursor: pointer; display: grid; grid-template-columns: 26px 1fr; gap: 6px; }
+.steps li button .ix { font-family: var(--f-mono); color: var(--muted); }
+.steps li.on button { color: var(--ink); }
+.steps li.on button .ix { color: var(--accent); }
+.steps li.cur button { background: var(--accent-soft); border-color: var(--accent); }
+.style-name { font-family: var(--f-mono); font-size: var(--s-lg); color: var(--accent); }
+.tradeoff { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tradeoff div { border-top: 2px solid var(--accent); padding-top: 6px; font-size: var(--s-sm); }
+.tradeoff div.cost { border-top-color: var(--seal); }
+.tradeoff b { display: block; font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.stepper { display: flex; gap: 8px; }
+.btn { font: inherit; font-size: var(--s-sm); font-weight: 600; padding: 8px 14px; border-radius: 7px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* Ejes */
+.axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .axes { grid-template-columns: 1fr; } }
+.axis { border-top: 4px solid var(--accent); background: var(--surface); padding: 14px 16px; border-radius: 0 0 10px 10px; display: grid; gap: 8px; align-content: start; }
+.axis .q { font-size: var(--s-sm); color: var(--muted); }
+.axis ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--f-mono); font-size: var(--s-xs); padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--rule); }
+.chip.base { background: transparent; border-style: dashed; color: var(--muted); }
+
+/* Tablas */
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: var(--s-sm); }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+
+/* Hoja de arqueología */
+.sheet table { min-width: 720px; }
+.sheet td { padding: 6px; }
+.sheet input, .sheet select, .sheet textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; }
+.sheet textarea { resize: vertical; min-height: 54px; }
+.sheet tr.example td { background: var(--slate-soft); }
+.sheet .del { background: transparent; border: 0; color: var(--muted); cursor: pointer; font: inherit; font-size: 18px; padding: 4px 8px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toast { font-size: var(--s-sm); color: var(--accent); }
+
+/* Código */
+pre.code { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+  font-family: var(--f-mono); font-size: 13px; line-height: 1.6; }
+pre.code .k { color: #c586c0; } pre.code .kw { color: #569cd6; } pre.code .s { color: #ce9178; }
+pre.code .c { color: #6a9955; } pre.code .n { color: #b5cea8; } pre.code .f { color: #dcdcaa; }
+pre.code .t { color: #4ec9b0; } pre.code .d { color: #dcdcaa; } pre.code .hl { color: #f4a259; font-weight: 500; }
+pre.tree { margin: 0; font-family: var(--f-mono); font-size: 13px; line-height: 1.6; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; overflow-x: auto; color: var(--ink); }
+pre.tree .c { color: var(--muted); }
+
+/* Diagrama */
+.figure { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px; overflow-x: auto; }
+.figure svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.t-name { font: 600 15px var(--f-body); } .t-kind { font: 11px var(--f-mono); } .t-desc { font: 12px var(--f-body); }
+.t-rel { font: 12px var(--f-body); fill: var(--ink); } .t-tech { font: 11px var(--f-mono); fill: var(--muted); }
+
+/* Fichas */
+.style-tabs, .tool-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.style-tabs button, .tool-tabs button { font: inherit; font-size: var(--s-sm); padding: 7px 12px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.style-tabs button[aria-selected="true"], .tool-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.style-tabs button .lock { font-family: var(--f-mono); font-size: 11px; color: var(--seal); }
+.ficha { display: grid; gap: 14px; }
+.ficha dl { margin: 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.ficha dt, .ficha dd { margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+.ficha dt { font-family: var(--f-mono); font-size: var(--s-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 15px; }
+.ficha dd { display: grid; gap: 8px; min-width: 0; }
+.ficha dt:nth-last-of-type(1), .ficha dd:last-of-type { border-bottom: 0; }
+.ficha dd ul { margin: 0; padding-left: 18px; }
+@media (max-width: 640px) { .ficha dl { grid-template-columns: 1fr; } .ficha dt { border-bottom: 0; padding-bottom: 0; } }
+.locked dd { color: var(--muted); font-style: italic; }
+.tool-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 14px; font-size: var(--s-sm); }
+.tool-card b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 2px; }
+.tool-card .warn { color: var(--seal); }
+@media (max-width: 640px) { .tool-card { grid-template-columns: 1fr; gap: 2px; } .tool-card b { padding-top: 8px; } }
+
+/* Sellos */
+.seal { border: 1px dashed var(--seal); background: var(--seal-soft); border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px; }
+.seal form { display: flex; flex-wrap: wrap; gap: 8px; }
+.seal input { font: inherit; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); min-width: 0; flex: 1 1 200px; max-width: 280px; }
+.seal .err { color: var(--seal); font-size: var(--s-sm); }
+.seal .btn { background: var(--seal); border-color: var(--seal); color: var(--surface); }
+.opened { display: grid; gap: 18px; }
+
+@media (prefers-reduced-motion: no-preference) { .steps li button, nav.tabs a, .agenda a { transition: background .15s, border-color .15s, color .15s; } }
+
+/* Ejercicio REST */
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .how { grid-template-columns: 1fr; } }
+.how div { display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: var(--s-sm); align-items: start; }
+.how b { font-family: var(--f-mono); color: var(--accent); font-weight: 500; }
+.rule { display: grid; gap: 2px; }
+.rule b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+
+/* Pasos de una dinámica */
+ol.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: paso; }
+ol.flow li { counter-increment: paso; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; }
+ol.flow li::before { content: counter(paso); grid-row: span 2; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; color: var(--accent); }
+ol.flow li b { font-weight: 600; }
+ol.flow li span { color: var(--muted); font-size: var(--s-sm); }
+
+/* Retrato */
+.portrait { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 720px) { .portrait { grid-template-columns: 1fr; } }
+.portrait > * { display: grid; gap: 4px; border-top: 3px solid var(--accent); padding-top: 8px; min-width: 0; }
+.portrait b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.portrait.example { background: var(--slate-soft); border-radius: 8px; padding: 10px; }
+.portrait.example span { font-size: var(--s-sm); }
+.portrait textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; min-height: 64px; resize: vertical; }
+
+/* Pistas plegables */
+details.hints summary { cursor: pointer; font-size: var(--s-md); }
+details.hints[open] summary { margin-bottom: 4px; }
+.sheet table.compact { min-width: 640px; }
+</style>
+<style>
+.view-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.view-tabs button { font: inherit; font-size: var(--s-sm); padding: 7px 12px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; }
+.view-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .side { grid-template-columns: 1fr; } }
+.side > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.side h3 { display: flex; gap: 10px; align-items: baseline; }
+.side h3 .chip { font-weight: 400; }
+.seq-frame { width: 100%; height: 780px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); display: block; }
+.ws input, .ws textarea, .ws select { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; }
+.ws textarea { min-height: 56px; resize: vertical; }
+.ws label { display: grid; gap: 4px; font-size: var(--s-sm); font-weight: 600; }
+.ws label span { font-weight: 400; color: var(--muted); }
+.ws .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .ws .grid2 { grid-template-columns: 1fr; } }
+td.yes { color: var(--accent); font-weight: 600; white-space: nowrap; }
+td.no { color: var(--seal); font-weight: 600; white-space: nowrap; }
+td.same { color: var(--muted); }
+#aguanta .ws .tbl td.mono { text-align: right; white-space: nowrap; }
+pre.code.plain { color: var(--code-fg); }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Arquitectura de Software · Bloque 4 · Sesión 4</div>
+    <h1>Separar para que los equipos no se esperen</h1>
+    <div class="meta-row">
+      <span>2 horas</span><span>FleetCore v2 → v3a → v3</span><span>Monolito modular y basada en servicios</span>
+    </div>
+    <div class="agenda" aria-label="Agenda de la sesión, a escala de tiempo">
+      <a href="#retomar" style="--min:5"><b>5</b><span>Retomar</span></a>
+      <a href="#aguanta" style="--min:15"><b>15 min</b><span>¿Cuánto aguanta?</span></a>
+      <a href="#sobre-3" style="--min:15"><b>15 min</b><span>Sobre 3</span></a>
+      <a href="#modular" style="--min:25"><b>25 min</b><span>Monolito modular</span></a>
+      <a href="#alcanza" style="--min:5"><b>5</b><span>¿Alcanza?</span></a>
+      <a href="#v3" style="--min:20"><b>20 min</b><span>FleetCore v3</span></a>
+      <a href="#datos" style="--min:10"><b>10 min</b><span>Base de datos</span></a>
+      <a href="#ficha" style="--min:10"><b>10 min</b><span>Fichas</span></a>
+      <a href="#proyecto" style="--min:10"><b>10 min</b><span>Su proyecto</span></a>
+      <a href="#cierre" style="--min:5"><b>5</b><span>Cierre</span></a>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#retomar">Retomar</a>
+    <a href="#aguanta">¿Cuánto aguanta?</a>
+    <a href="#sobre-3" class="sealed-tab">Sobre 3</a>
+    <a href="#modular">Monolito modular</a>
+    <a href="#alcanza">¿Alcanza?</a>
+    <a href="#v3">FleetCore v3</a>
+    <a href="#datos">La base de datos</a>
+    <a href="#ficha">Fichas</a>
+    <a href="#proyecto">Su proyecto</a>
+    <a href="#cierre">Cierre</a>
+    <a href="#sobre-4" class="sealed-tab">Sobre 4</a>
+  </nav>
+
+  <main>
+    <!-- 1. RETOMAR -->
+    <section id="retomar" data-view>
+      <div class="eyebrow">Momento 1 · 5 min</div>
+      <h2>Una columna que nunca cambió</h2>
+      <p class="lead">Este es el retrato de FleetCore en cada versión, con las tres preguntas de la sesión 1.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Versión</th><th>Código</th><th>Despliegue</th><th>Comunicación</th></tr></thead>
+        <tbody>
+          <tr><td>v0</td><td>Lo que dicta Django; la vista hace todo</td><td class="same">Una sola pieza</td><td class="same">Pide y espera</td></tr>
+          <tr><td>v1</td><td>Capas</td><td class="same">Una sola pieza</td><td class="same">Pide y espera</td></tr>
+          <tr><td>v2</td><td>Hexagonal en entregas</td><td class="same">Una sola pieza</td><td class="same">Pide y espera</td></tr>
+        </tbody>
+      </table></div>
+      <div class="two">
+        <div class="panel">
+          <h3>Pregunta</h3>
+          <p>En tres sesiones cambiamos mucho el código y nunca el despliegue. ¿Fue un descuido o tiene una razón?</p>
+        </div>
+        <div class="panel">
+          <h3>Lo que buscamos hoy</h3>
+          <p>Una presión que no se resuelva reorganizando el código. Si no existe, el despliegue no se toca.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ¿CUÁNTO AGUANTA? -->
+    <section id="aguanta" data-view hidden>
+      <div class="eyebrow">Momento 2 · 15 min</div>
+      <h2>¿Cuánto aguanta un monolito?</h2>
+      <div class="callout hold">
+        <span class="k">Afirmación para votar</span>
+        <p>"Nuestro sistema va a tener 100.000 usuarios. Un monolito no va a aguantar."</p>
+      </div>
+      <p class="lead">Antes de responder, hay que traducir "usuarios" a lo que de verdad le llega al servidor: solicitudes por segundo en el peor momento.</p>
+
+      <div class="panel ws">
+        <h3>De usuarios a solicitudes por segundo</h3>
+        <div class="grid2">
+          <label>Usuarios registrados<input type="number" id="sz-reg" min="0" value="100000"></label>
+          <label>Activos en un día <span>% de los registrados</span><input type="number" id="sz-act" min="0" max="100" value="20"></label>
+          <label>Solicitudes por usuario activo al día <span>cada pantalla que abre, cada botón que guarda</span><input type="number" id="sz-req" min="0" value="30"></label>
+          <label>Factor de pico <span>cuántas veces el promedio en la hora más cargada</span><input type="number" id="sz-pico" min="1" value="10"></label>
+        </div>
+        <div class="tbl"><table class="compact">
+          <tbody>
+            <tr><td>Solicitudes al día</td><td class="mono" id="sz-dia"></td></tr>
+            <tr><td>Promedio por segundo <span class="muted">(÷ 86.400 segundos)</span></td><td class="mono" id="sz-prom"></td></tr>
+            <tr><td><b>En el pico</b></td><td class="mono"><b id="sz-max"></b></td></tr>
+            <tr><td>Frente al promedio de Stack Overflow en 2016 <span class="muted">(unas 2.400 por segundo)</span></td><td class="mono" id="sz-so"></td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted" style="font-size:var(--s-sm)">Los valores por defecto son un ejemplo. Cambien las cifras por las de su proyecto: ¿cuántas solicitudes por segundo tendrían en el peor minuto?</p>
+      </div>
+
+      <h3>Lo que han aguantado monolitos reales</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Caso</th><th>Cifra</th><th>Cómo lo hacen</th></tr></thead>
+        <tbody>
+          <tr><td><b>Stack Overflow</b> (2016)</td><td>209 millones de solicitudes HTTP en un día, unas 2.400 por segundo de promedio</td><td>Una sola aplicación atiende todos los sitios de preguntas y respuestas, en 9 servidores web y 4 de SQL Server. Según su equipo, podían correr la red completa en un solo servidor web.</td></tr>
+          <tr><td><b>Shopify</b> (Black Friday 2024)</td><td>Más de 80 millones de solicitudes por minuto en los servidores de aplicación, cerca de 1,3 millones por segundo</td><td>Un monolito modular en Rails, un solo despliegue partido en módulos por área. Escala replicando el monolito completo y partiendo los datos en grupos de tiendas ("pods").</td></tr>
+          <tr><td><b>Prime Video</b> (2023)</td><td>90 % menos costo de infraestructura en su servicio de monitoreo de video</td><td>El camino contrario: juntaron en un solo proceso componentes que estaban distribuidos. Ojo: fue un servicio, no todo Prime Video.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="two">
+        <div class="panel">
+          <h3>Lo que no limita a un monolito bien hecho</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li>La cantidad de usuarios registrados.</li>
+            <li>Escalar horizontalmente: se replica el proceso completo detrás de un balanceador, si no guarda estado en memoria.</li>
+            <li>La cantidad de módulos.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Lo que sí lo limita</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li>Equipos que necesitan desplegar a ritmos distintos.</li>
+            <li>Una parte que necesita mucha más capacidad que el resto.</li>
+            <li>Un fallo de una parte que tumba a todas.</li>
+            <li>Y, antes que todo eso, casi siempre la base de datos: consultas sin índice, el ORM que hace 50 consultas por pantalla.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="k">La pregunta correcta</span>
+        <p>No es "¿cuántos usuarios?", sino "¿cuántas solicitudes por segundo en el peor momento, de qué tipo y cuánto tarda cada una?". Guarden esta cadena: la van a necesitar en la próxima sesión.</p>
+      </div>
+    </section>
+
+    <!-- 3. SOBRE 3 -->
+    <section id="sobre-3" data-view hidden>
+      <div class="eyebrow">Momento 3 · 15 min · Por equipo</div>
+      <h2>Sobre 3: dos equipos, dos ritmos</h2>
+      <div data-seal="sobre3"></div>
+      <div class="panel">
+        <h3>Lo que cada equipo entrega en 12 minutos</h3>
+        <ul style="margin:0;padding-left:18px">
+          <li>Una frase: ¿esto es un problema de rendimiento? Citen las cifras.</li>
+          <li>Qué partes de FleetCore separarían y en qué se separan: ¿carpetas, módulos, despliegues?</li>
+          <li>Qué harían con la base de datos.</li>
+        </ul>
+        <p class="muted" style="font-size:var(--s-sm)">En los 3 minutos restantes, un equipo responde la primera pregunta y otro lo refuta.</p>
+      </div>
+      <div class="callout">
+        <span class="k">Puente con el Bloque 3</span>
+        <p>Melvin Conway lo planteó en 1968: las organizaciones diseñan sistemas que copian su propia estructura de comunicación. Cuando dos equipos tienen ritmos distintos, el sistema termina reflejándolo o los equipos terminan esperándose.</p>
+      </div>
+    </section>
+
+    <!-- 3. MONOLITO MODULAR -->
+    <section id="modular" data-view hidden>
+      <div class="eyebrow">Momento 4 · 25 min</div>
+      <h2>Primer intento: FleetCore v3a, monolito modular</h2>
+      <p class="lead">Antes de separar despliegues, el equipo hace lo más barato: parte la aplicación en módulos por área del negocio, cada uno con una puerta de entrada pública y el resto oculto. Sigue siendo una sola pieza.</p>
+
+      <div class="figure" id="dg-modular"></div>
+      <p class="muted" style="font-size:var(--s-sm)">C4 nivel 3 de v3a. Cada módulo solo se usa a través de su <code>api.py</code> y escribe solo en su esquema. Por dentro, cada uno se organiza como necesita.</p>
+
+      <div class="two">
+        <div class="panel">
+          <h3>Qué es un módulo aquí</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li>Un área del negocio, no una capa técnica.</li>
+            <li>Una API pública: lo único que otros módulos pueden usar.</li>
+            <li>Un interior oculto, organizado como convenga.</li>
+            <li>Sus propios datos: nadie más escribe en su esquema.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Frontera entre módulos</h3>
+          <p>Es la misma frontera de la sesión 2, ahora entre áreas del negocio. <b>Dirección:</b> solo se entra por <code>api.py</code>. <b>Contenido:</b> por ahí cruzan tipos simples de intercambio, nunca entidades internas ni modelos del ORM.</p>
+        </div>
+      </div>
+
+<pre class="code" data-lang="py"># entregas/api.py  (la puerta pública del módulo)
+@dataclass(frozen=True)
+class EntregaCerrada:                    # tipo de intercambio, no la entidad interna
+    id: int
+    conductor_id: int
+    cerrada_en: datetime
+    nocturna: bool
+
+def cerradas(conductor_id: int, semana: str) -> list[EntregaCerrada]:
+    return [EntregaCerrada(e.id, e.conductor_id, e.cerrada_en, e.es_nocturna())
+            for e in _repo().cerradas_de(conductor_id, semana)]</pre>
+<pre class="code plain" data-lang="ini"># .importlinter  (la regla, verificada en cada integración)
+[importlinter]
+root_package = fleetcore
+
+[importlinter:contract:solo-por-api]
+name = Los demás módulos solo usan entregas por su api
+type = forbidden
+source_modules =
+    fleetcore.ruteo
+    fleetcore.liquidacion
+forbidden_modules =
+    fleetcore.entregas.dominio
+    fleetcore.entregas.adaptadores</pre>
+
+      <h2>Cuatro módulos, cuatro organizaciones internas</h2>
+      <p>La frontera del módulo es lo que permite que cada uno elija su estilo interno sin afectar a los demás. Por eso FleetCore v3a usa todos los estilos que hemos visto:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Módulo</th><th>Organización interna</th><th>Por qué</th></tr></thead>
+        <tbody>
+          <tr><td>Vehículos</td><td>Django plano</td><td>Es un CRUD sin reglas. El admin de Django lo resuelve (sesión 3, "¿hexagonal en todo?").</td></tr>
+          <tr><td>Entregas</td><td>Hexagonal</td><td>Pocos casos de uso y una sola respuesta, pero proveedores que cambian y una regla que hay que probar sin infraestructura (sesión 3).</td></tr>
+          <tr><td>Ruteo</td><td>Capas</td><td>Algoritmos que cambian a diario detrás de una API estable; sus dependencias externas no cambian.</td></tr>
+          <tr><td>Liquidación</td><td>Limpia</td><td>Muchos casos de uso, reglas que cambia la regulación, auditoría por operación y tres formatos de salida para el mismo resultado.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Liquidación: hexagonal frente a limpia</h2>
+      <p class="lead">Liquidación calcula lo que se le paga a cada conductor por semana. Tiene cinco operaciones (calcular, ajustar, aprobar, reversar y exportar a nómina) y tres públicos para el mismo resultado: el conductor recibe un PDF, nómina un CSV y la app un JSON.</p>
+      <div class="side">
+        <div>
+          <h3>En hexagonal <span class="chip base">solo define el borde</span></h3>
+<pre class="code" data-lang="py"># liquidacion/dominio/servicio.py
+class ServicioLiquidacion:
+    def __init__(self, entregas: ProveedorEntregas,
+                 tarifas: Tarifario, repo: RepositorioLiquidaciones): ...
+
+    def calcular_semana(self, conductor_id, semana) -> Liquidacion: ...
+    def ajustar(self, liq_id, monto, motivo) -> Liquidacion: ...
+    def aprobar(self, liq_id, auditor) -> Liquidacion: ...
+    def reversar(self, liq_id, motivo) -> Liquidacion: ...
+    def exportar_nomina(self, semana) -> list[Liquidacion]: ...</pre>
+<pre class="code" data-lang="py"># adaptadores/entrada/web.py
+def liquidacion_pdf(request, cid, semana):
+    liq = servicio().calcular_semana(cid, semana)   # recibe la entidad completa
+    return pdf_de(liq)          # ← cada adaptador decide qué campos muestra
+
+def liquidacion_app(request, cid, semana):
+    liq = servicio().calcular_semana(cid, semana)
+    return JsonResponse(asdict(liq))   # ← ¿también las deducciones internas?</pre>
+          <p style="font-size:var(--s-sm)">El dominio está protegido de la tecnología, pero el interior no tiene más estructura: un servicio que crece con cada operación, y cada canal decide por su cuenta qué ve de la entidad.</p>
+        </div>
+        <div>
+          <h3>En limpia <span class="chip">define también el interior</span></h3>
+<pre class="code" data-lang="py"># liquidacion/casos_de_uso/calcular_semana.py
+@dataclass(frozen=True)
+class SolicitudLiquidacion:              # entrada del caso de uso
+    conductor_id: int
+    semana: str
+
+@dataclass(frozen=True)
+class ResumenLiquidacion:                # salida: lo que cualquier canal puede ver
+    conductor: str
+    semana: str
+    entregas: int
+    neto: Decimal
+
+class SalidaLiquidacion(Protocol):       # puerto de salida hacia el presentador
+    def presentar(self, r: ResumenLiquidacion) -> None: ...
+
+class CalcularLiquidacionSemanal:        # una clase por caso de uso
+    def ejecutar(self, s: SolicitudLiquidacion, salida: SalidaLiquidacion) -> None:
+        cerradas = self.entregas.cerradas(s.conductor_id, s.semana)
+        liq = Liquidacion.calcular(cerradas, self.tarifas.vigente(s.semana))
+        self.repo.guardar(liq)
+        salida.presentar(ResumenLiquidacion.desde(liq))   # ← no sabe si es PDF, CSV o JSON</pre>
+<pre class="code" data-lang="py"># adaptadores/presentadores.py
+class PresentadorPDF:                    # para el conductor
+    def presentar(self, r): self.archivo = render_pdf("liquidacion.html", r)
+class PresentadorCSV:                    # para nómina
+    def presentar(self, r): self.fila = [r.conductor, r.semana, r.neto]
+class PresentadorJSON:                   # para la app
+    def presentar(self, r): self.cuerpo = {"semana": r.semana, "neto": str(r.neto)}
+
+# adaptadores/controladores/web.py
+def liquidacion_pdf(request, cid, semana):
+    p = PresentadorPDF()
+    calcular_liquidacion().ejecutar(SolicitudLiquidacion(cid, semana), p)
+    return FileResponse(p.archivo)</pre>
+        </div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Pregunta</th><th>Hexagonal</th><th>Limpia</th></tr></thead>
+        <tbody>
+          <tr><td>¿Dónde vive la regla de cálculo?</td><td>En la entidad <code>Liquidacion</code></td><td>En la entidad <code>Liquidacion</code>: igual</td></tr>
+          <tr><td>¿Quién decide qué datos ve cada canal?</td><td>Cada adaptador de entrada, por su cuenta</td><td>El caso de uso define <code>ResumenLiquidacion</code>; el presentador solo le da formato</td></tr>
+          <tr><td>¿Cómo se audita una operación?</td><td>Buscando el método dentro de un servicio que crece</td><td>Un archivo por operación, con su entrada, su salida y sus pruebas</td></tr>
+          <tr><td>¿Qué cuesta?</td><td>Menos archivos</td><td>Por operación: caso de uso, solicitud, resumen y un presentador por formato</td></tr>
+          <tr><td>¿Cuándo basta?</td><td>Pocas operaciones y una sola respuesta, como Entregas</td><td>Muchas operaciones o varios formatos para el mismo resultado, como Liquidación</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout">
+        <span class="k">La idea que debe quedar</span>
+        <p>Hexagonal y limpia comparten la regla de dependencia. Hexagonal se detiene en el borde. Limpia organiza además el interior por operaciones y separa calcular un resultado de presentarlo. Dentro de un monolito modular, cada módulo puede tomar la decisión que le corresponde.</p>
+      </div>
+    </section>
+
+    <!-- 4. ¿ALCANZA? -->
+    <section id="alcanza" data-view hidden>
+      <div class="eyebrow">Momento 5 · 5 min</div>
+      <h2>¿El monolito modular resuelve el Sobre 3?</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Lo que pide la situación</th><th>Monolito modular</th><th>Por qué</th></tr></thead>
+        <tbody>
+          <tr><td>Que cada equipo sea dueño de su código</td><td class="yes">Sí</td><td>Cada módulo tiene dueño y la regla de imports se verifica</td></tr>
+          <tr><td>Que un cambio de Ruteo no rompa Liquidación</td><td class="yes">Sí</td><td>Ruteo solo ve la API de los otros módulos</td></tr>
+          <tr><td>Que Ruteo despliegue varias veces al día sin esperar la ventana</td><td class="no">No</td><td>Sigue siendo un solo artefacto: desplegar Ruteo es desplegar todo</td></tr>
+          <tr><td>Que la auditoría revise solo lo que cambia en Liquidación</td><td class="no">No</td><td>Auditoría certifica el artefacto que se despliega, y ese artefacto incluye a Ruteo</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout hold">
+        <span class="k">Necesario, pero no suficiente</span>
+        <p>El monolito modular resuelve los problemas de código y no los de despliegue. Aun así, no se descarta: solo se puede separar en servicios lo que ya tiene fronteras limpias. v3 se construye sobre v3a.</p>
+      </div>
+    </section>
+
+    <!-- 5. V3 -->
+    <section id="v3" data-view hidden>
+      <div class="eyebrow">Momento 6 · 20 min</div>
+      <h2>FleetCore v3: basada en servicios</h2>
+      <p class="lead">Los módulos se agrupan en tres servicios de dominio que se despliegan por separado. Despacho reúne Entregas y Vehículos, que cambian al mismo ritmo. Ruteo y Liquidación salen solos. La base de datos sigue siendo una.</p>
+      <div class="view-tabs" role="tablist" id="dg-tabs">
+        <button type="button" role="tab" data-dg="v3a">v3a · contenedores</button>
+        <button type="button" role="tab" data-dg="v3">v3 · contenedores</button>
+      </div>
+      <div class="figure" id="dg"></div>
+      <p class="muted" id="dg-cap" style="font-size:var(--s-sm)"></p>
+
+      <h3>Lo que cambia en el código: un adaptador</h3>
+      <p>Liquidación ya pedía las entregas a través de un puerto, <code>ProveedorEntregas</code>. En v3a lo cumplía un adaptador que llamaba a <code>entregas.api</code> en memoria. En v3 lo cumple un adaptador que llama por HTTP al servicio de Despacho. El caso de uso no cambia.</p>
+      <div class="side">
+<pre class="code" data-lang="py"># v3a · mismo proceso
+class EntregasEnProceso:
+    def cerradas(self, conductor_id, semana):
+        return entregas_api.cerradas(conductor_id, semana)</pre>
+<pre class="code" data-lang="py"># v3 · otro servicio
+class EntregasHTTP:
+    def cerradas(self, conductor_id, semana):
+        r = self.http.get(f"{DESPACHO_URL}/internal/entregas/cerradas",
+                          params={"conductor": conductor_id, "semana": semana},
+                          timeout=3)                       # ← la red puede no responder
+        r.raise_for_status()
+        return [EntregaCerrada(**e) for e in r.json()]</pre>
+      </div>
+      <div class="callout">
+        <span class="k">Puente con la sesión 3</span>
+        <p>Hexagonal es lo que hizo barato este paso. Si Liquidación hubiera importado las clases de Entregas directamente, separar el despliegue habría obligado a reescribir su dominio.</p>
+      </div>
+
+      <h3>Una liquidación semanal, de punta a punta</h3>
+      <iframe class="seq-frame" src="secuencia-v3.html" title="Diagrama de secuencia: liquidación semanal entre servicios" loading="lazy"></iframe>
+      <p class="muted" style="font-size:var(--s-sm)">Si el diagrama no carga aquí, <a href="secuencia-v3.html" target="_blank" rel="noopener">ábranlo en otra pestaña</a>.</p>
+
+      <h3>Lo que cuesta separar</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Aspecto</th><th>v3a (un proceso)</th><th>v3 (tres servicios)</th></tr></thead>
+        <tbody>
+          <tr><td>Llamada de Liquidación a Entregas</td><td>Llamada a función: nanosegundos</td><td>Ida y vuelta por la red dentro del mismo centro de datos: del orden de 0,5 ms (cifra de referencia de Jeff Dean)</td></tr>
+          <tr><td>En la liquidación semanal</td><td>Despreciable</td><td>120 llamadas, unos 60 ms de red en total: también despreciable para un proceso semanal</td></tr>
+          <tr><td>Si Entregas no responde</td><td>No puede pasar sin que todo el proceso haya caído</td><td>Aparecen timeouts, reintentos y fallos parciales: las tácticas del Bloque 3</td></tr>
+          <tr><td>Despliegue</td><td>Un pipeline</td><td>Tres pipelines, tres configuraciones, tres tableros de monitoreo</td></tr>
+          <tr><td>Contratos</td><td>El compilador o las pruebas detectan un cambio de firma</td><td>La API interna hay que versionarla y probarla entre servicios</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted" style="font-size:var(--s-sm)">Se paga este costo porque compra lo único que el monolito modular no daba: que Ruteo despliegue sin esperar a Liquidación.</p>
+
+      <h3>Tres suposiciones que dejan de ser ciertas</h3>
+      <p>Dentro de un proceso, una llamada siempre llega, es instantánea y no cuesta nada. Al cruzar la red, esas tres suposiciones fallan. Son parte de las <b>falacias de la computación distribuida</b>, una lista que empezó Peter Deutsch en Sun Microsystems en los años noventa: lo que los equipos suponen la primera vez que distribuyen un sistema.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Falacia</th><th>Dónde aparece en FleetCore v3</th></tr></thead>
+        <tbody>
+          <tr><td><b>La red es confiable</b></td><td>El <code>timeout=3</code> y el <code>raise_for_status()</code> de <code>EntregasHTTP</code>. En v3a esas líneas no existían porque no hacían falta.</td></tr>
+          <tr><td><b>La latencia es cero</b></td><td>0,5 ms por llamada. En la liquidación semanal, 120 llamadas suman 60 ms y no importan. Una pantalla que encadena llamadas a varios servicios suma la red de todas, más el tiempo de proceso de cada uno.</td></tr>
+          <tr><td><b>Transportar no cuesta</b></td><td>Cada entrega se convierte a JSON en Despacho y se reconstruye en Liquidación (<code>EntregaCerrada(**e)</code>). Además, alguien paga y opera la red: balanceadores, certificados y monitoreo.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout hold">
+        <span class="k">Para la próxima sesión</span>
+        <p>Faltan cinco: la red es segura, la topología no cambia, hay un solo administrador, el ancho de banda es infinito y la red es homogénea. Aparecen cuando FleetCore tenga muchos servicios pequeños.</p>
+      </div>
+    </section>
+
+    <!-- 6. DATOS -->
+    <section id="datos" data-view hidden>
+      <div class="eyebrow">Momento 7 · 10 min</div>
+      <h2>La base de datos: una, con dueños</h2>
+      <p class="lead">Basada en servicios suele compartir la base de datos. La pregunta no es si se comparte, sino quién puede escribir dónde y cómo se leen los datos de otros.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Opción</th><th>Gana</th><th>Pierde</th></tr></thead>
+        <tbody>
+          <tr><td>Una base compartida, sin reglas</td><td>Consultas y reportes cruzados simples</td><td>Un cambio de tabla de un equipo rompe a otro sin aviso: el acoplamiento que causó el problema</td></tr>
+          <tr><td><b>Una base, un esquema por servicio, solo el dueño escribe</b></td><td>Propiedad clara, una sola base que operar, reportes de solo lectura</td><td>Hay que hacer cumplir los permisos; los datos ajenos se piden por API</td></tr>
+          <tr><td>Una base por servicio</td><td>Independencia total del esquema</td><td>Tres bases que respaldar y monitorear; consultas cruzadas y consistencia entre servicios se vuelven un problema</td></tr>
+        </tbody>
+      </table></div>
+      <div class="panel">
+        <h3>La decisión de FleetCore v3</h3>
+        <p>Una sola base PostgreSQL, un esquema por servicio, y cada servicio con un usuario que solo puede escribir en su esquema. Liquidación pide las entregas cerradas a Despacho por API; no lee sus tablas. Analítica lee todo, pero no escribe nada.</p>
+      </div>
+<pre class="code plain" data-lang="sql">CREATE SCHEMA despacho;  CREATE SCHEMA ruteo;  CREATE SCHEMA liquidacion;
+
+CREATE ROLE svc_liquidacion LOGIN;
+GRANT USAGE ON SCHEMA liquidacion TO svc_liquidacion;
+GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA liquidacion TO svc_liquidacion;
+-- ningún permiso sobre despacho: las entregas se piden por API
+
+CREATE ROLE analitica LOGIN;
+GRANT USAGE ON SCHEMA despacho, ruteo, liquidacion TO analitica;
+GRANT SELECT ON ALL TABLES IN SCHEMA despacho, ruteo, liquidacion TO analitica;</pre>
+      <div class="two">
+        <div class="panel">
+          <h3>Pregunta 1</h3>
+          <p>Si Liquidación leyera directamente la tabla de entregas, ¿qué pasaría la próxima vez que Despacho cambie esa tabla? Relaciónenlo con la restricción del sobre.</p>
+        </div>
+        <div class="panel">
+          <h3>Pregunta 2</h3>
+          <p>¿Qué tendría que pasar para que FleetCore necesitara una base por servicio? ¿Lo dicen las cifras del sobre?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FICHAS -->
+    <section id="ficha" data-view hidden>
+      <div class="eyebrow">Momento 8 · 10 min · Referencia</div>
+      <h2>Fichas: monolito modular y basada en servicios</h2>
+      <p class="muted">Pregunta que responden: despliegue. Por dentro, cada módulo o servicio elige su organización del código.</p>
+      <div class="style-tabs" role="tablist" id="ficha-tabs">
+        <button type="button" role="tab" data-f="modular">Monolito modular</button>
+        <button type="button" role="tab" data-f="servicios">Basada en servicios</button>
+      </div>
+
+      <div class="ficha" data-ficha="modular"><dl>
+        <dt>Componentes principales</dt>
+        <dd><ul>
+          <li>Un solo despliegue.</li>
+          <li>Módulos por área del negocio, no por capa técnica.</li>
+          <li>Cada módulo con una API pública y un interior oculto.</li>
+          <li>Datos propios por módulo: un esquema o un grupo de tablas que solo él escribe.</li>
+          <li>Una regla de imports verificada automáticamente.</li>
+        </ul></dd>
+        <dt>Qué va en cada pieza</dt>
+        <dd><div class="tbl"><table>
+          <thead><tr><th>Pieza</th><th>Sí va</th><th>No va</th></tr></thead>
+          <tbody>
+            <tr><td>API del módulo</td><td>Funciones o fachada pública, tipos de intercambio simples</td><td>Entidades internas, modelos del ORM</td></tr>
+            <tr><td>Interior</td><td>Lo que el módulo necesite: CRUD, capas, hexagonal o limpia</td><td>Imports del interior de otro módulo</td></tr>
+            <tr><td>Esquema propio</td><td>Las tablas que solo este módulo escribe</td><td>Llaves foráneas hacia tablas de otro módulo</td></tr>
+            <tr><td>Aplicación anfitriona</td><td>Configuración, rutas, arranque</td><td>Lógica de negocio</td></tr>
+          </tbody>
+        </table></div></dd>
+        <dt>Cómo se comunican</dt>
+        <dd><p>Llamadas a función en memoria, siempre a través de la API pública del otro módulo. Nada de leer sus tablas. Una transacción que abarque dos módulos es posible, pero ata sus datos y complica separarlos después. En la sesión 6 veremos otra forma: avisar con eventos dentro del mismo proceso.</p></dd>
+        <dt>Cómo se ve en código</dt>
+        <dd><p>Lo que lo delata: otros módulos importan <code>entregas.api</code> y nunca <code>entregas.dominio</code>, y una herramienta lo verifica.</p>
+<pre class="code" data-lang="py"># liquidacion/adaptadores/salida/entregas.py
+from fleetcore.entregas import api as entregas_api        # permitido: la puerta pública
+# from fleetcore.entregas.dominio.entrega import Entrega  # prohibido: el interior de otro módulo</pre></dd>
+        <dt>Estructura de carpetas</dt>
+        <dd><pre class="tree">fleetcore/
+├── vehiculos/            <span class="c"># Django plano</span>
+│   ├── api.py
+│   ├── models.py
+│   └── admin.py
+├── entregas/             <span class="c"># hexagonal</span>
+│   ├── api.py
+│   ├── dominio/
+│   └── adaptadores/
+├── ruteo/                <span class="c"># capas</span>
+│   ├── api.py
+│   ├── presentacion/  negocio/  datos/
+├── liquidacion/          <span class="c"># limpia</span>
+│   ├── api.py
+│   ├── entidades/  casos_de_uso/  adaptadores/
+├── fleetcore/            <span class="c"># settings, urls, contenedor</span>
+└── .importlinter         <span class="c"># reglas entre módulos</span></pre></dd>
+        <dt>Cuándo escogerlo</dt>
+        <dd><ul>
+          <li>Uno o pocos equipos que despliegan al mismo ritmo.</li>
+          <li>Un dominio con áreas claras que conviene mantener separadas.</li>
+          <li>Se quiere dejar abierta la posibilidad de extraer servicios sin pagar todavía la red.</li>
+          <li>Es un buen punto de partida por defecto para un sistema nuevo de tamaño mediano.</li>
+        </ul></dd>
+        <dt>Limitaciones</dt>
+        <dd><ul>
+          <li>Un solo despliegue y un solo ritmo para todos.</li>
+          <li>Escala completo: no se le pueden dar más recursos a un solo módulo.</li>
+          <li>Un fallo grave de un módulo (memoria, bloqueo) afecta a todos.</li>
+          <li>Las fronteras dependen de la verificación automática: sin ella se erosionan.</li>
+          <li>La base compartida invita a hacer consultas entre esquemas "solo esta vez".</li>
+        </ul></dd>
+        <dt>Herramientas</dt>
+        <dd data-tools="modular"></dd>
+      </dl></div>
+
+      <div class="ficha" data-ficha="servicios" hidden><dl>
+        <dt>Componentes principales</dt>
+        <dd><ul>
+          <li>Servicios de dominio de grano grueso que se despliegan por separado. Mark Richards y Neal Ford hablan de entre 4 y 12 servicios.</li>
+          <li>Normalmente una base de datos compartida, con un esquema por servicio.</li>
+          <li>Opcionalmente, una sola interfaz de usuario o una puerta de enlace delante.</li>
+          <li>Cada servicio con la organización interna que necesite.</li>
+        </ul></dd>
+        <dt>Qué va en cada pieza</dt>
+        <dd><div class="tbl"><table>
+          <thead><tr><th>Pieza</th><th>Sí va</th><th>No va</th></tr></thead>
+          <tbody>
+            <tr><td>Servicio</td><td>Un área completa del negocio: su API, su lógica, su acceso a datos</td><td>Una sola tabla o una sola función (eso es grano fino)</td></tr>
+            <tr><td>API interna</td><td>Un contrato versionado, pocas operaciones de grano grueso</td><td>Exponer las tablas o las entidades internas tal cual</td></tr>
+            <tr><td>Esquema</td><td>Las tablas que solo ese servicio escribe</td><td>Permisos de escritura para otros servicios</td></tr>
+            <tr><td>Interfaz o puerta de enlace</td><td>Autenticación, enrutamiento hacia cada servicio</td><td>Reglas de negocio</td></tr>
+          </tbody>
+        </table></div></dd>
+        <dt>Cómo se comunican</dt>
+        <dd><p>HTTP con JSON, de forma síncrona y con pocas llamadas entre servicios, porque cada uno resuelve un área completa. Cada llamada cruza la red: lleva timeout, reintento si la operación lo permite y, cuando hace falta, circuit breaker. La base es compartida, pero cada servicio solo escribe en su esquema.</p></dd>
+        <dt>Cómo se ve en código</dt>
+        <dd><p>Lo que lo delata: un adaptador que llama a otro servicio por la red y no un import de su código.</p>
+<pre class="code" data-lang="py">class EntregasHTTP:                       # cumple ProveedorEntregas
+    def cerradas(self, conductor_id, semana):
+        r = self.http.get(f"{DESPACHO_URL}/internal/entregas/cerradas",
+                          params={"conductor": conductor_id, "semana": semana}, timeout=3)
+        r.raise_for_status()
+        return [EntregaCerrada(**e) for e in r.json()]</pre></dd>
+        <dt>Estructura de carpetas</dt>
+        <dd><pre class="tree">fleetcore/                <span class="c"># un repositorio, tres despliegues</span>
+├── servicios/
+│   ├── despacho/         <span class="c"># Django: entregas + vehículos</span>
+│   ├── ruteo/            <span class="c"># FastAPI: capas</span>
+│   └── liquidacion/      <span class="c"># Django: limpia</span>
+├── contratos/            <span class="c"># OpenAPI de las APIs internas</span>
+│   ├── despacho.yaml
+│   └── ruteo.yaml
+└── despliegue/           <span class="c"># un pipeline por servicio</span></pre>
+        <p class="muted" style="font-size:var(--s-sm)">También es común un repositorio por servicio. El estilo lo define el despliegue, no la cantidad de repositorios.</p></dd>
+        <dt>Cuándo escogerlo</dt>
+        <dd><ul>
+          <li>Equipos con ritmos o requisitos de despliegue distintos: auditoría, ventanas aprobadas, horarios.</li>
+          <li>Partes del sistema con necesidades distintas de disponibilidad.</li>
+          <li>No se necesitan transacciones entre áreas, o se pueden evitar.</li>
+          <li>Como paso intermedio antes de microservicios, cuando todavía no hace falta separar los datos.</li>
+        </ul></dd>
+        <dt>Limitaciones</dt>
+        <dd><ul>
+          <li>La red: latencia y fallos parciales que en un proceso no existían.</li>
+          <li>Operación multiplicada: pipelines, configuración y monitoreo por servicio.</li>
+          <li>Contratos que hay que versionar y probar entre servicios.</li>
+          <li>La base compartida sigue acoplando si no se hacen cumplir los permisos.</li>
+          <li>Escala por servicio, pero de grano grueso: si una sola parte de Despacho necesita escalar, escala todo Despacho.</li>
+        </ul></dd>
+        <dt>Herramientas</dt>
+        <dd data-tools="servicios"></dd>
+      </dl></div>
+    </section>
+
+    <!-- 8. PROYECTO -->
+    <section id="proyecto" data-view hidden>
+      <div class="eyebrow">Momento 9 · 10 min · Por equipo</div>
+      <h2>¿Su proyecto tiene esta presión?</h2>
+      <p class="lead">Respondan con honestidad. Si nadie en su proyecto tiene que desplegar a un ritmo distinto, la respuesta correcta es monolito o monolito modular, y vale lo mismo en la entrega del bloque.</p>
+      <div class="panel ws sheet">
+        <div class="toolbar" style="justify-content:space-between">
+          <h3>Hoja del equipo</h3>
+          <div class="toolbar">
+            <button type="button" class="btn ghost" id="md-add">Agregar módulo</button>
+            <button type="button" class="btn" id="ws-copy">Copiar hoja</button>
+            <span class="toast" id="ws-toast" role="status"></span>
+          </div>
+        </div>
+        <div class="tbl">
+          <table class="compact">
+            <thead><tr><th style="width:20%">Módulo</th><th style="width:20%">Organización interna</th><th>Qué ofrece en su API</th><th style="width:22%">Datos que solo él escribe</th><th></th></tr></thead>
+            <tbody id="md"></tbody>
+          </table>
+        </div>
+        <label>¿Hay partes con ritmos o requisitos de despliegue distintos? <span>Cuáles y por qué; "no" es una respuesta válida</span><textarea id="ws-ritmos"></textarea></label>
+        <div class="grid2">
+          <label>Decisión<select id="ws-decision"><option value="">Elegir…</option><option>Monolito</option><option>Monolito modular</option><option>Basada en servicios</option></select></label>
+          <label>Justificación <span>Una presión concreta</span><input id="ws-justif"></label>
+        </div>
+        <label>Nueva frase de "Despliegue" para su retrato<textarea id="ws-retrato" placeholder="Nuestro sistema se despliega como…"></textarea></label>
+        <p class="muted" style="font-size:var(--s-sm)">Se guarda solo en este navegador. Copien la hoja y péguenla en el canal del curso.</p>
+      </div>
+      <div class="panel">
+        <h3>Para la próxima sesión: el C4 de su proyecto</h3>
+        <p>Dibujen dos diagramas de su propio sistema, con la notación que usamos para FleetCore. Son la base del modelo C4 de la entrega del bloque.</p>
+        <ul style="margin:0;padding-left:18px">
+          <li><b>Nivel 2, contenedores:</b> lo que se despliega por separado, las personas que lo usan y los sistemas externos. Si su decisión fue monolito o monolito modular, será un solo contenedor de aplicación, y eso está bien: el diagrama lo dice.</li>
+          <li><b>Nivel 3, componentes de un módulo:</b> el módulo que más reglas tenga, con su API pública, su organización interna y los datos que solo él escribe.</li>
+          <li>En cada flecha, qué cruza y cómo: llamada a función, HTTP o consulta a la base.</li>
+        </ul>
+        <p class="muted" style="font-size:var(--s-sm)">Sirve cualquier herramienta (Excalidraw, draw.io, Structurizr o papel con foto). Lo que se revisa es que cada caja y cada flecha correspondan a una decisión de su hoja.</p>
+      </div>
+    </section>
+
+    <!-- 9. CIERRE -->
+    <section id="cierre" data-view hidden>
+      <div class="eyebrow">Momento 10 · 5 min</div>
+      <h2>Despacho es un servicio grande</h2>
+      <p class="lead">En v3, Despacho reúne entregas, vehículos, el panel del despachador y la API de la app de conductores. Si mañana una sola de esas partes necesitara diez veces más capacidad, habría que escalar Despacho completo.</p>
+      <div class="callout hold">
+        <span class="k">Todavía no se resuelve</span>
+        <p>¿Qué tendría que pasar para que valga la pena separar una parte de Despacho en un servicio pequeño, con sus propios datos? La próxima sesión se abre el Sobre 4.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Versión</th><th>Código</th><th>Despliegue</th><th>Comunicación</th></tr></thead>
+        <tbody>
+          <tr><td>v2</td><td>Hexagonal en entregas</td><td>Una sola pieza</td><td>Pide y espera</td></tr>
+          <tr><td>v3a</td><td>Un estilo por módulo</td><td>Una sola pieza, en módulos</td><td>Pide y espera</td></tr>
+          <tr><td>v3</td><td>Un estilo por módulo</td><td><b>Tres servicios, una base con dueños</b></td><td>Pide y espera, ahora por la red</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 10. SOBRE 4 -->
+    <section id="sobre-4" data-view hidden>
+      <div class="eyebrow">Se abre al inicio de la sesión 5</div>
+      <h2>Sobre 4</h2>
+      <div data-seal="sobre4"></div>
+    </section>
+  </main>
+</div>
+
+<template id="tpl-sobre3">
+  <div class="opened">
+    <p class="lead">FleetCore creció. Ahora lo construyen dos equipos. El equipo de <b>Ruteo</b> experimenta con algoritmos de asignación de rutas y quiere desplegar varias veces al día. El equipo de <b>Liquidación</b> calcula lo que se le paga a cada conductor: sus cambios pasan por revisión de auditoría y solo se despliegan en una ventana aprobada, una vez por semana.</p>
+    <div class="callout hold">
+      <span class="k">Restricción nueva</span>
+      <p>Este mes, tres despliegues de Ruteo se bloquearon esperando la ventana de Liquidación, y un cambio de Ruteo obligó a repetir la revisión de auditoría completa. Ruteo debe poder desplegar sin pasar por la ventana de Liquidación.</p>
+    </div>
+    <div class="panel">
+      <h3>Datos actuales</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>120 vehículos y unas 1.200 entregas al día.</li>
+        <li>Un servidor con uso de CPU por debajo del 30 % en la hora pico.</li>
+        <li>Una base de datos PostgreSQL con 2,1 GB.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Preguntas para el equipo</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>¿Este es un problema de rendimiento? ¿Qué dicen los datos?</li>
+        <li>¿Qué tendría que quedar separado para que Ruteo despliegue solo?</li>
+        <li>¿Separarían también la base de datos? ¿Qué se gana y qué se pierde?</li>
+      </ul>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-sobre4">
+  <div class="opened">
+    <p class="lead">FleetCore firma con una cadena de supermercados y pasa de 120 a 2.000 vehículos. NavSat deja de responder consultas y ahora <b>envía</b> la posición de cada vehículo cada 5 segundos. La recepción de posiciones vive dentro del servicio de Despacho.</p>
+    <div class="panel">
+      <h3>Lo que pasó la semana pasada</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>2.000 vehículos cada 5 segundos son unas 400 posiciones por segundo, sostenidas.</li>
+        <li>En la hora de despacho, NavSat reenvía en lote lo que tenía retrasado y el ritmo se triplica: unas 1.200 por segundo.</li>
+        <li>En uno de esos picos, los procesos de Despacho se ocuparon recibiendo posiciones y el panel del despachador dejó de responder durante 12 minutos.</li>
+      </ul>
+    </div>
+    <div class="callout hold">
+      <span class="k">Restricción nueva</span>
+      <p>La recepción de posiciones debe poder crecer por su cuenta, y una falla o un pico en ella no puede dejar sin servicio al despachador.</p>
+    </div>
+    <div class="panel">
+      <h3>Preguntas para el equipo</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>¿Qué parte de Despacho necesita escalar? ¿Todo Despacho?</li>
+        <li>Si separan solo la recepción de posiciones, ¿dónde guarda los datos? ¿Quién es su dueño?</li>
+        <li>¿Qué cuesta tener un servicio más? Comparen con lo que vimos en la sesión 4.</li>
+      </ul>
+    </div>
+  </div>
+</template>
+
+<script>
+/* ---------- Rutas por hash ---------- */
+const views = [...document.querySelectorAll('[data-view]')];
+const navLinks = [...document.querySelectorAll('nav.tabs a, .agenda a')];
+function show() {
+  const id = (location.hash || '#retomar').slice(1);
+  const target = views.find(v => v.id === id) || views[0];
+  views.forEach(v => { v.hidden = v !== target; });
+  navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + target.id ? 'true' : 'false'));
+  const t = document.querySelector('nav.tabs a[aria-current="true"]');
+  if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+window.addEventListener('hashchange', () => { show(); window.scrollTo(0, 0); });
+show();
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- Calculadora de carga ---------- */
+const nf = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 1 });
+const SZ = ['reg', 'act', 'req', 'pico'];
+const szSaved = store.get('b4s4-sz', null);
+if (szSaved) SZ.forEach(k => { if (szSaved[k] !== undefined) document.getElementById('sz-' + k).value = szSaved[k]; });
+function sizing() {
+  const v = Object.fromEntries(SZ.map(k => [k, Math.max(0, parseFloat(document.getElementById('sz-' + k).value) || 0)]));
+  store.set('b4s4-sz', v);
+  const dia = v.reg * v.act / 100 * v.req, prom = dia / 86400, max = prom * Math.max(1, v.pico);
+  document.getElementById('sz-dia').textContent = nf.format(Math.round(dia));
+  document.getElementById('sz-prom').textContent = nf.format(prom) + ' por segundo';
+  document.getElementById('sz-max').textContent = nf.format(max) + ' por segundo';
+  document.getElementById('sz-so').textContent = max ? nf.format(max / 2400 * 100) + ' %' : '—';
+}
+SZ.forEach(k => document.getElementById('sz-' + k).addEventListener('input', sizing));
+sizing();
+
+/* ---------- Ayudas de dibujo ---------- */
+const T = (x, y, cls, fill, txt, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}" fill="${fill}">${txt}</text>`;
+function box(x, y, w, h, fill, ink, name, kind, lines = []) {
+  const cx = x + w / 2, top = lines.length ? y + 30 : y + h / 2 - 2;
+  let t = T(cx, top, 't-name', ink, name) + (kind ? T(cx, top + 18, 't-kind', ink, kind) : '');
+  lines.forEach((l, i) => t += T(cx, top + 42 + i * 16, 't-desc', ink, l));
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}"/>` + t;
+}
+function person(cx, y, name, line) {
+  return `<circle cx="${cx}" cy="${y - 20}" r="22" fill="var(--person)"/><rect x="${cx - 85}" y="${y}" width="170" height="90" rx="20" fill="var(--person)"/>` +
+    T(cx, y + 34, 't-name', 'var(--accent-ink)', name) + T(cx, y + 52, 't-kind', 'var(--accent-ink)', '[Persona]') + T(cx, y + 72, 't-desc', 'var(--accent-ink)', line);
+}
+let MK = 'arr';
+const arrow = (d, o = {}) => `<path d="${d}" fill="none" stroke="${o.color || 'var(--muted)'}" stroke-width="1.6" ${o.dash ? 'stroke-dasharray="6 4"' : ''} marker-end="url(#${MK})"/>`;
+const rel = (x, y, a, b, anchor = 'middle') => T(x, y, 't-rel', 'var(--ink)', a, anchor) + (b ? T(x, y + 15, 't-tech', 'var(--muted)', b, anchor) : '');
+const defs = () => `<defs><marker id="${MK}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>`;
+
+/* v3a por dentro */
+function modular() {
+  MK = 'arr-mod';
+  let s = `<svg viewBox="0 0 1180 675" role="img" aria-label="FleetCore v3a: cuatro módulos dentro de un solo despliegue">` + defs();
+  s += `<rect x="20" y="20" width="1140" height="470" rx="10" fill="none" stroke="var(--slate)" stroke-width="1.5" stroke-dasharray="7 5"/>`;
+  s += T(36, 476, 't-name', 'var(--ink)', 'Aplicación FleetCore', 'start') + T(200, 476, 't-kind', 'var(--muted)', '[Contenedor: Django · un solo despliegue]', 'start');
+  const mods = [['Vehículos', 'Django plano', ['models.py', 'admin.py']], ['Entregas', 'Hexagonal', ['dominio/', 'adaptadores/']], ['Ruteo', 'Capas', ['presentacion/', 'negocio/', 'datos/']], ['Liquidación', 'Limpia', ['entidades/', 'casos_de_uso/', 'adaptadores/']]];
+  mods.forEach(([n, st, parts], i) => {
+    const x = 50 + i * 280;
+    s += `<rect x="${x}" y="110" width="250" height="300" rx="10" fill="var(--slate-soft)" stroke="var(--rule)"/>`;
+    s += `<rect x="${x + 75}" y="96" width="100" height="30" rx="6" fill="var(--accent)"/>` + T(x + 125, 116, 't-kind', 'var(--accent-ink)', 'api.py');
+    s += T(x + 125, 160, 't-name', 'var(--ink)', n) + `<rect x="${x + 70}" y="172" width="110" height="24" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/>` + T(x + 125, 189, 't-kind', 'var(--ink)', st);
+    s += T(x + 125, 222, 't-kind', 'var(--muted)', 'interior oculto');
+    parts.forEach((p, j) => s += `<rect x="${x + 40}" y="${234 + j * 44}" width="170" height="34" rx="6" fill="var(--surface)" stroke="var(--rule)"/>` + T(x + 125, 256 + j * 44, 't-kind', 'var(--ink)', p));
+    s += arrow(`M${x + 125},410 V546`);
+  });
+  // llamadas entre módulos por api
+  s += arrow('M720,96 V70 H185 V92') + T(450, 64, 't-tech', 'var(--muted)', 'Ruteo → vehiculos.api: capacidad');
+  s += arrow('M770,96 V82 H465 V92');
+  s += arrow('M1040,96 V44 H445 V92') + T(745, 38, 't-tech', 'var(--muted)', 'Liquidación → entregas.api: entregas cerradas');
+  s += T(616, 96, 't-tech', 'var(--muted)', 'Ruteo → entregas.api', 'middle');
+  // prohibido
+  s += `<path d="M930,380 V440 H460 V384" fill="none" stroke="var(--seal)" stroke-width="2" stroke-dasharray="6 5"/>` + T(700, 456, 't-kind', 'var(--seal)', '✕ prohibido: entrar al interior de otro módulo');
+  // base de datos con esquemas
+  s += `<path d="M50,560 a545,18 0 0,1 1090,0 v60 a545,18 0 0,1 -1090,0 z" fill="var(--db)"/><ellipse cx="595" cy="560" rx="545" ry="18" fill="none" stroke="var(--accent-ink)" stroke-opacity=".45"/>`;
+  ['esquema vehiculos', 'esquema entregas', 'esquema ruteo', 'esquema liquidacion'].forEach((n, i) => s += T(175 + i * 280, 604, 't-kind', 'var(--accent-ink)', n));
+  s += T(595, 664, 't-desc', 'var(--muted)', 'PostgreSQL: una base, un esquema por módulo; cada módulo escribe solo en el suyo');
+  return s + '</svg>';
+}
+
+/* Contenedores v3a y v3 */
+function containers(v3) {
+  MK = v3 ? 'arr-v3' : 'arr-v3a';
+  let s = `<svg viewBox="0 0 1200 720" role="img" aria-label="Diagrama de contenedores de FleetCore ${v3 ? 'v3' : 'v3a'}">` + defs();
+  s += `<rect x="250" y="30" width="700" height="660" rx="10" fill="none" stroke="var(--slate)" stroke-width="1.5" stroke-dasharray="7 5"/>`;
+  s += T(266, 676, 't-name', 'var(--ink)', 'FleetCore', 'start') + T(350, 676, 't-kind', 'var(--muted)', '[Sistema de software]', 'start');
+  s += person(115, 105, 'Despachador', 'Asigna y sigue entregas');
+  s += person(115, 305, 'Conductor', 'Marca entregas');
+  s += person(115, 515, 'Analista de nómina', 'Revisa y aprueba pagos');
+  s += box(280, 300, 180, 100, 'var(--accent)', 'var(--accent-ink)', 'App conductores', '[app móvil]');
+  if (v3) {
+    s += box(520, 60, 260, 140, 'var(--accent)', 'var(--accent-ink)', 'Servicio Despacho', '[Django]', ['Entregas (hexagonal) y', 'vehículos; panel y API']);
+    s += box(520, 280, 260, 120, 'var(--accent)', 'var(--accent-ink)', 'Servicio Ruteo', '[FastAPI]', ['Asignación de rutas']);
+    s += box(520, 470, 260, 140, 'var(--accent)', 'var(--accent-ink)', 'Servicio Liquidación', '[Django]', ['Pagos a conductores', '(limpia)']);
+    s += arrow('M650,200 V276') + rel(660, 236, 'Pide ruta', '[HTTPS/JSON]', 'start');
+    s += arrow('M545,470 V450 H505 V190 H516') + rel(495, 444, 'Pide entregas cerradas', '[HTTPS/JSON]', 'end');
+    s += arrow('M780,130 H865 V236') + arrow('M780,340 H796') + arrow('M780,540 H865 V464');
+    s += rel(872, 182, 'Cada uno', 'su esquema', 'start');
+    s += arrow('M210,150 H516') + rel(363, 136, 'Usa', '[HTTPS]');
+    s += arrow('M210,560 H516') + rel(363, 546, 'Usa', '[HTTPS]');
+    s += arrow('M460,330 H490 V180 H516') + rel(300, 290, '[HTTPS/JSON]', '', 'start');
+    s += arrow('M780,90 H986') + rel(880, 80, 'Consulta posiciones', '', 'middle');
+    s += arrow('M780,110 H960 V215 H986', { dash: true });
+    s += arrow('M780,580 H986') + rel(880, 570, 'Exporta CSV', '[SFTP]');
+  } else {
+    s += box(520, 60, 260, 550, 'var(--accent)', 'var(--accent-ink)', 'Aplicación FleetCore', '[Django · un despliegue]', ['Módulos: vehículos,', 'entregas, ruteo,', 'liquidación']);
+    s += arrow('M780,340 H796') + rel(872, 182, 'Un esquema', 'por módulo', 'start');
+    s += arrow('M210,150 H516') + rel(363, 136, 'Usa', '[HTTPS]');
+    s += arrow('M210,560 H516') + rel(363, 546, 'Usa', '[HTTPS]');
+    s += arrow('M460,330 H490 V180 H516') + rel(300, 290, '[HTTPS/JSON]', '', 'start');
+    s += arrow('M780,90 H986') + rel(880, 80, 'Consulta posiciones', '', 'middle');
+    s += arrow('M780,110 H960 V215 H986', { dash: true });
+    s += arrow('M780,580 H986') + rel(880, 570, 'Exporta CSV', '[SFTP]');
+  }
+  s += `<path d="M800,254 a65,14 0 0,1 130,0 v192 a65,14 0 0,1 -130,0 z" fill="var(--db)"/><ellipse cx="865" cy="254" rx="65" ry="14" fill="none" stroke="var(--accent-ink)" stroke-opacity=".45"/>`;
+  s += T(865, 300, 't-name', 'var(--accent-ink)', 'PostgreSQL') + T(865, 318, 't-kind', 'var(--accent-ink)', '[una base]');
+  (v3 ? ['despacho', 'ruteo', 'liquidacion'] : ['vehiculos', 'entregas', 'ruteo', 'liquidacion']).forEach((n, i) => s += T(865, 350 + i * 20, 't-kind', 'var(--accent-ink)', n));
+  s += box(990, 50, 190, 80, 'var(--ext)', 'var(--ext-ink)', 'NavSat', '[Sistema externo]');
+  s += box(990, 175, 190, 80, 'var(--ext)', 'var(--ext-ink)', 'Servidor de correo', '[Sistema externo]');
+  s += box(990, 540, 190, 80, 'var(--ext)', 'var(--ext-ink)', 'Sistema de nómina', '[Sistema externo]');
+  s += arrow('M210,350 H276');
+  return s + '</svg>';
+}
+document.getElementById('dg-modular').innerHTML = modular();
+const DG = {
+  v3a: [containers(false), 'v3a en C4 nivel 2: un solo contenedor. Desde afuera, el monolito modular se ve igual que v2; la diferencia está por dentro.'],
+  v3: [containers(true), 'v3 en C4 nivel 2: tres servicios que se despliegan por separado y una sola base con un esquema por servicio. Liquidación pide las entregas a Despacho por la red.']
+};
+let dgSel = 'v3';
+function renderDg() {
+  document.getElementById('dg').innerHTML = DG[dgSel][0];
+  document.getElementById('dg-cap').textContent = DG[dgSel][1];
+  document.querySelectorAll('#dg-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.dg === dgSel));
+}
+document.getElementById('dg-tabs').addEventListener('click', e => { const b = e.target.closest('[data-dg]'); if (b) { dgSel = b.dataset.dg; renderDg(); } });
+renderDg();
+
+/* ---------- Fichas y herramientas ---------- */
+const TOOLS = {
+  modular: {
+    py: { label: 'Python', fw: 'Django · FastAPI', rows: [
+      ['Qué abstrae', 'Las apps de Django son la unidad natural de módulo: cada una con sus modelos, vistas y migraciones.'],
+      ['Forma típica', 'Una app por módulo con un <code>api.py</code> público. En FastAPI, un paquete por módulo con su propio <code>APIRouter</code>.'],
+      ['Restricción que impone', 'Ninguna sobre fronteras: cualquier app puede importar los modelos de otra.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">Una <code>ForeignKey</code> hacia el modelo de otra app ata las tablas de los dos módulos y hace muy difícil separarlos después.</span> import-linter verifica la regla de imports con contratos <code>forbidden</code> o <code>independence</code>.']
+    ] },
+    java: { label: 'Java', fw: 'Spring Boot', rows: [
+      ['Qué abstrae', 'Spring Modulith toma cada paquete de primer nivel bajo la aplicación como un módulo, y sus subpaquetes como internos.'],
+      ['Forma típica', 'Una prueba con <code>ApplicationModules.of(Aplicacion.class).verify()</code> que falla si un módulo usa el interior de otro.'],
+      ['Restricción que impone', 'La regla depende de respetar la convención de paquetes; Java por sí solo no la impone entre paquetes públicos.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">Relaciones JPA (<code>@ManyToOne</code>) entre entidades de módulos distintos acoplan los datos aunque el código respete la API.</span> Se reemplazan por identificadores.']
+    ] },
+    cs: { label: 'C#', fw: 'ASP.NET Core', rows: [
+      ['Qué abstrae', 'Un proyecto por módulo y la palabra clave <code>internal</code>: lo que no es <code>public</code> no se ve desde otros proyectos.'],
+      ['Forma típica', 'Cada módulo expone una interfaz pública y registra sus servicios en el host; el resto es <code>internal</code>.'],
+      ['Restricción que impone', 'El compilador hace cumplir la frontera, sin herramienta adicional.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">Un único <code>DbContext</code> para todos los módulos mezcla sus datos.</span> Se usa un <code>DbContext</code> por módulo, con su esquema (<code>HasDefaultSchema</code>). NetArchTest cubre lo que <code>internal</code> no alcanza.']
+    ] },
+    ts: { label: 'TypeScript', fw: 'NestJS', rows: [
+      ['Qué abstrae', 'Los módulos de Nest: un provider solo es visible afuera si el módulo lo exporta.'],
+      ['Forma típica', 'Un módulo por área (<code>LiquidacionModule</code>) que exporta solo su fachada.'],
+      ['Restricción que impone', 'La frontera se cumple en la inyección, pero no en los <code>import</code> de TypeScript.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">Un alias de rutas permite importar cualquier archivo de otro módulo y saltarse la exportación.</span> En monorepos con Nx, la regla de lint <code>@nx/enforce-module-boundaries</code> lo impide; si no, dependency-cruiser.']
+    ] }
+  },
+  servicios: {
+    py: { label: 'Python', fw: 'Django · FastAPI', rows: [
+      ['Qué abstrae', 'Nada específico: cada servicio es un proyecto de Django o FastAPI con su propio despliegue.'],
+      ['Forma típica', 'Clientes con <code>httpx</code> o <code>requests</code> envueltos en un adaptador. FastAPI genera el contrato OpenAPI; en Django REST Framework se usa drf-spectacular.'],
+      ['Restricción que impone', '<code>requests</code> no tiene timeout por defecto: sin uno explícito, una llamada puede quedarse esperando indefinidamente.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">Un paquete "común" con modelos compartidos entre servicios los obliga a desplegarse juntos: un monolito distribuido.</span>']
+    ] },
+    java: { label: 'Java', fw: 'Spring Boot', rows: [
+      ['Qué abstrae', 'Una aplicación Spring Boot por servicio, cada una con su JAR.'],
+      ['Forma típica', 'Llamadas con <code>RestClient</code> u OpenFeign; reintentos y circuit breaker con Resilience4j.'],
+      ['Restricción que impone', 'Cada servicio arrastra su propio arranque y consumo de memoria del runtime.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">Una librería compartida de entidades JPA acopla los esquemas de todos los servicios.</span>']
+    ] },
+    cs: { label: 'C#', fw: 'ASP.NET Core', rows: [
+      ['Qué abstrae', 'Un host de ASP.NET Core por servicio.'],
+      ['Forma típica', 'Clientes tipados con <code>IHttpClientFactory</code> y políticas de resiliencia (Polly o <code>Microsoft.Extensions.Http.Resilience</code>).'],
+      ['Restricción que impone', 'Cada servicio con su configuración, sus secretos y su pipeline.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">Un proyecto compartido con el <code>DbContext</code> de todos convierte la base en el punto de acoplamiento.</span>']
+    ] },
+    ts: { label: 'TypeScript', fw: 'NestJS', rows: [
+      ['Qué abstrae', 'Nest admite un monorepo con varias aplicaciones, cada una desplegable por separado.'],
+      ['Forma típica', 'Llamadas con <code>HttpModule</code> (axios) desde un adaptador; contratos con <code>@nestjs/swagger</code>.'],
+      ['Restricción que impone', 'Compartir tipos entre apps es fácil, y por eso tentador.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">Importar código de otra aplicación del monorepo, en vez de llamarla por su API, une sus despliegues sin que se note.</span>']
+    ] }
+  }
+};
+const toolSel = { modular: 'py', servicios: 'py' };
+function renderTools(kind) {
+  const el = document.querySelector(`[data-tools="${kind}"]`), t = TOOLS[kind][toolSel[kind]];
+  el.innerHTML = `<div class="tool-tabs" role="tablist">${Object.entries(TOOLS[kind]).map(([k, v]) => `<button type="button" role="tab" aria-selected="${k === toolSel[kind]}" data-tool="${k}">${v.label}</button>`).join('')}</div>
+    <p class="mono" style="font-size:var(--s-sm);color:var(--accent)">${t.fw}</p>
+    <div class="tool-card">${t.rows.map(([a, b]) => `<b>${a}</b><div>${b}</div>`).join('')}</div>`;
+}
+['modular', 'servicios'].forEach(k => {
+  renderTools(k);
+  document.querySelector(`[data-tools="${k}"]`).addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) { toolSel[k] = b.dataset.tool; renderTools(k); } });
+});
+let fichaSel = 'modular';
+function renderFicha() {
+  document.querySelectorAll('[data-ficha]').forEach(f => f.hidden = f.dataset.ficha !== fichaSel);
+  document.querySelectorAll('#ficha-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.f === fichaSel));
+}
+document.getElementById('ficha-tabs').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { fichaSel = b.dataset.f; renderFicha(); } });
+renderFicha();
+
+/* ---------- Hoja del proyecto ---------- */
+const blankMd = () => ({ n: '', e: '', a: '', d: '' });
+let md = store.get('b4s4-md', null) || [blankMd(), blankMd(), blankMd()];
+const mdEl = document.getElementById('md');
+function renderMd() {
+  mdEl.innerHTML = md.map((r, i) => `<tr data-i="${i}">${['n', 'e', 'a', 'd'].map(f => `<td><input id="md-${f}-${i}" data-f="${f}" value="${esc(r[f])}" aria-label="${f}"></td>`).join('')}<td><button type="button" class="del" aria-label="Eliminar módulo">×</button></td></tr>`).join('');
+}
+mdEl.addEventListener('input', e => { const f = e.target.dataset.f, tr = e.target.closest('tr[data-i]'); if (f && tr) { md[+tr.dataset.i][f] = e.target.value; store.set('b4s4-md', md); } });
+mdEl.addEventListener('click', e => { if (!e.target.closest('.del')) return; md.splice(+e.target.closest('tr').dataset.i, 1); if (!md.length) md.push(blankMd()); store.set('b4s4-md', md); renderMd(); });
+document.getElementById('md-add').addEventListener('click', () => { md.push(blankMd()); store.set('b4s4-md', md); renderMd(); });
+renderMd();
+const wsFields = ['ritmos', 'decision', 'justif', 'retrato'];
+let ws = store.get('b4s4-ws', {});
+wsFields.forEach(k => { const el = document.getElementById('ws-' + k); el.value = ws[k] || ''; ['input', 'change'].forEach(ev => el.addEventListener(ev, () => { ws[k] = el.value; store.set('b4s4-ws', ws); })); });
+document.getElementById('ws-copy').addEventListener('click', async () => {
+  const c = s => String(s || '').replace(/\|/g, '/').replace(/\n/g, ' ').trim();
+  const out = ['| Módulo | Organización interna | API | Datos propios |', '|---|---|---|---|', ...md.filter(r => Object.values(r).some(Boolean)).map(r => `| ${c(r.n)} | ${c(r.e)} | ${c(r.a)} | ${c(r.d)} |`), '',
+    `- Ritmos o requisitos de despliegue distintos: ${c(ws.ritmos)}`, `- Decisión: ${c(ws.decision)}. ${c(ws.justif)}`, `- Retrato, despliegue: ${c(ws.retrato)}`].join('\n');
+  const toast = document.getElementById('ws-toast');
+  try { await navigator.clipboard.writeText(out); toast.textContent = 'Copiado'; }
+  catch { const ta = document.createElement('textarea'); ta.value = out; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast.textContent = 'Copiado'; } catch { toast.textContent = 'Seleccionen y copien manualmente'; } ta.remove(); }
+  setTimeout(() => toast.textContent = '', 2500);
+});
+
+/* ---------- Resaltado de código (estilo VS Code Dark+) ---------- */
+const KW = 'def class return if elif else for in while import from as with try except raise None True False and or not lambda pass async await self';
+function highlight(pre) {
+  const kws = new Set(KW.split(' '));
+  const re = /(#[^\n]*)|(f?"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(@[\w.]+)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)(?=\s*\()|([A-Za-z_]\w*)/g;
+  const src = pre.textContent; let out = '', last = 0, m;
+  const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  while ((m = re.exec(src))) {
+    out += e(src.slice(last, m.index)); last = re.lastIndex;
+    const [, c, s, d, n, f, w] = m;
+    if (c) out += `<span class="${c.includes('←') || /prohibido/.test(c) ? 'hl' : 'c'}">${e(c)}</span>`;
+    else if (s) out += `<span class="s">${e(s)}</span>`;
+    else if (d) out += `<span class="d">${e(d)}</span>`;
+    else if (n) out += `<span class="n">${e(n)}</span>`;
+    else if (f) out += kws.has(f) ? `<span class="k">${e(f)}</span>` : /^[A-Z]/.test(f) ? `<span class="t">${e(f)}</span>` : `<span class="f">${e(f)}</span>`;
+    else if (w) out += kws.has(w) ? `<span class="${/^(return|if|elif|else|for|while|try|except|raise|import|from|await|with)$/.test(w) ? 'k' : 'kw'}">${e(w)}</span>` : /^[A-Z][a-z]/.test(w) ? `<span class="t">${e(w)}</span>` : e(w);
+  }
+  pre.innerHTML = out + e(src.slice(last));
+}
+function plain(pre) {
+  const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  pre.innerHTML = pre.textContent.split('\n').map(l => {
+    const i = /^\s*#/.test(l) ? l.indexOf('#') : l.indexOf('--');
+    return i < 0 ? e(l) : e(l.slice(0, i)) + `<span class="c">${e(l.slice(i))}</span>`;
+  }).join('\n');
+}
+document.querySelectorAll('pre.code').forEach(p => p.dataset.lang === 'py' ? highlight(p) : plain(p));
+
+/* ---------- Sobres: se abren con un botón ---------- */
+document.querySelectorAll('[data-seal]').forEach(box => {
+  const name = box.dataset.seal, tpl = document.getElementById('tpl-' + name);
+  const open = () => { box.innerHTML = tpl.innerHTML; try { sessionStorage.setItem('open-' + name, '1'); } catch {} };
+  box.innerHTML = '<div class="seal"><p><b>Sobre cerrado.</b> Se abre en clase.</p><div><button class="btn" type="button">Abrir</button></div></div>';
+  box.querySelector('button').addEventListener('click', open);
+  try { if (sessionStorage.getItem('open-' + name)) open(); } catch {}
+});
+</script>
+
+</body></html>

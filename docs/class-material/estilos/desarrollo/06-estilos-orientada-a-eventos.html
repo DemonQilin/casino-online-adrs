@@ -1,0 +1,999 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Estilos · Sesión 6</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cuaderno de obra. Cabecera con la agenda a escala de tiempo, pestañas fijas por momento de clase, una columna de lectura con tablas y planos que pueden ensancharse. */
+:root {
+  --bg: #eef3f2; --surface: #ffffff; --ink: #16252a; --muted: #536569; --rule: #d3dedd;
+  --accent: #0f766e; --accent-ink: #ffffff; --accent-soft: #d9eeea;
+  --slate: #4b5d6b; --slate-soft: #e3e9ee; --seal: #a14d0b; --seal-soft: #f7e9db;
+  --ext: #64748b; --ext-ink: #ffffff; --person: #0b4f4a; --db: #134e4a;
+  --code-bg: #1e1e1e; --code-fg: #d4d4d4;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --s-xs: 12px; --s-sm: 13.5px; --s-md: 15.5px; --s-lg: 19px; --s-xl: 26px; --s-xxl: clamp(28px, 4.2vw, 40px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1518; --surface: #142126; --ink: #e1ebec; --muted: #94a8ac; --rule: #263a3f;
+    --accent: #2dd4bf; --accent-ink: #062421; --accent-soft: #123430;
+    --slate: #a3b4c2; --slate-soft: #1d2b33; --seal: #f4a259; --seal-soft: #33241a;
+    --ext: #94a3b8; --ext-ink: #0d1518; --person: #5eead4; --db: #2dd4bf;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1518; --surface: #142126; --ink: #e1ebec; --muted: #94a8ac; --rule: #263a3f;
+  --accent: #2dd4bf; --accent-ink: #062421; --accent-soft: #123430;
+  --slate: #a3b4c2; --slate-soft: #1d2b33; --seal: #f4a259; --seal-soft: #33241a;
+  --ext: #94a3b8; --ext-ink: #0d1518; --person: #5eead4; --db: #2dd4bf;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+main section > *, .panel > *, .opened > *, header.top > *, .wrap > * { min-width: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: var(--s-md); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 980px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--f-display); font-stretch: 85%; text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: var(--s-xxl); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: var(--s-xl); font-weight: 750; }
+h3 { font-size: var(--s-lg); font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+.eyebrow { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+
+/* Cabecera */
+header.top { padding-block: 28px 18px; display: grid; gap: 14px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: var(--s-sm); color: var(--muted); }
+.agenda { display: flex; gap: 3px; margin-top: 4px; min-height: 46px; }
+.agenda a { flex: var(--min) 1 0; min-width: 0; text-decoration: none; color: var(--ink); background: var(--surface);
+  border-top: 3px solid var(--rule); padding: 6px 8px; font-size: var(--s-xs); line-height: 1.3; }
+.agenda a b { display: block; font-family: var(--f-mono); font-weight: 500; color: var(--muted); }
+.agenda a span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agenda a[aria-current="true"] { border-top-color: var(--accent); background: var(--accent-soft); }
+
+/* Pestañas */
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule);
+  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+nav.tabs a { flex: none; padding: 11px 14px 10px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: var(--s-sm);
+  border-bottom: 2px solid transparent; white-space: nowrap; }
+nav.tabs a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+nav.tabs a.sealed-tab { color: var(--seal); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main section { padding-block: 26px 60px; display: grid; gap: 22px; }
+.lead { font-size: var(--s-lg); line-height: 1.5; max-width: 60ch; }
+
+/* Bloques */
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; min-width: 0; }
+.callout { border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--accent-soft); border-radius: 0 8px 8px 0; display: grid; gap: 4px; }
+.callout.hold { border-left-color: var(--seal); background: var(--seal-soft); }
+.callout .k { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.two > * { min-width: 0; }
+
+/* Provocación */
+.claim { font-family: var(--f-display); font-stretch: 80%; font-weight: 800; font-size: clamp(30px, 6vw, 54px); line-height: 1.02; letter-spacing: -0.02em; max-width: 18ch; }
+.vote { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.vote button { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 10px; align-items: baseline; }
+.vote button .n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--accent); min-width: 2ch; text-align: right; }
+.vote .reset { font-size: var(--s-sm); font-weight: 500; color: var(--muted); border-style: dashed; }
+.bar { height: 8px; border-radius: 4px; background: var(--slate-soft); display: flex; overflow: hidden; }
+.bar i { display: block; height: 100%; }
+
+/* REST */
+.rest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; }
+@media (max-width: 720px) { .rest { grid-template-columns: 1fr; } }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.steps li button { width: 100%; text-align: left; font: inherit; font-size: var(--s-sm); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 7px 10px; color: var(--muted); cursor: pointer; display: grid; grid-template-columns: 26px 1fr; gap: 6px; }
+.steps li button .ix { font-family: var(--f-mono); color: var(--muted); }
+.steps li.on button { color: var(--ink); }
+.steps li.on button .ix { color: var(--accent); }
+.steps li.cur button { background: var(--accent-soft); border-color: var(--accent); }
+.style-name { font-family: var(--f-mono); font-size: var(--s-lg); color: var(--accent); }
+.tradeoff { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tradeoff div { border-top: 2px solid var(--accent); padding-top: 6px; font-size: var(--s-sm); }
+.tradeoff div.cost { border-top-color: var(--seal); }
+.tradeoff b { display: block; font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.stepper { display: flex; gap: 8px; }
+.btn { font: inherit; font-size: var(--s-sm); font-weight: 600; padding: 8px 14px; border-radius: 7px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* Ejes */
+.axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .axes { grid-template-columns: 1fr; } }
+.axis { border-top: 4px solid var(--accent); background: var(--surface); padding: 14px 16px; border-radius: 0 0 10px 10px; display: grid; gap: 8px; align-content: start; }
+.axis .q { font-size: var(--s-sm); color: var(--muted); }
+.axis ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--f-mono); font-size: var(--s-xs); padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--rule); }
+.chip.base { background: transparent; border-style: dashed; color: var(--muted); }
+
+/* Tablas */
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: var(--s-sm); }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+
+/* Hoja de arqueología */
+.sheet table { min-width: 720px; }
+.sheet td { padding: 6px; }
+.sheet input, .sheet select, .sheet textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; }
+.sheet textarea { resize: vertical; min-height: 54px; }
+.sheet tr.example td { background: var(--slate-soft); }
+.sheet .del { background: transparent; border: 0; color: var(--muted); cursor: pointer; font: inherit; font-size: 18px; padding: 4px 8px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toast { font-size: var(--s-sm); color: var(--accent); }
+
+/* Código */
+pre.code { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+  font-family: var(--f-mono); font-size: 13px; line-height: 1.6; }
+pre.code .k { color: #c586c0; } pre.code .kw { color: #569cd6; } pre.code .s { color: #ce9178; }
+pre.code .c { color: #6a9955; } pre.code .n { color: #b5cea8; } pre.code .f { color: #dcdcaa; }
+pre.code .t { color: #4ec9b0; } pre.code .d { color: #dcdcaa; } pre.code .hl { color: #f4a259; font-weight: 500; }
+pre.tree { margin: 0; font-family: var(--f-mono); font-size: 13px; line-height: 1.6; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; overflow-x: auto; color: var(--ink); }
+pre.tree .c { color: var(--muted); }
+
+/* Diagrama */
+.figure { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px; overflow-x: auto; }
+.figure svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.t-name { font: 600 15px var(--f-body); } .t-kind { font: 11px var(--f-mono); } .t-desc { font: 12px var(--f-body); }
+.t-rel { font: 12px var(--f-body); fill: var(--ink); } .t-tech { font: 11px var(--f-mono); fill: var(--muted); }
+
+/* Fichas */
+.style-tabs, .tool-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.style-tabs button, .tool-tabs button { font: inherit; font-size: var(--s-sm); padding: 7px 12px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.style-tabs button[aria-selected="true"], .tool-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.style-tabs button .lock { font-family: var(--f-mono); font-size: 11px; color: var(--seal); }
+.ficha { display: grid; gap: 14px; }
+.ficha dl { margin: 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.ficha dt, .ficha dd { margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+.ficha dt { font-family: var(--f-mono); font-size: var(--s-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 15px; }
+.ficha dd { display: grid; gap: 8px; min-width: 0; }
+.ficha dt:nth-last-of-type(1), .ficha dd:last-of-type { border-bottom: 0; }
+.ficha dd ul { margin: 0; padding-left: 18px; }
+@media (max-width: 640px) { .ficha dl { grid-template-columns: 1fr; } .ficha dt { border-bottom: 0; padding-bottom: 0; } }
+.locked dd { color: var(--muted); font-style: italic; }
+.tool-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 14px; font-size: var(--s-sm); }
+.tool-card b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 2px; }
+.tool-card .warn { color: var(--seal); }
+@media (max-width: 640px) { .tool-card { grid-template-columns: 1fr; gap: 2px; } .tool-card b { padding-top: 8px; } }
+
+/* Sellos */
+.seal { border: 1px dashed var(--seal); background: var(--seal-soft); border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px; }
+.seal form { display: flex; flex-wrap: wrap; gap: 8px; }
+.seal input { font: inherit; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); min-width: 0; flex: 1 1 200px; max-width: 280px; }
+.seal .err { color: var(--seal); font-size: var(--s-sm); }
+.seal .btn { background: var(--seal); border-color: var(--seal); color: var(--surface); }
+.opened { display: grid; gap: 18px; }
+
+@media (prefers-reduced-motion: no-preference) { .steps li button, nav.tabs a, .agenda a { transition: background .15s, border-color .15s, color .15s; } }
+
+/* Ejercicio REST */
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .how { grid-template-columns: 1fr; } }
+.how div { display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: var(--s-sm); align-items: start; }
+.how b { font-family: var(--f-mono); color: var(--accent); font-weight: 500; }
+.rule { display: grid; gap: 2px; }
+.rule b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+
+/* Pasos de una dinámica */
+ol.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: paso; }
+ol.flow li { counter-increment: paso; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; }
+ol.flow li::before { content: counter(paso); grid-row: span 2; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; color: var(--accent); }
+ol.flow li b { font-weight: 600; }
+ol.flow li span { color: var(--muted); font-size: var(--s-sm); }
+
+/* Retrato */
+.portrait { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 720px) { .portrait { grid-template-columns: 1fr; } }
+.portrait > * { display: grid; gap: 4px; border-top: 3px solid var(--accent); padding-top: 8px; min-width: 0; }
+.portrait b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.portrait.example { background: var(--slate-soft); border-radius: 8px; padding: 10px; }
+.portrait.example span { font-size: var(--s-sm); }
+.portrait textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; min-height: 64px; resize: vertical; }
+
+/* Pistas plegables */
+details.hints summary { cursor: pointer; font-size: var(--s-md); }
+details.hints[open] summary { margin-bottom: 4px; }
+.sheet table.compact { min-width: 640px; }
+</style>
+<style>
+.side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .side { grid-template-columns: 1fr; } }
+.side > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.side h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.side h3 .chip { font-weight: 400; }
+.seq-frame { width: 100%; height: 820px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); display: block; }
+.ws textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; min-height: 72px; resize: vertical; }
+.ws label { display: grid; gap: 4px; font-size: var(--s-sm); font-weight: 600; }
+pre.code.plain { color: var(--code-fg); }
+td.yes { color: var(--accent); font-weight: 600; }
+td.no { color: var(--seal); font-weight: 600; }
+.sim { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .sim { grid-template-columns: 1fr; } }
+.lane { border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); padding: 12px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.lane h4 { margin: 0; font-family: var(--f-display); font-size: var(--s-md); }
+.lane .sub { font-size: var(--s-xs); color: var(--muted); }
+.broker { border: 1px dashed var(--slate); border-radius: 8px; padding: 8px; min-height: 44px; }
+.broker b, .cons b { display: block; font-size: var(--s-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 4px; }
+.cons { border-left: 3px solid var(--accent); padding: 4px 0 4px 8px; }
+.msg { display: inline-block; font: 500 var(--s-xs) var(--f-mono); padding: 2px 6px; border-radius: 6px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--ink); margin: 2px 3px 2px 0; }
+.msg.dup { background: var(--seal-soft); border-color: var(--seal); }
+.msg.off { background: var(--slate-soft); border-color: var(--slate); }
+.sim-note { font-size: var(--s-sm); min-height: 1.5em; }
+.vocab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .vocab { grid-template-columns: 1fr; } }
+.vocab > div { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); padding: 10px 12px; min-width: 0; }
+.vocab b { font-family: var(--f-display); }
+.vocab .ej { display: block; font-size: var(--s-sm); color: var(--muted); margin-top: 2px; }
+.tbl td:first-child { white-space: nowrap; }
+.ej-card { display: grid; gap: 8px; }
+.ej-card h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Arquitectura de Software · Bloque 4 · Sesión 6</div>
+    <h1>Avisar en vez de preguntar</h1>
+    <div class="meta-row">
+      <span>2 horas</span><span>FleetCore v4 → v5</span><span>Orientada a eventos</span>
+    </div>
+    <div class="agenda" aria-label="Agenda de la sesión, a escala de tiempo">
+      <a href="#retomar" style="--min:5"><b>5</b><span>Retomar</span></a>
+      <a href="#sobre-5" style="--min:8"><b>8</b><span>Sobre 5</span></a>
+      <a href="#usos" style="--min:12"><b>12 min</b><span>Tres usos</span></a>
+      <a href="#v5" style="--min:22"><b>22 min</b><span>FleetCore v5</span></a>
+      <a href="#modelos" style="--min:25"><b>25 min</b><span>Modelos y herramientas</span></a>
+      <a href="#garantias" style="--min:22"><b>22 min</b><span>Garantías</span></a>
+      <a href="#coreografia" style="--min:12"><b>12 min</b><span>Coreografía</span></a>
+      <a href="#combinar" style="--min:8"><b>8</b><span>Combinar</span></a>
+      <a href="#ficha" style="--min:4"><b>4</b><span>Ficha</span></a>
+      <a href="#cierre" style="--min:2"><b>2</b><span>Cierre</span></a>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#retomar">Retomar</a>
+    <a href="#sobre-5" class="sealed-tab">Sobre 5</a>
+    <a href="#usos">Tres usos</a>
+    <a href="#v5">FleetCore v5</a>
+    <a href="#modelos">Modelos y herramientas</a>
+    <a href="#garantias">Garantías</a>
+    <a href="#coreografia">Coreografía</a>
+    <a href="#combinar">Combinar</a>
+    <a href="#ficha">Ficha</a>
+    <a href="#cierre">Cierre</a>
+    <a href="#ejercicios">Ejercicios</a>
+    <a href="#sobre-6" class="sealed-tab">Sobre 6</a>
+  </nav>
+
+  <main>
+    <!-- 1. RETOMAR -->
+    <section id="retomar" data-view>
+      <div class="eyebrow">Momento 1 · 5 min</div>
+      <h2>La columna que todavía no ha cambiado</h2>
+      <p class="lead">En cinco versiones cambiamos el código y el despliegue. La comunicación siempre fue la misma: alguien pregunta y espera la respuesta.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Versión</th><th>Código</th><th>Despliegue</th><th>Comunicación</th></tr></thead>
+        <tbody>
+          <tr><td>v0–v2</td><td>De la vista que hace todo a hexagonal</td><td>Una sola pieza</td><td>Pide y espera</td></tr>
+          <tr><td>v3</td><td>Un estilo por módulo</td><td>Tres servicios, una base con dueños</td><td>Pide y espera, por la red</td></tr>
+          <tr><td>v4</td><td>Un estilo por módulo; anticorrupción para NavSat</td><td>Tres servicios y un microservicio, detrás de un gateway</td><td>Pide y espera; NavSat empuja</td></tr>
+        </tbody>
+      </table></div>
+      <div class="two">
+        <div class="panel">
+          <h3>Pregunta 1 de la sesión 5</h3>
+          <p>Si Posiciones quisiera avisar algo, tendría que llamar a cada interesado. ¿Qué pasa cuando aparecen cinco interesados más?</p>
+        </div>
+        <div class="panel">
+          <h3>Pregunta 2 de la sesión 5</h3>
+          <p>Una réplica de Posiciones se cae con 500 posiciones en el buffer de memoria. ¿Qué pasa con ellas?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SOBRE 5 -->
+    <section id="sobre-5" data-view hidden>
+      <div class="eyebrow">Momento 2 · 8 min</div>
+      <h2>Sobre 5: nuevos interesados en las posiciones</h2>
+      <div data-seal="sobre5"></div>
+      <div class="callout">
+        <span class="k">Lo que hay que notar</span>
+        <p>Las dos fallas tienen la misma causa: Posiciones depende de que otros estén vivos y respondan a tiempo. Para el interesado lento, depende de Despacho. Para las posiciones perdidas, depende de su propia memoria. Las preguntas del sobre quedan como ejercicio.</p>
+      </div>
+    </section>
+
+    <!-- 3. TRES USOS -->
+    <section id="usos" data-view hidden>
+      <div class="eyebrow">Momento 3 · 12 min</div>
+      <h2>Tres formas de usar eventos</h2>
+      <p class="lead">Un evento dice "esto ya pasó", en pasado y sin pedirle nada a nadie. "Orientada a eventos" se usa para cosas muy distintas. Martin Fowler (2017) las separa así:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Uso</th><th>Qué viaja en el evento</th><th>Qué se gana</th><th>Qué cuesta</th><th>En FleetCore</th></tr></thead>
+        <tbody>
+          <tr><td><b>Notificación</b></td><td>Solo el hecho y un id</td><td>El productor no conoce a nadie; el evento es pequeño</td><td>El consumidor vuelve a preguntar por el detalle: la dependencia síncrona regresa</td><td><code>EntregaCerrada {id: 881}</code> y Liquidación pide el detalle a Despacho</td></tr>
+          <tr><td><b>Transferencia de estado</b></td><td>Los datos que el consumidor necesita</td><td>El consumidor guarda su copia y no depende de que el productor esté arriba</td><td>Eventos más grandes; datos duplicados que pueden ir atrasados</td><td><code>PosicionRecibida</code> con coordenadas y velocidad; Liquidación con copia local de las entregas cerradas</td></tr>
+          <tr><td><b>Event sourcing</b></td><td>Cada cambio, para siempre</td><td>Historia completa: el estado se reconstruye a cualquier fecha</td><td>Los eventos no se pueden corregir, solo compensar; hacen falta proyecciones para consultar</td><td>Candidato: Liquidación (abajo)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="side">
+        <div>
+          <h3>Event sourcing en Liquidación <span class="chip base">solo como idea</span></h3>
+<pre class="code" data-lang="py"># La liquidación no se guarda: se guarda lo que le pasó
+eventos = [
+    LiquidacionCalculada(liq=55, neto=Decimal("1840000")),
+    AjusteAplicado(liq=55, monto=Decimal("-60000"), motivo="daño"),
+    LiquidacionAprobada(liq=55, auditor="aud-07"),
+]
+
+def estado(eventos):                       # el saldo es una consecuencia
+    liq = Liquidacion.vacia()
+    for e in eventos:
+        liq = liq.aplicar(e)               # ← reconstruye, no consulta
+    return liq</pre>
+          <p style="font-size:var(--s-sm)">Encaja porque auditoría ya pide "qué pasó, quién y cuándo" en cada operación. No se adopta en v5: Liquidación funciona y el costo (proyecciones y versionado eterno de eventos) no lo pide ninguna presión actual.</p>
+        </div>
+        <div>
+          <h3>CQRS <span class="chip base">separar escribir de leer</span></h3>
+          <p>Command Query Responsibility Segregation: un modelo para cambiar el estado y otro, u otros, para consultarlo, alimentados por eventos. Suele acompañar a event sourcing, pero no lo exige.</p>
+          <p>En FleetCore, el tablero de "entregas por conductor esta semana" podría ser una tabla de lectura que se actualiza con cada <code>EntregaCerrada</code>, sin tocar el modelo de Despacho.</p>
+          <div class="callout hold">
+            <span class="k">¿Los eventos desacoplan?</span>
+            <p>Quitan dos acoplamientos: el productor no sabe quién escucha, y los dos no tienen que estar vivos a la vez. Dejan otros dos: todos dependen del <b>esquema del evento</b> y de su <b>significado</b>. Y agregan uno nuevo: el tiempo. Los consumidores ven el cambio un poco después.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. V5 -->
+    <section id="v5" data-view hidden>
+      <div class="eyebrow">Momento 4 · 22 min</div>
+      <h2>FleetCore v5: Posiciones publica, los demás escuchan</h2>
+      <p class="lead">Posiciones ya no llama a nadie. Publica cada posición en un tópico de Kafka y responde a NavSat cuando el broker confirmó que la guardó. Cada interesado es un grupo de consumidores que lee a su ritmo. Despacho publica <code>EntregaCerrada</code> y Liquidación guarda su propia copia.</p>
+      <iframe class="seq-frame" style="height:860px" src="flujo-v5.html" title="Flujo de eventos de FleetCore v5" loading="lazy"></iframe>
+      <p class="muted" style="font-size:var(--s-sm)">Si el diagrama no carga aquí, <a href="flujo-v5.html" target="_blank" rel="noopener">ábranlo en otra pestaña</a>.</p>
+
+      <div class="tbl"><table>
+        <thead><tr><th>Situación</th><th>v4</th><th>v5</th></tr></thead>
+        <tbody>
+          <tr><td>Una réplica de Posiciones se cae</td><td>Se pierde lo que estaba en el buffer de memoria</td><td>NavSat solo recibe 202 después de que el broker guardó la posición en varias réplicas</td></tr>
+          <tr><td>Aparece un interesado nuevo</td><td>Se cambia y se despliega Posiciones</td><td>Se crea un grupo de consumidores nuevo; Posiciones no se entera</td></tr>
+          <tr><td>Un interesado está lento o caído</td><td>Frena la recepción</td><td>Acumula atraso (<i>lag</i>) y se pone al día al volver; los demás no lo notan</td></tr>
+          <tr><td>Pico de 1.200 por segundo</td><td>Lo absorben las réplicas de Posiciones</td><td>Lo absorbe el broker; cada consumidor lee a la velocidad que puede</td></tr>
+          <tr><td>Liquidación el lunes a las 2 a. m.</td><td>Pide las entregas a Despacho por HTTP; si Despacho no está, reintenta</td><td>Ya tiene su copia, alimentada por <code>EntregaCerrada</code> durante la semana</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>El contrato: el evento</h3>
+      <div class="side">
+<pre class="code plain" data-lang="json">{ "tipo": "PosicionRecibida",
+  "version": 1,
+  "id": "4f1c9e0a-6b2d-4e1f-9a63-0c5e2b7d8a11",
+  "ocurrio_en": "2026-11-17T11:50:15Z",
+  "vehiculo_id": 17,
+  "lat": 6.244221,
+  "lng": -75.581234,
+  "velocidad_kmh": 40.0 }</pre>
+        <div class="panel">
+          <h3>Lo que lleva siempre</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li><b>Nombre en pasado</b>: describe algo que ya ocurrió.</li>
+            <li><b>Versión</b> del esquema, para poder cambiarlo sin romper a nadie.</li>
+            <li><b>Id único</b>, para que los consumidores descarten duplicados.</li>
+            <li><b>Cuándo ocurrió</b>, distinto de cuándo llegó.</li>
+            <li>El modelo de FleetCore, no el de NavSat: la capa anticorrupción ya tradujo.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>El código</h3>
+      <div class="side">
+<pre class="code" data-lang="py"># posiciones/salida/publicador.py  (confluent-kafka)
+productor = Producer({
+    "bootstrap.servers": KAFKA,
+    "acks": "all",                 # ← todas las réplicas confirman
+    "enable.idempotence": True,    # el reintento del productor no duplica
+})
+
+def recibir(request):
+    lote = [traductor.traducir(p) for p in leer_firmado(request)]
+    for p in filter(None, lote):
+        productor.produce("posiciones.v1",
+                          key=str(p.vehiculo_id),    # ← orden por vehículo
+                          value=PosicionRecibida.desde(p).json())
+    productor.flush(2)             # espera la confirmación del broker
+    return 202                     # recibido y guardado en el broker</pre>
+<pre class="code" data-lang="py"># alertas/consumidor.py
+consumidor = Consumer({
+    "bootstrap.servers": KAFKA,
+    "group.id": "alertas",         # un grupo = un interesado
+    "enable.auto.commit": False,
+})
+consumidor.subscribe(["posiciones.v1"])
+
+while True:
+    msg = consumidor.poll(1.0)
+    if msg is None:
+        continue
+    pos = PosicionRecibida.leer(msg.value())
+    if detector.desviado(pos):     # estado por vehículo
+        publicar(VehiculoDesviado(pos.vehiculo_id, pos.ocurrio_en))
+    consumidor.commit(msg)         # ← confirma después de procesar</pre>
+      </div>
+      <div class="two">
+        <div class="panel">
+          <h3>Las cifras</h3>
+          <p>34,6 millones de eventos al día de unos 150 bytes son cerca de 5,2 GB diarios. Con 7 días de retención, unos 36 GB. Para Kafka es poco. Con 12 particiones, Alertas puede repartir el trabajo hasta en 12 réplicas.</p>
+        </div>
+        <div class="panel">
+          <h3>Lo que no cambió</h3>
+          <p>El panel sigue preguntando a Despacho y Despacho sigue pidiendo las últimas posiciones por HTTP. Lo que necesita una respuesta ya no se volvió asíncrono.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MODELOS -->
+    <section id="modelos" data-view hidden>
+      <div class="eyebrow">Momento 5 · 25 min</div>
+      <h2>Modelos de mensajería y herramientas</h2>
+      <p class="lead">"Usar eventos" no dice cómo viajan. Antes de escoger una herramienta hay que escoger un modelo, y para eso hace falta el vocabulario.</p>
+
+      <h3>Vocabulario</h3>
+      <div class="vocab">
+        <div><b>Mensaje</b>: el sobre que viaja por el broker, con encabezados y cuerpo. Puede llevar un comando o un evento.<span class="ej">Lo que Kafka guarda en <code>posiciones.v1</code>.</span></div>
+        <div><b>Comando</b>: "haz esto". Tiene un destinatario y puede ser rechazado.<span class="ej"><code>GenerarPDFLiquidacion {liq: 55}</code></span></div>
+        <div><b>Evento</b>: "esto pasó". Cero o más interesados; nadie lo puede rechazar.<span class="ej"><code>EntregaCerrada {id: 881}</code></span></div>
+        <div><b>Productor y consumidor</b>: quien publica y quien lee. No se conocen entre sí.<span class="ej">Posiciones produce; Alertas consume.</span></div>
+        <div><b>Cola</b>: mensajes que espera procesar un solo consumidor, y se borran al confirmarse.<span class="ej">Los 120 PDF de la liquidación semanal.</span></div>
+        <div><b>Tópico</b>: un canal con nombre al que se publica. Según el broker, reparte copias o guarda un log.<span class="ej"><code>posiciones.v1</code>, <code>entregas.v1</code></span></div>
+        <div><b>Partición y clave</b>: un tópico se parte para leer en paralelo. Los mensajes con la misma clave van a la misma partición y conservan su orden.<span class="ej">Clave <code>vehiculo_id</code>: las posiciones del 17 llegan en orden.</span></div>
+        <div><b>Offset</b>: la posición de un mensaje dentro de una partición. El consumidor recuerda hasta dónde leyó.<span class="ej">Seguros va en el offset 1.204.330.</span></div>
+        <div><b>Grupo de consumidores</b>: réplicas de un mismo interesado que se reparten las particiones. Cada grupo recibe todo.<span class="ej">Grupos <code>alertas</code>, <code>analitica</code> y <code>seguros</code>.</span></div>
+        <div><b>Confirmación (ack)</b>: el aviso de que un mensaje se procesó. Sin ack, el broker lo vuelve a entregar.<span class="ej"><code>consumidor.commit(msg)</code></span></div>
+        <div><b>Retención</b>: cuánto tiempo guarda el broker los mensajes, se hayan leído o no.<span class="ej">7 días para <code>posiciones.v1</code>.</span></div>
+        <div><b>Cola de mensajes muertos (DLQ)</b>: donde terminan los mensajes que fallan una y otra vez, para revisarlos a mano.<span class="ej"><code>seguros.dlq</code></span></div>
+      </div>
+
+      <h3>Cinco modelos</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Modelo</th><th>Quién recibe cada mensaje</th><th>Quién recuerda lo leído</th><th>Cuándo se borra</th><th>¿Se puede releer?</th><th>Orden</th><th>Casos de uso</th><th>Limitación principal</th></tr></thead>
+        <tbody>
+          <tr><td><b>Cola punto a punto</b></td><td>Uno solo de los consumidores (compiten)</td><td>El broker</td><td>Al confirmarse</td><td>No</td><td>Aproximado; se pierde con varios consumidores</td><td>Trabajos en segundo plano, comandos: generar los PDF</td><td>Un solo interesado por mensaje</td></tr>
+          <tr><td><b>Publicar/suscribir</b></td><td>Cada suscripción recibe su copia</td><td>El broker, por suscripción</td><td>Cuando cada suscripción confirma</td><td>No (algunos permiten volver a una fecha)</td><td>Por suscripción, si el broker lo ofrece</td><td>Avisar un hecho a varios: <code>EntregaCerrada</code> a Notificaciones y Liquidación</td><td>Un suscriptor nuevo no ve lo anterior</td></tr>
+          <tr><td><b>Log distribuido</b></td><td>Cada grupo de consumidores, todo</td><td>El consumidor (su offset)</td><td>Al vencer la retención</td><td>Sí, desde cualquier offset</td><td>Estricto dentro de cada partición</td><td>Alto volumen, varios interesados, reprocesar: posiciones</td><td>Paralelismo limitado por el número de particiones; un mensaje que falla no se aparta solo</td></tr>
+          <tr><td><b>Enrutador de eventos</b></td><td>Los destinos cuyas reglas coinciden con el contenido</td><td>El servicio</td><td>Al entregarse</td><td>Limitado (archivo y repetición en algunos)</td><td>No garantizado</td><td>Integrar servicios de nube y sistemas externos por reglas</td><td>No es para volumen sostenido alto</td></tr>
+          <tr><td><b>Bus en proceso</b></td><td>Los manejadores registrados en la misma aplicación</td><td>Nadie</td><td>Al terminar la llamada</td><td>No</td><td>El de ejecución</td><td>Módulos de un monolito modular que se avisan</td><td>Si el proceso cae, el evento se pierde</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Los mismos mensajes, tres modelos</h3>
+      <p>Cada botón actúa sobre los tres carriles a la vez. Fíjense en qué recibe el consumidor nuevo y qué pasa al releer.</p>
+      <div class="toolbar" style="flex-wrap:wrap">
+        <button type="button" class="btn" id="sim-pub">Publicar un mensaje</button>
+        <button type="button" class="btn ghost" id="sim-join">Llega un consumidor nuevo</button>
+        <button type="button" class="btn ghost" id="sim-replay">Analítica relee desde el inicio</button>
+        <button type="button" class="btn ghost" id="sim-reset">Reiniciar</button>
+      </div>
+      <p class="sim-note" id="sim-note" role="status"></p>
+      <div class="sim" id="sim"></div>
+
+      <h3>Herramientas populares</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Herramienta</th><th>Modelo principal</th><th>Fuerte en</th><th>Casos de uso típicos</th><th>Limitaciones</th></tr></thead>
+        <tbody>
+          <tr><td><b>Apache Kafka</b></td><td>Log distribuido</td><td>Volumen alto, retención, relectura, orden por partición; ecosistema (Connect, Streams)</td><td>Telemetría, eventos de dominio entre equipos, CDC, analítica en flujo</td><td>Operar un clúster exige experiencia; sin enrutamiento por contenido; reintentos y DLQ se arman del lado del consumidor. Versiones recientes agregan grupos de tipo cola, todavía nuevos</td></tr>
+          <tr><td><b>Redpanda</b></td><td>Log, compatible con la API de Kafka</td><td>Un solo binario sin JVM: más simple de operar</td><td>Los de Kafka, con equipos pequeños</td><td>Comunidad más pequeña; algunas funciones bajo licencia comercial</td></tr>
+          <tr><td><b>RabbitMQ</b></td><td>Colas y exchanges (direct, topic, fanout); también Streams</td><td>Enrutamiento flexible, ack por mensaje, reintentos, DLQ, prioridades</td><td>Trabajos en segundo plano, comandos, pub/sub con reglas de enrutamiento</td><td>Las colas clásicas borran al confirmar: no hay relectura (salvo Streams); volumen sostenido muy alto cuesta más que en un log</td></tr>
+          <tr><td><b>NATS y JetStream</b></td><td>Pub/sub liviano; JetStream agrega persistencia y relectura</td><td>Latencia muy baja, despliegue simple, borde e IoT</td><td>Señales entre servicios, dispositivos, mensajería interna</td><td>El núcleo sin JetStream no guarda nada; ecosistema más pequeño</td></tr>
+          <tr><td><b>Redis Streams</b></td><td>Log dentro de Redis, con grupos de consumidores</td><td>Muchos equipos ya tienen Redis</td><td>Colas livianas, volúmenes moderados</td><td>Retención limitada por la memoria; durabilidad según la configuración de persistencia</td></tr>
+          <tr><td><b>Apache Pulsar</b></td><td>Log y colas en uno, almacenamiento separado</td><td>Multiusuario, replicación entre regiones</td><td>Plataformas grandes de muchos equipos</td><td>Más componentes que operar</td></tr>
+          <tr><td><b>Amazon SQS y SNS</b></td><td>Cola (SQS) y pub/sub (SNS), administrados</td><td>Cero operación; SNS hacia varias SQS para repartir</td><td>Trabajos y avisos dentro de AWS</td><td>SQS estándar puede duplicar y desordenar; FIFO ordena con menor capacidad; sin relectura</td></tr>
+          <tr><td><b>Azure Service Bus</b></td><td>Colas y tópicos con suscripciones</td><td>Sesiones para orden, DLQ, transacciones, filtros</td><td>Mensajería de negocio en Azure</td><td>Sin relectura después de confirmar</td></tr>
+          <tr><td><b>Event Hubs, Kinesis</b></td><td>Log administrado (Event Hubs acepta la API de Kafka)</td><td>Ingesta de telemetría sin operar Kafka</td><td>IoT, registros, analítica en flujo</td><td>Retención y capacidad atadas al plan contratado</td></tr>
+          <tr><td><b>Google Pub/Sub</b></td><td>Pub/sub administrado</td><td>Escala global; puede volver a una marca de tiempo</td><td>Avisos y canalizaciones de datos en GCP</td><td>Orden solo con claves de orden y por región</td></tr>
+          <tr><td><b>EventBridge, Event Grid</b></td><td>Enrutador de eventos</td><td>Reglas por contenido, integración con servicios de nube y SaaS</td><td>Automatización e integración</td><td>No es para volumen alto sostenido</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout">
+        <span class="k">Por qué FleetCore usa Kafka</span>
+        <p>Posiciones necesita volumen, varios interesados que leen a ritmos distintos, orden por vehículo y la posibilidad de releer si un consumidor tuvo un error. Eso es un log. Si FleetCore solo necesitara repartir la generación de los PDF, una cola de RabbitMQ o SQS sería más simple y suficiente.</p>
+      </div>
+    </section>
+
+    <!-- 6. GARANTÍAS -->
+    <section id="garantias" data-view hidden>
+      <div class="eyebrow">Momento 6 · 22 min</div>
+      <h2>Lo que hay que garantizar en el código</h2>
+      <p class="lead">El broker no resuelve solo la confiabilidad. Hay cinco problemas que se resuelven del lado de quien publica y de quien consume.</p>
+
+      <h3>1. Doble escritura: outbox</h3>
+      <div class="side">
+        <div>
+<pre class="code" data-lang="py"># Mal: dos sistemas, ninguna transacción común
+with transaction.atomic():
+    entrega.cerrar()
+    repo.guardar(entrega)
+productor.produce("entregas.v1", ...)   # ← si el proceso cae aquí, nadie se entera</pre>
+<pre class="code" data-lang="py"># Bien: el evento se guarda con el cambio
+with transaction.atomic():
+    entrega.cerrar()
+    repo.guardar(entrega)
+    Outbox.objects.create(               # ← misma transacción
+        id=uuid4(), topico="entregas.v1", clave=str(entrega.id),
+        cuerpo=EntregaCerrada.desde(entrega).json())
+# Un proceso aparte lee el outbox, publica y marca lo publicado.</pre>
+        </div>
+        <div class="panel">
+          <h3>Dos formas de sacar el outbox</h3>
+          <p><b>Relay propio:</b> un proceso consulta la tabla cada pocos segundos, publica y marca. Simple, pero hay que operarlo.</p>
+          <p><b>CDC (captura de cambios):</b> Debezium lee el registro de transacciones de PostgreSQL y publica cada fila nueva del outbox, sin consultar la tabla. Menos latencia y sin código propio, a cambio de operar Debezium y Kafka Connect.</p>
+          <p style="font-size:var(--s-sm)">Las dos publican <b>al menos una vez</b>: si fallan después de publicar y antes de marcar, publican de nuevo.</p>
+        </div>
+      </div>
+      <iframe class="seq-frame" src="secuencia-v5-outbox.html" title="Diagrama de secuencia: outbox y consumidor idempotente" loading="lazy"></iframe>
+      <p class="muted" style="font-size:var(--s-sm)">Si el diagrama no carga aquí, <a href="secuencia-v5-outbox.html" target="_blank" rel="noopener">ábranlo en otra pestaña</a>.</p>
+
+      <h3>2. Garantías de entrega</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Garantía</th><th>Cómo se logra</th><th>Riesgo</th><th>En FleetCore</th></tr></thead>
+        <tbody>
+          <tr><td><b>Como máximo una vez</b></td><td>Confirmar antes de procesar</td><td>Si el consumidor cae a mitad, el mensaje se pierde</td><td>Aceptable para métricas aproximadas; para nada más</td></tr>
+          <tr><td><b>Al menos una vez</b></td><td>Confirmar después de procesar</td><td>Si cae después de procesar y antes de confirmar, se procesa dos veces</td><td>El estándar: Alertas, Seguros, Liquidación</td></tr>
+          <tr><td><b>Exactamente una vez</b></td><td>Solo dentro de un mismo sistema (por ejemplo, transacciones de Kafka de tópico a tópico)</td><td>Se rompe en cuanto el efecto sale del broker: una base, un correo, otro servicio</td><td>En la práctica: al menos una vez más un consumidor idempotente</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>3. Consumidor idempotente</h3>
+      <div class="side">
+<pre class="code" data-lang="py"># liquidacion/consumidores/entregas.py
+def manejar(evento: EntregaCerrada):
+    with transaction.atomic():
+        if EventoProcesado.objects.filter(id=evento.id).exists():
+            return                                  # ← duplicado: ya se hizo
+        copia_entregas.registrar(evento)
+        EventoProcesado.objects.create(id=evento.id)   # misma transacción que el efecto</pre>
+        <div class="panel">
+          <h3>Otras formas de lograrlo</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li>Operaciones naturalmente idempotentes: "la entrega 881 está cerrada" en vez de "suma una entrega".</li>
+            <li>Llaves únicas en la base: el segundo <code>INSERT</code> falla y se ignora.</li>
+            <li>Guardar el último offset procesado junto con el efecto, en la misma transacción.</li>
+          </ul>
+          <p style="font-size:var(--s-sm)">Es la misma idea que la clave de idempotencia de la saga de la sesión 5, ahora del lado de quien recibe.</p>
+        </div>
+      </div>
+
+      <h3>4. Reintentos y mensajes muertos</h3>
+      <p>Un mensaje que no se puede leer (un campo con otro tipo, un vehículo que no existe) falla siempre. En un log, si el consumidor no lo aparta, bloquea su partición: nada detrás de él avanza. La regla de FleetCore: tres intentos con espera creciente y después al tópico <code>.dlq</code> del consumidor. La DLQ tiene un dueño que la revisa; una DLQ que nadie mira es una pérdida de datos con otro nombre.</p>
+
+      <h3>5. Evolución del esquema y orden</h3>
+      <div class="two">
+        <div class="panel">
+          <h3>Cambiar un evento sin romper a nadie</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li><b>Sí:</b> agregar campos opcionales. Los consumidores viejos los ignoran.</li>
+            <li><b>No:</b> renombrar, quitar o cambiar el tipo de un campo. Eso es una versión nueva, que convive con la anterior hasta que todos migren.</li>
+            <li>Un registro de esquemas (Confluent Schema Registry, Apicurio) rechaza al publicar un cambio incompatible, con Avro, Protobuf o JSON Schema.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Orden y trazas</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li>Solo hay orden dentro de una partición. La clave decide la partición: <code>vehiculo_id</code> para posiciones, <code>entrega_id</code> para entregas.</li>
+            <li>Si se cambia el número de particiones, las claves se reubican y el orden se rompe en la transición.</li>
+            <li>La traza de la sesión 5 sigue a través del broker si el productor pone <code>traceparent</code> en los encabezados del mensaje.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. COREOGRAFÍA -->
+    <section id="coreografia" data-view hidden>
+      <div class="eyebrow">Momento 7 · 12 min</div>
+      <h2>La saga de la sesión 5, coreografiada</h2>
+      <p class="lead">En la sesión 5 decidimos no separar Vehículos. Como ejercicio de comparación, supongamos que sí, y que la saga de asignar una entrega se hace con eventos y sin coordinador.</p>
+      <ol class="flow">
+        <li><b>Despacho</b><span>crea la asignación en PENDIENTE y publica <code>AsignacionSolicitada</code>.</span></li>
+        <li><b>Vehículos</b><span>escucha, reserva capacidad y publica <code>CapacidadReservada</code> (o <code>CapacidadRechazada</code>).</span></li>
+        <li><b>Ruteo</b><span>escucha <code>CapacidadReservada</code>, agrega la parada y publica <code>ParadaAgregada</code> (o <code>ParadaRechazada</code>).</span></li>
+        <li><b>Despacho</b><span>escucha <code>ParadaAgregada</code>, confirma y notifica al conductor: el pivote.</span></li>
+        <li><b>Si Ruteo rechaza</b><span>Vehículos escucha <code>ParadaRechazada</code> y libera la reserva; Despacho escucha lo mismo y marca RECHAZADA. Cada uno compensa lo suyo.</span></li>
+      </ol>
+      <div class="tbl"><table>
+        <thead><tr><th>Pregunta</th><th>Orquestada (sesión 5)</th><th>Coreografiada</th></tr></thead>
+        <tbody>
+          <tr><td>¿Dónde vive el flujo?</td><td>En un archivo del coordinador</td><td>Repartido en las suscripciones de cada servicio</td></tr>
+          <tr><td>¿Quién decide compensar?</td><td>El coordinador, en orden inverso</td><td>Cada servicio, al escuchar un evento de rechazo</td></tr>
+          <tr><td>Agregar un paso</td><td>Cambiar el coordinador</td><td>Un servicio nuevo que escucha y publica; pero hay que revisar quién reacciona a qué</td></tr>
+          <tr><td>Saber en qué va una asignación</td><td>Consultar el estado de la saga</td><td>Reconstruirlo con trazas o con una proyección de los eventos</td></tr>
+          <tr><td>Acoplamiento</td><td>El coordinador conoce a todos</td><td>Nadie conoce a nadie, pero todos conocen los eventos de los demás</td></tr>
+          <tr><td>Riesgo típico</td><td>Un coordinador que acumula lógica de negocio</td><td>Ciclos de eventos y flujos que nadie ve completos</td></tr>
+          <tr><td>Conviene cuando</td><td>Hay muchos pasos o compensaciones que auditar</td><td>Hay pocos pasos y los participantes ya publican esos eventos</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout">
+        <span class="k">La idea que debe quedar</span>
+        <p>La coreografía no elimina la saga: la reparte. Las tácticas de la sesión 5 (bloqueo semántico, idempotencia, compensación, pivote) siguen siendo necesarias, y ahora cada servicio las aplica por su cuenta.</p>
+      </div>
+    </section>
+
+    <!-- 8. COMBINAR -->
+    <section id="combinar" data-view hidden>
+      <div class="eyebrow">Momento 8 · 8 min</div>
+      <h2>Preguntar o avisar</h2>
+      <div class="callout">
+        <span class="k">La regla</span>
+        <p><b>Preguntar</b> cuando se necesita la respuesta para continuar. <b>Avisar</b> cuando algo ya pasó y a quien publica no le importa qué hacen los demás con eso.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Interacción en v5</th><th>Cómo</th><th>Por qué</th></tr></thead>
+        <tbody>
+          <tr><td>El despachador abre el mapa</td><td>Pregunta (HTTP)</td><td>Necesita la respuesta en pantalla ya</td></tr>
+          <tr><td>El conductor cierra una entrega</td><td>Pregunta, y después Despacho avisa</td><td>El conductor necesita saber que quedó cerrada; los demás se enteran por el evento</td></tr>
+          <tr><td>NavSat envía posiciones</td><td>Pregunta hasta el ack del broker; de ahí en adelante, aviso</td><td>NavSat necesita saber si la recibimos, no qué hacemos con ella</td></tr>
+          <tr><td>Alertas, Analítica y Seguros</td><td>Escuchan <code>posiciones.v1</code></td><td>Cada uno a su ritmo; Posiciones no los conoce</td></tr>
+          <tr><td>Liquidación y las entregas cerradas</td><td>Escucha <code>entregas.v1</code></td><td>Transferencia de estado: ya no depende de Despacho el lunes</td></tr>
+          <tr><td>Liquidación y nómina</td><td>Archivo CSV por SFTP, como siempre</td><td>El sistema de nómina es externo y así lo recibe</td></tr>
+        </tbody>
+      </table></div>
+      <div class="two">
+        <div class="panel">
+          <h3>Eventos sin microservicios</h3>
+          <p>Un monolito modular puede avisar entre módulos con eventos en proceso: <code>signals</code> de Django, <code>ApplicationEventPublisher</code> de Spring, notificaciones de MediatR o <code>@nestjs/event-emitter</code>. Desacopla los módulos sin broker. Si el proceso cae, el evento se pierde, salvo que se guarde como en el outbox. Spring Modulith lo hace con su registro de publicaciones.</p>
+        </div>
+        <div class="panel">
+          <h3>La consistencia eventual se ve</h3>
+          <p>Una entrega recién cerrada puede tardar unos segundos en aparecer en la liquidación. Hay que diseñarlo en la interfaz: mostrar "procesando", o que quien hizo el cambio lo vea de inmediato aunque los demás lo vean después.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FICHA -->
+    <section id="ficha" data-view hidden>
+      <div class="eyebrow">Momento 9 · 4 min · Referencia</div>
+      <h2>Ficha: orientada a eventos</h2>
+      <p class="muted">Pregunta que responde: comunicación. Se combina con cualquier organización del código y cualquier despliegue.</p>
+      <div class="ficha"><dl>
+        <dt>Componentes principales</dt>
+        <dd><ul>
+          <li>Productores que publican hechos sin conocer a los interesados.</li>
+          <li>Un broker que guarda y entrega: cola, pub/sub o log.</li>
+          <li>Consumidores que reaccionan, cada uno a su ritmo y con su propio estado.</li>
+          <li>Contratos de eventos versionados, idealmente en un registro de esquemas.</li>
+          <li>Mecanismos de confiabilidad: outbox o CDC, consumidores idempotentes, DLQ.</li>
+        </ul></dd>
+        <dt>Qué va en cada pieza</dt>
+        <dd><div class="tbl"><table>
+          <thead><tr><th>Pieza</th><th>Sí va</th><th>No va</th></tr></thead>
+          <tbody>
+            <tr><td>Evento</td><td>Un hecho en pasado, con id, versión y fecha</td><td>Órdenes al consumidor ("haz esto"); el modelo de un sistema externo</td></tr>
+            <tr><td>Productor</td><td>Publicar lo que pasó, en la misma transacción que el cambio (outbox)</td><td>Saber quién escucha o esperar su respuesta</td></tr>
+            <tr><td>Broker</td><td>Guardar, repartir, retener</td><td>Lógica de negocio o transformaciones de dominio</td></tr>
+            <tr><td>Consumidor</td><td>Su reacción, idempotente, con su propio estado</td><td>Suponer que cada mensaje llega una sola vez y en orden global</td></tr>
+          </tbody>
+        </table></div></dd>
+        <dt>Cómo se comunican</dt>
+        <dd><p>De forma asíncrona, a través del broker, con entrega al menos una vez y orden solo por clave. Conviven con llamadas síncronas donde se necesita una respuesta inmediata.</p></dd>
+        <dt>Cómo se ve en código</dt>
+        <dd><p>Lo que lo delata: el productor escribe en un outbox o en un tópico y no tiene clientes HTTP hacia los interesados; el consumidor confirma después de procesar y descarta duplicados.</p>
+<pre class="code" data-lang="py">Outbox.objects.create(topico="entregas.v1", cuerpo=evento.json())   # productor
+consumidor.commit(msg)                                              # consumidor, al final</pre></dd>
+        <dt>Estructura de carpetas</dt>
+        <dd><pre class="tree">fleetcore/
+├── contratos/
+│   └── eventos/             <span class="c"># esquemas versionados</span>
+│       ├── posicion_recibida.v1.json
+│       └── entrega_cerrada.v1.json
+├── servicios/
+│   ├── posiciones/salida/publicador.py
+│   ├── despacho/outbox/     <span class="c"># tabla y relay</span>
+│   ├── alertas/consumidor.py
+│   └── liquidacion/consumidores/
+└── plataforma/kafka/        <span class="c"># tópicos, particiones, retención</span></pre></dd>
+        <dt>Cuándo escogerlo</dt>
+        <dd><ul>
+          <li>Un hecho con varios interesados que el productor no debería conocer.</li>
+          <li>Picos que conviene absorber y procesar al ritmo de cada consumidor.</li>
+          <li>Partes que deben seguir funcionando aunque otras estén caídas.</li>
+          <li>Necesidad de reprocesar la historia (log con retención).</li>
+        </ul></dd>
+        <dt>Limitaciones</dt>
+        <dd><ul>
+          <li>Consistencia eventual, visible para el usuario.</li>
+          <li>Duplicados y desorden: todo consumidor debe tolerarlos.</li>
+          <li>Flujos difíciles de seguir sin trazas; coreografías que nadie ve completas.</li>
+          <li>El esquema del evento se vuelve un contrato público difícil de cambiar.</li>
+          <li>Un broker crítico que hay que operar, o pagar como servicio.</li>
+        </ul></dd>
+        <dt>Herramientas</dt>
+        <dd data-tools="eventos"></dd>
+      </dl></div>
+    </section>
+
+    <!-- 10. CIERRE -->
+    <section id="cierre" data-view hidden>
+      <div class="eyebrow">Momento 10 · 2 min</div>
+      <h2>Por fin cambió la tercera columna</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Versión</th><th>Código</th><th>Despliegue</th><th>Comunicación</th></tr></thead>
+        <tbody>
+          <tr><td>v4</td><td>Un estilo por módulo; anticorrupción para NavSat</td><td>Tres servicios y un microservicio, detrás de un gateway</td><td>Pide y espera; NavSat empuja</td></tr>
+          <tr><td>v5</td><td>Igual</td><td>Igual, más Alertas y Kafka</td><td><b>Avisa con eventos lo que ya pasó; pregunta y espera donde necesita la respuesta ya</b></td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout hold">
+        <span class="k">Para la próxima sesión</span>
+        <p>FleetCore tiene hoy gateway, mesh, observabilidad, Kafka y cinco servicios. Todo eso se justificó con cifras. ¿Qué pasa si las cifras cambian? El Sobre 6 se abre en la sesión 7. Los ejercicios de esta sesión están en la pestaña Ejercicios.</p>
+      </div>
+    </section>
+
+    <!-- 11. EJERCICIOS -->
+    <section id="ejercicios" data-view hidden>
+      <div class="eyebrow">Fuera de clase · Por equipo</div>
+      <h2>Ejercicios para pensar</h2>
+      <p class="lead">No tienen una sola respuesta correcta. Se evalúa que cada respuesta cite una cifra, una restricción o un mecanismo visto en clase. Lo que escriban se guarda en este navegador; copien todo al final y péguenlo en el canal del curso.</p>
+      <div id="ej-list" class="ws" style="display:grid;gap:14px"></div>
+      <div class="toolbar" style="justify-content:flex-end">
+        <button type="button" class="btn" id="ej-copy">Copiar respuestas</button>
+        <span class="toast" id="ej-toast" role="status"></span>
+      </div>
+    </section>
+
+    <!-- 12. SOBRE 6 -->
+    <section id="sobre-6" data-view hidden>
+      <div class="eyebrow">Se abre al inicio de la sesión 7</div>
+      <h2>Sobre 6</h2>
+      <div data-seal="sobre6"></div>
+    </section>
+  </main>
+</div>
+
+<template id="tpl-sobre5">
+  <div class="opened">
+    <p class="lead">Las posiciones se volvieron el dato más pedido de FleetCore. Tres áreas las quieren para cosas nuevas, y ninguna es parte de recibirlas.</p>
+    <div class="panel">
+      <h3>Lo que piden</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li><b>Despacho:</b> una alerta cuando un vehículo se sale más de 500 m de su ruta o se queda quieto más de 10 minutos.</li>
+        <li><b>Analítica:</b> todas las posiciones del día, para estimar mejor los tiempos de entrega.</li>
+        <li><b>Seguros:</b> un registro de cada vez que un vehículo pasa de 80 km/h.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Lo que pasó</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>El equipo de Posiciones agregó una llamada HTTP a Despacho por cada posición, para las alertas. En el siguiente pico de 1.200 por segundo, Despacho tardó en responder y la recepción se frenó.</li>
+        <li>Una réplica de Posiciones se reinició y se perdieron unos 40 segundos de posiciones que estaban en memoria.</li>
+      </ul>
+    </div>
+    <div class="callout hold">
+      <span class="k">Restricción nueva</span>
+      <p>Debe poderse agregar un interesado nuevo sin modificar ni desplegar Posiciones, y un interesado lento o caído no puede frenar la recepción ni hacer perder posiciones.</p>
+    </div>
+    <div class="panel">
+      <h3>Preguntas para el equipo</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>¿Quién debería conocer a quién: Posiciones a sus interesados, o al revés?</li>
+        <li>¿Dónde esperan las posiciones mientras un interesado está caído?</li>
+        <li>¿Qué cambia si Posiciones deja de preguntar "¿lo recibiste?" y solo avisa "pasó esto"?</li>
+      </ul>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-sobre6">
+  <div class="opened">
+    <p class="lead">La cadena de supermercados no renovó el contrato. FleetCore vuelve a 300 vehículos, y el equipo, que llegó a 14 personas, queda en 5.</p>
+    <div class="panel">
+      <h3>Las cifras de este mes</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>300 vehículos cada 5 segundos: 60 posiciones por segundo, con picos de 180.</li>
+        <li>La factura de infraestructura pasó de 1.200 a 6.800 dólares al mes: el clúster de Kubernetes con su mesh, Kafka administrado, la plataforma de observabilidad y TimescaleDB.</li>
+        <li>Los 5 que quedan reparten guardias nocturnas para ocho componentes. El mes pasado hubo dos incidentes: un certificado de mTLS vencido y un consumidor de Seguros con la DLQ llena que nadie revisaba.</li>
+      </ul>
+    </div>
+    <div class="callout hold">
+      <span class="k">Restricción nueva</span>
+      <p>Bajar el costo de operación a menos de la mitad, con un equipo de 5 que pueda operar todo, sin perder lo que funciona: las alertas, la auditoría de Liquidación y que un pico de NavSat no tumbe el panel.</p>
+    </div>
+    <div class="panel">
+      <h3>Preguntas para el equipo</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>¿Qué decisión de v4 y v5 sigue justificada con 60 posiciones por segundo? ¿Cuál no?</li>
+        <li>¿Qué se devolvería al monolito modular, y en qué orden?</li>
+        <li>¿Qué tendría que pasar para volver a separarlo después?</li>
+      </ul>
+    </div>
+  </div>
+</template>
+
+<script>
+/* ---------- Rutas por hash ---------- */
+const views = [...document.querySelectorAll('[data-view]')];
+const navLinks = [...document.querySelectorAll('nav.tabs a, .agenda a')];
+function show() {
+  const id = (location.hash || '#retomar').slice(1);
+  const target = views.find(v => v.id === id) || views[0];
+  views.forEach(v => { v.hidden = v !== target; });
+  navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + target.id ? 'true' : 'false'));
+  const t = document.querySelector('nav.tabs a[aria-current="true"]');
+  if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+window.addEventListener('hashchange', () => { show(); window.scrollTo(0, 0); });
+show();
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- Simulador: cola, pub/sub y log ---------- */
+let sim;
+function simReset() {
+  sim = {
+    n: 0, joined: false,
+    cola: { workers: ['Trabajador A', 'Trabajador B'], recv: { 'Trabajador A': [], 'Trabajador B': [] }, next: 0, borrados: 0 },
+    ps: { subs: ['Notificaciones', 'Liquidación'], recv: { 'Notificaciones': [], 'Liquidación': [] }, borrados: 0 },
+    log: { msgs: [], groups: { 'Alertas': [], 'Analítica': [] }, off: { 'Alertas': 0, 'Analítica': 0 } }
+  };
+  for (let i = 0; i < 3; i++) simPublish(true);
+  note('Se publicaron tres mensajes. Cada carril los entrega según su modelo.');
+}
+function simPublish(quiet) {
+  const id = 'ev-' + (++sim.n);
+  const c = sim.cola, w = c.workers[c.next % c.workers.length];
+  c.recv[w].push({ id }); c.next++; c.borrados++;
+  sim.ps.subs.forEach(s => sim.ps.recv[s].push({ id })); sim.ps.borrados++;
+  const L = sim.log; L.msgs.push(id);
+  Object.keys(L.groups).forEach(g => { L.groups[g].push({ id }); L.off[g] = L.msgs.length; });
+  if (!quiet) note(`Se publicó ${id}. En la cola lo recibe solo ${w}; en pub/sub, cada suscripción; en el log, cada grupo, y el mensaje se queda.`);
+  render();
+}
+function simJoin() {
+  if (sim.joined) { note('Seguros ya llegó. Publiquen más mensajes o relean.'); return; }
+  sim.joined = true;
+  sim.cola.workers.push('Trabajador C'); sim.cola.recv['Trabajador C'] = [];
+  sim.ps.subs.push('Seguros'); sim.ps.recv['Seguros'] = [];
+  const L = sim.log; L.groups['Seguros'] = L.msgs.map(id => ({ id })); L.off['Seguros'] = L.msgs.length;
+  note(`Llega un consumidor nuevo. En la cola se suma a repartir el trabajo que venga. En pub/sub, Seguros solo verá lo que se publique desde ahora. En el log, Seguros empieza en el offset 0 y lee los ${L.msgs.length} mensajes guardados.`);
+  render();
+}
+function simReplay() {
+  const L = sim.log;
+  L.msgs.forEach(id => L.groups['Analítica'].push({ id, dup: true }));
+  L.off['Analítica'] = L.msgs.length;
+  note(`Analítica vuelve al offset 0 y procesa otra vez ${L.msgs.length} mensajes (en naranja). En la cola y en pub/sub no hay nada que releer: los mensajes se borraron al confirmarse.`);
+  render();
+}
+function note(t) { document.getElementById('sim-note').textContent = t; }
+const chip = m => `<span class="msg${m.dup ? ' dup' : ''}">${esc(m.id)}</span>`;
+function cons(name, list, extra = '') { return `<div class="cons"><b>${esc(name)}${extra}</b>${list.length ? list.map(chip).join('') : '<span class="muted" style="font-size:var(--s-xs)">nada todavía</span>'}</div>`; }
+function render() {
+  const c = sim.cola, p = sim.ps, L = sim.log;
+  document.getElementById('sim').innerHTML = `
+    <div class="lane"><h4>Cola punto a punto</h4><div class="sub">RabbitMQ, SQS</div>
+      <div class="broker"><b>En el broker</b><span class="muted" style="font-size:var(--s-xs)">Vacía: ${c.borrados} mensajes ya se borraron al confirmarse</span></div>
+      ${c.workers.map(w => cons(w, c.recv[w])).join('')}</div>
+    <div class="lane"><h4>Publicar/suscribir</h4><div class="sub">exchange fanout, SNS, Service Bus</div>
+      <div class="broker"><b>En el broker</b><span class="muted" style="font-size:var(--s-xs)">Cada suscripción guarda su copia hasta confirmarla; ya se confirmaron todas</span></div>
+      ${p.subs.map(s => cons(s, p.recv[s])).join('')}</div>
+    <div class="lane"><h4>Log distribuido</h4><div class="sub">Kafka, Redpanda, Event Hubs</div>
+      <div class="broker"><b>En el broker (retenidos)</b>${L.msgs.map((id, i) => `<span class="msg off">${i}·${esc(id)}</span>`).join('')}</div>
+      ${Object.keys(L.groups).map(g => cons('Grupo ' + g, L.groups[g], ` · offset ${L.off[g]}`)).join('')}</div>`;
+}
+document.getElementById('sim-pub').addEventListener('click', () => simPublish(false));
+document.getElementById('sim-join').addEventListener('click', simJoin);
+document.getElementById('sim-replay').addEventListener('click', simReplay);
+document.getElementById('sim-reset').addEventListener('click', () => { simReset(); render(); });
+simReset(); render();
+
+/* ---------- Herramientas por framework ---------- */
+const TOOLS = {
+  eventos: {
+    py: { label: 'Python', fw: 'Django · FastAPI', rows: [
+      ['Clientes de broker', '<code>confluent-kafka</code> o <code>aiokafka</code> para Kafka; <code>pika</code> o <code>aio-pika</code> para RabbitMQ. FastStream ofrece una capa común sobre Kafka, RabbitMQ, NATS y Redis.'],
+      ['Colas de trabajo', 'Celery o Dramatiq sobre RabbitMQ o Redis, para comandos en segundo plano.'],
+      ['En proceso', '<code>signals</code> de Django.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">Un <code>post_save</code> se dispara antes del commit: si publica a Kafka desde ahí y la transacción se revierte, el evento describe algo que no pasó.</span> Se usa <code>transaction.on_commit</code> o un outbox.']
+    ] },
+    java: { label: 'Java', fw: 'Spring Boot', rows: [
+      ['Clientes de broker', 'Spring for Apache Kafka (<code>KafkaTemplate</code>, <code>@KafkaListener</code>) y Spring AMQP para RabbitMQ; Spring Cloud Stream abstrae ambos.'],
+      ['Confiabilidad', 'Reintentos y DLT (<i>dead letter topic</i>) con <code>DefaultErrorHandler</code>; Debezium para CDC.'],
+      ['En proceso', '<code>ApplicationEventPublisher</code> y <code>@TransactionalEventListener</code>; Spring Modulith guarda las publicaciones pendientes, como un outbox.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">Enviar con <code>KafkaTemplate</code> dentro de un método <code>@Transactional</code> de JPA no hace atómicas las dos cosas: es la doble escritura.</span>']
+    ] },
+    cs: { label: 'C#', fw: 'ASP.NET Core', rows: [
+      ['Clientes de broker', '<code>Confluent.Kafka</code>; MassTransit o NServiceBus sobre RabbitMQ, Azure Service Bus o Amazon SQS.'],
+      ['Confiabilidad', 'MassTransit trae outbox transaccional con Entity Framework, reintentos y colas de error.'],
+      ['En proceso', 'Notificaciones de MediatR; eventos de dominio despachados al guardar el <code>DbContext</code>.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">Una notificación de MediatR se ejecuta en la misma solicitud y no se guarda: si el proceso cae, se pierde.</span>']
+    ] },
+    ts: { label: 'TypeScript', fw: 'NestJS', rows: [
+      ['Clientes de broker', 'Transportes de microservicios de Nest (Kafka, RabbitMQ, NATS, Redis); <code>@confluentinc/kafka-javascript</code> o KafkaJS; <code>amqplib</code>.'],
+      ['Confiabilidad', 'Reintentos y DLQ se configuran en el broker o en el manejador; el outbox se implementa con la base (por ejemplo con TypeORM o Prisma).'],
+      ['En proceso', '<code>@nestjs/event-emitter</code>.'],
+      ['Dónde deja escapar el estilo', '<span class="warn"><code>@nestjs/event-emitter</code> vive en memoria: útil entre módulos, pero no sobrevive a un reinicio ni llega a otra réplica.</span>']
+    ] }
+  }
+};
+const toolSel = { eventos: 'py' };
+function renderTools(kind) {
+  const el = document.querySelector(`[data-tools="${kind}"]`), t = TOOLS[kind][toolSel[kind]];
+  el.innerHTML = `<div class="tool-tabs" role="tablist">${Object.entries(TOOLS[kind]).map(([k, v]) => `<button type="button" role="tab" aria-selected="${k === toolSel[kind]}" data-tool="${k}">${v.label}</button>`).join('')}</div>
+    <p class="mono" style="font-size:var(--s-sm);color:var(--accent)">${t.fw}</p>
+    <div class="tool-card">${t.rows.map(([a, b]) => `<b>${a}</b><div>${b}</div>`).join('')}</div>`;
+}
+renderTools('eventos');
+document.querySelector('[data-tools="eventos"]').addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) { toolSel.eventos = b.dataset.tool; renderTools('eventos'); } });
+
+/* ---------- Ejercicios ---------- */
+const EJ = [
+  ['Quién conoce a quién', 'Sobre 5', 'Respondan las tres preguntas del Sobre 5 con lo que vieron en clase. Para cada una, digan qué cambió entre v4 y v5 y qué mecanismo lo garantiza (un ack, un offset, un grupo de consumidores).'],
+  ['Clasificar seis necesidades', 'Modelos', 'Para cada necesidad de FleetCore, escojan cola, pub/sub, log, enrutador o bus en proceso, y justifiquen con una columna de la tabla de modelos: (1) generar los 120 PDF de la liquidación semanal; (2) avisar al cliente por correo cuando su entrega se cierra; (3) recalcular un mes de tiempos de entrega con un algoritmo nuevo; (4) que el módulo de Vehículos se entere, dentro del mismo monolito, de que se cerró una entrega; (5) enviar a un sistema externo de facturación solo las entregas de clientes corporativos; (6) las alertas de desvío de ruta.'],
+  ['El duplicado', 'Garantías', 'Liquidación recibe dos veces el mismo <code>EntregaCerrada</code> y el conductor cobra doble. ¿Qué falló, en cuál de los cinco problemas de la pestaña Garantías? ¿Qué guardarían, dónde y en qué transacción para que no vuelva a pasar?'],
+  ['Cambiar un evento', 'Garantías', 'Despacho quiere renombrar el campo <code>conductor</code> a <code>conductor_id</code> en <code>EntregaCerrada</code>, y tres equipos consumen ese evento. Escriban el plan, paso a paso, para hacerlo sin que ningún consumidor falle.'],
+  ['¿Coreografía o no?', 'Coreografía', 'Si Vehículos se hubiera separado, ¿la saga de asignar debería ser orquestada o coreografiada? Elijan una y defiéndanla con dos filas de la tabla comparativa. ¿Qué haría cambiar su decisión?'],
+  ['Su proyecto', 'Combinar', '¿Qué hecho de su sistema tiene interesados que el productor no debería conocer? Si lo hay: ¿cola, pub/sub o log, y por qué? ¿Qué interacciones siguen siendo preguntas? Si no lo hay, expliquen por qué. Terminen con la frase de "Comunicación" para el retrato de su sistema.']
+];
+let ej = store.get('b4s6-ej', {});
+document.getElementById('ej-list').innerHTML = EJ.map(([t, tag, q], i) => `<div class="panel ej-card"><h3>${i + 1}. ${t} <span class="chip base">${tag}</span></h3><p style="margin:0">${q}</p><label for="ej-${i}">Respuesta del equipo</label><textarea id="ej-${i}" data-i="${i}">${esc(ej[i] || '')}</textarea></div>`).join('');
+document.getElementById('ej-list').addEventListener('input', e => { const i = e.target.dataset.i; if (i !== undefined) { ej[i] = e.target.value; store.set('b4s6-ej', ej); } });
+document.getElementById('ej-copy').addEventListener('click', async () => {
+  const plain = s => s.replace(/<[^>]+>/g, '');
+  const out = EJ.map(([t], i) => `## ${i + 1}. ${t}\n${(ej[i] || '').trim() || '(sin responder)'}`).join('\n\n');
+  const toast = document.getElementById('ej-toast');
+  try { await navigator.clipboard.writeText(plain(out)); toast.textContent = 'Copiado'; }
+  catch { const ta = document.createElement('textarea'); ta.value = plain(out); document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast.textContent = 'Copiado'; } catch { toast.textContent = 'Seleccionen y copien manualmente'; } ta.remove(); }
+  setTimeout(() => toast.textContent = '', 2500);
+});
+
+/* ---------- Resaltado de código (estilo VS Code Dark+) ---------- */
+const KW = 'def class return if elif else for in while import from as with try except raise None True False and or not lambda pass async await self continue is';
+function highlight(pre) {
+  const kws = new Set(KW.split(' '));
+  const re = /(#[^\n]*)|(f?"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(@[\w.]+)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)(?=\s*\()|([A-Za-z_]\w*)/g;
+  const src = pre.textContent; let out = '', last = 0, m;
+  const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  while ((m = re.exec(src))) {
+    out += e(src.slice(last, m.index)); last = re.lastIndex;
+    const [, c, s, d, n, f, w] = m;
+    if (c) out += `<span class="${c.includes('←') ? 'hl' : 'c'}">${e(c)}</span>`;
+    else if (s) out += `<span class="s">${e(s)}</span>`;
+    else if (d) out += `<span class="d">${e(d)}</span>`;
+    else if (n) out += `<span class="n">${e(n)}</span>`;
+    else if (f) out += kws.has(f) ? `<span class="k">${e(f)}</span>` : /^[A-Z]/.test(f) ? `<span class="t">${e(f)}</span>` : `<span class="f">${e(f)}</span>`;
+    else if (w) out += kws.has(w) ? `<span class="${/^(return|if|elif|else|for|while|try|except|raise|import|from|await|with|continue)$/.test(w) ? 'k' : 'kw'}">${e(w)}</span>` : /^[A-Z][a-z]/.test(w) ? `<span class="t">${e(w)}</span>` : e(w);
+  }
+  pre.innerHTML = out + e(src.slice(last));
+}
+function plain(pre) {
+  const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  pre.innerHTML = pre.textContent.split('\n').map(l => {
+    const i = l.search(/(^|\s)#\s/);
+    return i < 0 ? e(l) : e(l.slice(0, i)) + `<span class="c">${e(l.slice(i))}</span>`;
+  }).join('\n');
+}
+document.querySelectorAll('pre.code').forEach(p => p.dataset.lang === 'py' ? highlight(p) : plain(p));
+
+/* ---------- Sobres: se abren con un botón ---------- */
+document.querySelectorAll('[data-seal]').forEach(box => {
+  const name = box.dataset.seal, tpl = document.getElementById('tpl-' + name);
+  const open = () => { box.innerHTML = tpl.innerHTML; try { sessionStorage.setItem('open-' + name, '1'); } catch {} };
+  box.innerHTML = '<div class="seal"><p><b>Sobre cerrado.</b> Se abre en clase.</p><div><button class="btn" type="button">Abrir</button></div></div>';
+  box.querySelector('button').addEventListener('click', open);
+  try { if (sessionStorage.getItem('open-' + name)) open(); } catch {}
+});
+</script>
+
+</body></html>

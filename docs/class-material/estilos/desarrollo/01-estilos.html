@@ -1,0 +1,822 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Estilos · Sesión 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cuaderno de obra. Cabecera con la agenda a escala de tiempo, pestañas fijas por momento de clase, una columna de lectura con tablas y planos que pueden ensancharse. */
+:root {
+  --bg: #eef3f2; --surface: #ffffff; --ink: #16252a; --muted: #536569; --rule: #d3dedd;
+  --accent: #0f766e; --accent-ink: #ffffff; --accent-soft: #d9eeea;
+  --slate: #4b5d6b; --slate-soft: #e3e9ee; --seal: #a14d0b; --seal-soft: #f7e9db;
+  --ext: #64748b; --ext-ink: #ffffff; --person: #0b4f4a; --db: #134e4a;
+  --code-bg: #1e1e1e; --code-fg: #d4d4d4;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --s-xs: 12px; --s-sm: 13.5px; --s-md: 15.5px; --s-lg: 19px; --s-xl: 26px; --s-xxl: clamp(28px, 4.2vw, 40px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1518; --surface: #142126; --ink: #e1ebec; --muted: #94a8ac; --rule: #263a3f;
+    --accent: #2dd4bf; --accent-ink: #062421; --accent-soft: #123430;
+    --slate: #a3b4c2; --slate-soft: #1d2b33; --seal: #f4a259; --seal-soft: #33241a;
+    --ext: #94a3b8; --ext-ink: #0d1518; --person: #5eead4; --db: #2dd4bf;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1518; --surface: #142126; --ink: #e1ebec; --muted: #94a8ac; --rule: #263a3f;
+  --accent: #2dd4bf; --accent-ink: #062421; --accent-soft: #123430;
+  --slate: #a3b4c2; --slate-soft: #1d2b33; --seal: #f4a259; --seal-soft: #33241a;
+  --ext: #94a3b8; --ext-ink: #0d1518; --person: #5eead4; --db: #2dd4bf;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+main section > *, .panel > *, .opened > *, header.top > *, .wrap > * { min-width: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: var(--s-md); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 980px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--f-display); font-stretch: 85%; text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: var(--s-xxl); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: var(--s-xl); font-weight: 750; }
+h3 { font-size: var(--s-lg); font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+.eyebrow { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+
+/* Cabecera */
+header.top { padding-block: 28px 18px; display: grid; gap: 14px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: var(--s-sm); color: var(--muted); }
+.agenda { display: flex; gap: 3px; margin-top: 4px; min-height: 46px; }
+.agenda a { flex: var(--min) 1 0; min-width: 0; text-decoration: none; color: var(--ink); background: var(--surface);
+  border-top: 3px solid var(--rule); padding: 6px 8px; font-size: var(--s-xs); line-height: 1.3; }
+.agenda a b { display: block; font-family: var(--f-mono); font-weight: 500; color: var(--muted); }
+.agenda a span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agenda a[aria-current="true"] { border-top-color: var(--accent); background: var(--accent-soft); }
+
+/* Pestañas */
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule);
+  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+nav.tabs a { flex: none; padding: 11px 14px 10px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: var(--s-sm);
+  border-bottom: 2px solid transparent; white-space: nowrap; }
+nav.tabs a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+nav.tabs a.sealed-tab { color: var(--seal); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main section { padding-block: 26px 60px; display: grid; gap: 22px; }
+.lead { font-size: var(--s-lg); line-height: 1.5; max-width: 60ch; }
+
+/* Bloques */
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; min-width: 0; }
+.callout { border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--accent-soft); border-radius: 0 8px 8px 0; display: grid; gap: 4px; }
+.callout.hold { border-left-color: var(--seal); background: var(--seal-soft); }
+.callout .k { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.two > * { min-width: 0; }
+
+/* Provocación */
+.claim { font-family: var(--f-display); font-stretch: 80%; font-weight: 800; font-size: clamp(30px, 6vw, 54px); line-height: 1.02; letter-spacing: -0.02em; max-width: 18ch; }
+.vote { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.vote button { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 10px; align-items: baseline; }
+.vote button .n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--accent); min-width: 2ch; text-align: right; }
+.vote .reset { font-size: var(--s-sm); font-weight: 500; color: var(--muted); border-style: dashed; }
+.bar { height: 8px; border-radius: 4px; background: var(--slate-soft); display: flex; overflow: hidden; }
+.bar i { display: block; height: 100%; }
+
+/* REST */
+.rest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; }
+@media (max-width: 720px) { .rest { grid-template-columns: 1fr; } }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.steps li button { width: 100%; text-align: left; font: inherit; font-size: var(--s-sm); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 7px 10px; color: var(--muted); cursor: pointer; display: grid; grid-template-columns: 26px 1fr; gap: 6px; }
+.steps li button .ix { font-family: var(--f-mono); color: var(--muted); }
+.steps li.on button { color: var(--ink); }
+.steps li.on button .ix { color: var(--accent); }
+.steps li.cur button { background: var(--accent-soft); border-color: var(--accent); }
+.style-name { font-family: var(--f-mono); font-size: var(--s-lg); color: var(--accent); }
+.tradeoff { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tradeoff div { border-top: 2px solid var(--accent); padding-top: 6px; font-size: var(--s-sm); }
+.tradeoff div.cost { border-top-color: var(--seal); }
+.tradeoff b { display: block; font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.stepper { display: flex; gap: 8px; }
+.btn { font: inherit; font-size: var(--s-sm); font-weight: 600; padding: 8px 14px; border-radius: 7px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* Ejes */
+.axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .axes { grid-template-columns: 1fr; } }
+.axis { border-top: 4px solid var(--accent); background: var(--surface); padding: 14px 16px; border-radius: 0 0 10px 10px; display: grid; gap: 8px; align-content: start; }
+.axis .q { font-size: var(--s-sm); color: var(--muted); }
+.axis ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--f-mono); font-size: var(--s-xs); padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--rule); }
+.chip.base { background: transparent; border-style: dashed; color: var(--muted); }
+
+/* Tablas */
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: var(--s-sm); }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+
+/* Hoja de arqueología */
+.sheet table { min-width: 720px; }
+.sheet td { padding: 6px; }
+.sheet input, .sheet select, .sheet textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; }
+.sheet textarea { resize: vertical; min-height: 54px; }
+.sheet tr.example td { background: var(--slate-soft); }
+.sheet .del { background: transparent; border: 0; color: var(--muted); cursor: pointer; font: inherit; font-size: 18px; padding: 4px 8px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toast { font-size: var(--s-sm); color: var(--accent); }
+
+/* Código */
+pre.code { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+  font-family: var(--f-mono); font-size: 13px; line-height: 1.6; }
+pre.code .k { color: #c586c0; } pre.code .kw { color: #569cd6; } pre.code .s { color: #ce9178; }
+pre.code .c { color: #6a9955; } pre.code .n { color: #b5cea8; } pre.code .f { color: #dcdcaa; }
+pre.code .t { color: #4ec9b0; } pre.code .d { color: #dcdcaa; } pre.code .hl { color: #f4a259; font-weight: 500; }
+pre.tree { margin: 0; font-family: var(--f-mono); font-size: 13px; line-height: 1.6; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; overflow-x: auto; color: var(--ink); }
+pre.tree .c { color: var(--muted); }
+
+/* Diagrama */
+.figure { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px; overflow-x: auto; }
+.figure svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.t-name { font: 600 15px var(--f-body); } .t-kind { font: 11px var(--f-mono); } .t-desc { font: 12px var(--f-body); }
+.t-rel { font: 12px var(--f-body); fill: var(--ink); } .t-tech { font: 11px var(--f-mono); fill: var(--muted); }
+
+/* Fichas */
+.style-tabs, .tool-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.style-tabs button, .tool-tabs button { font: inherit; font-size: var(--s-sm); padding: 7px 12px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.style-tabs button[aria-selected="true"], .tool-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.style-tabs button .lock { font-family: var(--f-mono); font-size: 11px; color: var(--seal); }
+.ficha { display: grid; gap: 14px; }
+.ficha dl { margin: 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.ficha dt, .ficha dd { margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+.ficha dt { font-family: var(--f-mono); font-size: var(--s-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 15px; }
+.ficha dd { display: grid; gap: 8px; min-width: 0; }
+.ficha dt:nth-last-of-type(1), .ficha dd:last-of-type { border-bottom: 0; }
+.ficha dd ul { margin: 0; padding-left: 18px; }
+@media (max-width: 640px) { .ficha dl { grid-template-columns: 1fr; } .ficha dt { border-bottom: 0; padding-bottom: 0; } }
+.locked dd { color: var(--muted); font-style: italic; }
+.tool-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 14px; font-size: var(--s-sm); }
+.tool-card b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 2px; }
+.tool-card .warn { color: var(--seal); }
+@media (max-width: 640px) { .tool-card { grid-template-columns: 1fr; gap: 2px; } .tool-card b { padding-top: 8px; } }
+
+/* Sellos */
+.seal { border: 1px dashed var(--seal); background: var(--seal-soft); border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px; }
+.seal form { display: flex; flex-wrap: wrap; gap: 8px; }
+.seal input { font: inherit; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); min-width: 0; flex: 1 1 200px; max-width: 280px; }
+.seal .err { color: var(--seal); font-size: var(--s-sm); }
+.seal .btn { background: var(--seal); border-color: var(--seal); color: var(--surface); }
+.opened { display: grid; gap: 18px; }
+
+@media (prefers-reduced-motion: no-preference) { .steps li button, nav.tabs a, .agenda a { transition: background .15s, border-color .15s, color .15s; } }
+
+/* Ejercicio REST */
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .how { grid-template-columns: 1fr; } }
+.how div { display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: var(--s-sm); align-items: start; }
+.how b { font-family: var(--f-mono); color: var(--accent); font-weight: 500; }
+.rule { display: grid; gap: 2px; }
+.rule b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+
+/* Pasos de una dinámica */
+ol.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: paso; }
+ol.flow li { counter-increment: paso; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; }
+ol.flow li::before { content: counter(paso); grid-row: span 2; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; color: var(--accent); }
+ol.flow li b { font-weight: 600; }
+ol.flow li span { color: var(--muted); font-size: var(--s-sm); }
+
+/* Retrato */
+.portrait { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 720px) { .portrait { grid-template-columns: 1fr; } }
+.portrait > * { display: grid; gap: 4px; border-top: 3px solid var(--accent); padding-top: 8px; min-width: 0; }
+.portrait b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.portrait.example { background: var(--slate-soft); border-radius: 8px; padding: 10px; }
+.portrait.example span { font-size: var(--s-sm); }
+.portrait textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; min-height: 64px; resize: vertical; }
+
+/* Pistas plegables */
+details.hints summary { cursor: pointer; font-size: var(--s-md); }
+details.hints[open] summary { margin-bottom: 4px; }
+.sheet table.compact { min-width: 640px; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Arquitectura de Software · Bloque 4 · Sesión 1</div>
+    <h1>Estilos arquitectónicos: lo que ya venían haciendo</h1>
+    <div class="meta-row">
+      <span>2 horas</span><span>Dominio: FleetCore</span>
+    </div>
+    <div class="agenda" aria-label="Agenda de la sesión, a escala de tiempo">
+      <a href="#provocacion" style="--min:15"><b>15 min</b><span>Provocación</span></a>
+      <a href="#restricciones" style="--min:20"><b>20 min</b><span>¿Qué es un estilo?</span></a>
+      <a href="#arqueologia" style="--min:40"><b>40 min</b><span>Arqueología: retrato del sistema</span></a>
+      <a href="#socializacion" style="--min:30"><b>30 min</b><span>Comparar retratos</span></a>
+      <a href="#fleetcore" style="--min:15"><b>15 min</b><span>FleetCore v0</span></a>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#provocacion">Provocación</a>
+    <a href="#restricciones">¿Qué es un estilo?</a>
+    <a href="#arqueologia">Arqueología</a>
+    <a href="#socializacion">Comparar retratos</a>
+    <a href="#fleetcore">FleetCore v0</a>
+    <a href="#fichas">Fichas de estilo</a>
+    <a href="#sobre-1" class="sealed-tab">Sobre 1</a>
+  </nav>
+
+  <main>
+    <!-- 1. PROVOCACIÓN -->
+    <section id="provocacion" data-view>
+      <div class="eyebrow">Momento 1 · 15 min</div>
+      <p class="claim">Hasta ahora no han diseñado con ningún estilo arquitectónico.</p>
+      <p class="lead">¿Verdadero o falso? Voten en equipo y defiendan su respuesta con algo concreto de su proyecto: una decisión, un archivo, una carpeta.</p>
+      <div class="panel">
+        <div class="vote" id="vote">
+          <button type="button" data-v="v">Verdadero <span class="n">0</span></button>
+          <button type="button" data-v="f">Falso <span class="n">0</span></button>
+          <button type="button" data-v="d">Depende <span class="n">0</span></button>
+          <button type="button" class="reset" id="vote-reset">Reiniciar</button>
+        </div>
+        <div class="bar" id="vote-bar" aria-hidden="true"></div>
+        <p class="muted" style="font-size:var(--s-sm)">El conteo vive solo en este navegador. Úsenlo en la pantalla del profesor.</p>
+      </div>
+      <div class="callout hold">
+        <span class="k">Todavía no se resuelve</span>
+        <p>No nombren estilos todavía. La pregunta vuelve al final de la socialización, con evidencia de sus propias decisiones.</p>
+      </div>
+    </section>
+
+    <!-- 2. RESTRICCIONES -->
+    <section id="restricciones" data-view hidden>
+      <div class="eyebrow">Momento 2 · 20 min</div>
+      <h2>¿Qué es un estilo? Un ejemplo que ya conocen</h2>
+      <p class="lead">Todos han construido una "API REST", y casi siempre eso significa "JSON sobre HTTP". Pero Roy Fielding, quien acuñó el término en el año 2000, no lo definió como una tecnología: REST es el nombre que le dio a un conjunto de reglas aplicadas juntas.</p>
+      <div class="callout">
+        <span class="k">Para qué es este ejercicio</span>
+        <p>No vamos a estudiar REST. Lo usamos porque ya lo conocen y sirve para ver cómo nace un estilo: se parte de un sistema sin reglas, se agrega una regla a la vez y, cuando están todas, el conjunto recibe un nombre.</p>
+      </div>
+      <div class="panel">
+        <div class="how">
+          <div><b>1</b><span>Cada paso agrega una regla al sistema.</span></div>
+          <div><b>2</b><span>La regla prohíbe u obliga algo concreto.</span></div>
+          <div><b>3</b><span>A cambio, el sistema gana una cualidad y pierde otra.</span></div>
+        </div>
+        <div class="rest">
+          <ol class="steps" id="rest-steps"></ol>
+          <div class="panel" style="background:var(--bg)">
+            <div class="eyebrow" id="rest-k">Paso 0</div>
+            <div class="style-name" id="rest-name"></div>
+            <div class="rule"><b id="rest-verb">Regla</b><p id="rest-what"></p></div>
+            <div class="tradeoff">
+              <div><b>Gana</b><span id="rest-gain"></span></div>
+              <div class="cost"><b>Pierde</b><span id="rest-cost"></span></div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="btn ghost" id="rest-prev">Quitar regla</button>
+              <button type="button" class="btn" id="rest-next">Agregar regla</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="two">
+        <div class="panel">
+          <h3>Pruébenlo con su API</h3>
+          <p>Si su servidor guarda la sesión del usuario en memoria entre una petición y otra, rompe la regla 2. Usa JSON y HTTP, pero según la definición de Fielding no es REST.</p>
+        </div>
+        <div class="panel">
+          <h3>La idea que nos llevamos</h3>
+          <p>Un estilo es un conjunto de reglas que prohíben u obligan cosas en un sistema. Capas, hexagonal o microservicios funcionan igual: son nombres para conjuntos de reglas. En este bloque vamos a descubrir qué reglas ya cumplen sus sistemas.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="k">Puente con los bloques anteriores</span>
+        <p>Un atributo de calidad pidió una táctica. La táctica impuso una regla. Varias reglas juntas tienen nombre de estilo.</p>
+      </div>
+
+      <h2>Tres preguntas que responde todo sistema</h2>
+      <p>Los seis estilos del bloque no son niveles de una escalera: responden a tres preguntas distintas. Por eso un sistema tiene una respuesta para cada una y los estilos se combinan.</p>
+      <div class="axes">
+        <div class="axis">
+          <div class="eyebrow">Pregunta 1</div><h3>Organización del código</h3>
+          <p class="q">Dentro de la aplicación, ¿cómo se reparte el código y qué parte puede usar a cuál?</p>
+          <ul><li class="chip">Capas</li><li class="chip">Hexagonal</li><li class="chip">Limpia</li></ul>
+        </div>
+        <div class="axis">
+          <div class="eyebrow">Pregunta 2</div><h3>Despliegue</h3>
+          <p class="q">¿El sistema se instala y se ejecuta como una sola pieza o como varias piezas independientes?</p>
+          <ul><li class="chip base">Monolito</li><li class="chip">Basada en servicios</li><li class="chip">Microservicios</li></ul>
+        </div>
+        <div class="axis">
+          <div class="eyebrow">Pregunta 3</div><h3>Comunicación</h3>
+          <p class="q">Cuando una parte necesita que otra haga algo, ¿le pide y espera la respuesta, o avisa que algo pasó y sigue con lo suyo?</p>
+          <ul><li class="chip base">Pide y espera</li><li class="chip">Avisa y sigue: orientada a eventos</li></ul>
+          <p class="q">Es la diferencia entre una llamada telefónica y un mensaje en un grupo. En la llamada, quien llama espera la respuesta. En el grupo, quien escribe sigue con lo suyo y cada uno reacciona cuando puede.</p>
+        </div>
+      </div>
+      <p class="muted">Ejemplo de combinación: una tienda en línea puede instalarse como una sola pieza, organizar su código en capas y, aun así, avisar con un evento cada vez que se confirma un pedido para que facturación y despachos reaccionen por su cuenta.</p>
+    </section>
+
+    <!-- 3. ARQUEOLOGÍA -->
+    <section id="arqueologia" data-view hidden>
+      <div class="eyebrow">Momento 3 · 40 min · Por equipo</div>
+      <h2>Arqueología: el retrato de su sistema</h2>
+      <p class="lead">Van a deducir el estilo de su propio proyecto a partir de las decisiones que ya tomaron. El resultado es un retrato de tres frases, una por cada pregunta. Ese retrato les va a servir de punto de partida para la entrega del bloque.</p>
+
+      <ol class="flow">
+        <li><b>Reúnan sus decisiones</b><span>Entre 4 y 6: ADR del Bloque 2, tácticas del Bloque 3 y al menos una que les haya impuesto el framework (Django, Spring, NestJS, ASP.NET Core).</span></li>
+        <li><b>Conviertan cada decisión en una regla</b><span>Completen la frase: <i>"Desde que decidimos ___, en nuestro sistema ___ ya no puede / siempre debe ___."</i></span></li>
+        <li><b>Ubiquen la regla en una pregunta</b><span>¿Habla de cómo se organiza el código, de cómo se despliega o de cómo se comunican las partes?</span></li>
+        <li><b>Escriban el retrato</b><span>Miren juntas las reglas de cada pregunta y respondan las tres en una frase cada una.</span></li>
+      </ol>
+
+      <div class="panel">
+        <h3>Ejemplo completo con FleetCore</h3>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Origen</th><th>Decisión</th><th>Regla: "desde entonces…"</th><th>Pregunta</th></tr></thead>
+            <tbody>
+              <tr><td>Framework</td><td>Construir sobre Django y su ORM</td><td>…cada entidad del negocio debe heredar de <code>models.Model</code>: no existe sin la base de datos</td><td>Código</td></tr>
+              <tr><td>ADR</td><td>Un solo servidor con una sola base de datos</td><td>…cualquier cambio, por pequeño que sea, obliga a desplegar todo el sistema</td><td>Despliegue</td></tr>
+              <tr><td>Táctica</td><td>Timeout de 5 s al consultar TrackPoint</td><td>…marcar una entrega siempre debe esperar la respuesta del GPS, o fallar</td><td>Comunicación</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="portrait example">
+          <div><b>Código</b><span>Organizado como lo dicta Django; la lógica de negocio vive mezclada con las vistas y el ORM.</span></div>
+          <div><b>Despliegue</b><span>Una sola pieza con una sola base de datos.</span></div>
+          <div><b>Comunicación</b><span>Cada parte pide y espera la respuesta.</span></div>
+        </div>
+      </div>
+
+      <div class="callout hold">
+        <span class="k">El error más común</span>
+        <p>Escribir una tecnología en lugar de una regla. "Usamos Redis" no dice nada del estilo. "Desde entonces, solo el módulo de pedidos puede escribir en Redis" sí.</p>
+      </div>
+
+      <div class="panel sheet">
+        <div class="toolbar" style="justify-content:space-between">
+          <h3>Hoja del equipo</h3>
+          <div class="toolbar">
+            <button type="button" class="btn ghost" id="row-add">Agregar decisión</button>
+            <button type="button" class="btn" id="row-copy">Copiar hoja y retrato</button>
+            <span class="toast" id="copy-toast" role="status"></span>
+          </div>
+        </div>
+        <div class="tbl">
+          <table>
+            <thead><tr><th style="width:16%">Origen</th><th style="width:26%">Decisión</th><th style="width:38%">Regla: "desde entonces…"</th><th style="width:16%">Pregunta</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <h3>Retrato del sistema</h3>
+        <div class="portrait">
+          <label><b>Código</b><textarea id="p-codigo" placeholder="Por dentro, nuestro código…"></textarea></label>
+          <label><b>Despliegue</b><textarea id="p-despliegue" placeholder="Nuestro sistema se despliega como…"></textarea></label>
+          <label><b>Comunicación</b><textarea id="p-comunicacion" placeholder="Cuando una parte necesita a otra…"></textarea></label>
+        </div>
+        <p class="muted" style="font-size:var(--s-sm)">Lo que escriben se guarda solo en este navegador. Al terminar, copien la hoja y péguenla en el canal del curso.</p>
+      </div>
+
+      <details class="panel hints">
+        <summary><b>¿No saben por dónde empezar?</b> Busquen esto en su código</summary>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Si encuentran esto…</th><th>La regla es…</th><th>Pregunta</th></tr></thead>
+            <tbody>
+              <tr><td>Todo el sistema se instala de una sola vez</td><td>Todo cambia y escala junto</td><td>Despliegue</td></tr>
+              <tr><td>Cada parte tiene su propia base de datos</td><td>Ninguna parte lee directamente los datos de otra</td><td>Despliegue</td></tr>
+              <tr><td>Reintentos o timeouts hacia otra parte del sistema</td><td>Hay una red de por medio que puede fallar</td><td>Despliegue</td></tr>
+              <tr><td>La lógica de negocio importa el ORM o un cliente HTTP</td><td>El negocio no funciona sin la base de datos o sin el proveedor</td><td>Código</td></tr>
+              <tr><td>Controlador → servicio → repositorio, siempre en ese orden</td><td>Cada parte solo puede llamar a la siguiente</td><td>Código</td></tr>
+              <tr><td>Una interfaz propia delante de un proveedor externo</td><td>El negocio define cómo quiere hablar y el proveedor se adapta</td><td>Código</td></tr>
+              <tr><td>Una cola entre quien produce y quien procesa</td><td>Quien produce no espera ni sabe quién procesa</td><td>Comunicación</td></tr>
+              <tr><td>Llamadas HTTP que esperan la respuesta para continuar</td><td>Si el otro no responde, quien llama se detiene</td><td>Comunicación</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- 4. SOCIALIZACIÓN -->
+    <section id="socializacion" data-view hidden>
+      <div class="eyebrow">Momento 4 · 30 min · Todo el grupo</div>
+      <h2>Comparar los retratos</h2>
+      <p class="lead">El objetivo es poner los retratos de todos los equipos uno al lado del otro, encontrar qué se repite y volver a la afirmación inicial con evidencia.</p>
+      <ol class="flow">
+        <li><b>Ronda de retratos · 20 min</b><span>Cada equipo tiene 2 minutos: lee sus tres frases y la regla que más le sorprendió encontrar. El profesor anota el retrato en la matriz.</span></li>
+        <li><b>Una pregunta por equipo</b><span>El equipo que sigue en la lista le hace una pregunta al que acaba de presentar, con las preguntas de abajo. Las buenas refutaciones suman al bono individual.</span></li>
+        <li><b>Cierre · 10 min</b><span>Miren la matriz completa: ¿qué respuesta se repite en cada columna? Luego vuelvan a votar la afirmación inicial y comparen con el primer conteo.</span></li>
+      </ol>
+      <div class="two">
+        <div class="panel">
+          <h3>Preguntas para refutar</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li>¿Eso es una regla o una tecnología?</li>
+            <li>¿Esas partes se instalan por separado o solo están en carpetas distintas?</li>
+            <li>Si cambian la base de datos, ¿cuántos archivos tienen que tocar?</li>
+            <li>¿Esa regla la decidieron ustedes o la trajo el framework?</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Cierre</h3>
+          <p>Con la matriz llena, vuelvan a votar la afirmación inicial.</p>
+          <button type="button" class="btn ghost" id="go-vote" style="justify-self:start">Ir a la votación</button>
+        </div>
+      </div>
+      <div class="panel sheet">
+        <div class="toolbar" style="justify-content:space-between">
+          <h3>Matriz de retratos</h3>
+          <div class="toolbar">
+            <button type="button" class="btn ghost" id="mx-add">Agregar equipo</button>
+            <button type="button" class="btn ghost" id="mx-clear">Vaciar</button>
+          </div>
+        </div>
+        <div class="tbl">
+          <table>
+            <thead><tr><th style="width:16%">Equipo</th><th>Código</th><th>Despliegue</th><th>Comunicación</th><th></th></tr></thead>
+            <tbody id="mx"></tbody>
+          </table>
+        </div>
+        <p class="muted" style="font-size:var(--s-sm)">Para la pantalla del profesor. Se guarda solo en este navegador.</p>
+      </div>
+      <div class="callout">
+        <span class="k">La idea que debe quedar</span>
+        <p>Cada vez que respondieron a un atributo de calidad, aceptaron una regla. Su sistema ya tiene un estilo; en este bloque le vamos a poner nombre y a decidir si conviene cambiarlo.</p>
+      </div>
+    </section>
+
+    <!-- 5. FLEETCORE v0 -->
+    <section id="fleetcore" data-view hidden>
+      <div class="eyebrow">Momento 5 · 15 min · Caso del bloque</div>
+      <h2>FleetCore v0: un monolito que funciona</h2>
+      <p class="lead">FleetCore gestiona la flota de una empresa de mensajería: rutas, vehículos, entregas y avisos a clientes. Hoy un despachador lo usa desde el navegador. Esta aplicación va a cambiar seis veces durante el bloque, y cada cambio lo va a provocar una necesidad nueva.</p>
+      <div class="figure">
+        <svg viewBox="0 0 980 540" role="img" aria-label="Diagrama C4 de contenedores de FleetCore v0">
+          <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+          <rect x="320" y="24" width="636" height="250" rx="10" fill="none" stroke="var(--slate)" stroke-width="1.5" stroke-dasharray="7 5"/>
+          <text x="336" y="262" class="t-name" fill="var(--ink)">FleetCore</text>
+          <text x="420" y="262" class="t-kind" fill="var(--muted)">[Sistema de software]</text>
+          <circle cx="140" cy="80" r="26" fill="var(--person)"/>
+          <rect x="40" y="104" width="200" height="120" rx="22" fill="var(--person)"/>
+          <text x="140" y="140" text-anchor="middle" class="t-name" fill="var(--accent-ink)">Despachador</text>
+          <text x="140" y="158" text-anchor="middle" class="t-kind" fill="var(--accent-ink)">[Persona]</text>
+          <text x="140" y="182" text-anchor="middle" class="t-desc" fill="var(--accent-ink)">Asigna rutas y vehículos</text>
+          <text x="140" y="198" text-anchor="middle" class="t-desc" fill="var(--accent-ink)">y sigue las entregas</text>
+          <rect x="350" y="64" width="270" height="150" rx="8" fill="var(--accent)"/>
+          <text x="485" y="104" text-anchor="middle" class="t-name" fill="var(--accent-ink)">Aplicación FleetCore</text>
+          <text x="485" y="122" text-anchor="middle" class="t-kind" fill="var(--accent-ink)">[Contenedor: Python / Django]</text>
+          <text x="485" y="150" text-anchor="middle" class="t-desc" fill="var(--accent-ink)">Rutas, vehículos, entregas y avisos</text>
+          <text x="485" y="166" text-anchor="middle" class="t-desc" fill="var(--accent-ink)">en un solo proceso; sirve las páginas</text>
+          <text x="485" y="182" text-anchor="middle" class="t-desc" fill="var(--accent-ink)">HTML del panel</text>
+          <path d="M720,86 a105,16 0 0,1 210,0 v116 a105,16 0 0,1 -210,0 z" fill="var(--db)"/>
+          <ellipse cx="825" cy="86" rx="105" ry="16" fill="none" stroke="var(--accent-ink)" stroke-opacity=".45"/>
+          <text x="825" y="132" text-anchor="middle" class="t-name" fill="var(--accent-ink)">Base de datos</text>
+          <text x="825" y="150" text-anchor="middle" class="t-kind" fill="var(--accent-ink)">[Contenedor: PostgreSQL]</text>
+          <text x="825" y="176" text-anchor="middle" class="t-desc" fill="var(--accent-ink)">Todas las tablas del sistema</text>
+          <text x="825" y="192" text-anchor="middle" class="t-desc" fill="var(--accent-ink)">en un único esquema</text>
+          <rect x="300" y="380" width="230" height="120" rx="8" fill="var(--ext)"/>
+          <text x="415" y="418" text-anchor="middle" class="t-name" fill="var(--ext-ink)">TrackPoint</text>
+          <text x="415" y="436" text-anchor="middle" class="t-kind" fill="var(--ext-ink)">[Sistema externo]</text>
+          <text x="415" y="462" text-anchor="middle" class="t-desc" fill="var(--ext-ink)">Proveedor de posiciones GPS</text>
+          <text x="415" y="478" text-anchor="middle" class="t-desc" fill="var(--ext-ink)">de los vehículos</text>
+          <rect x="600" y="380" width="230" height="120" rx="8" fill="var(--ext)"/>
+          <text x="715" y="418" text-anchor="middle" class="t-name" fill="var(--ext-ink)">Servidor de correo</text>
+          <text x="715" y="436" text-anchor="middle" class="t-kind" fill="var(--ext-ink)">[Sistema externo]</text>
+          <text x="715" y="462" text-anchor="middle" class="t-desc" fill="var(--ext-ink)">Envía avisos de entrega</text>
+          <text x="715" y="478" text-anchor="middle" class="t-desc" fill="var(--ext-ink)">a los clientes</text>
+          <line x1="240" y1="152" x2="346" y2="152" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arr)"/>
+          <text x="293" y="138" text-anchor="middle" class="t-rel">Usa</text>
+          <text x="293" y="172" text-anchor="middle" class="t-tech">[HTTPS]</text>
+          <line x1="620" y1="140" x2="716" y2="140" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arr)"/>
+          <text x="668" y="126" text-anchor="middle" class="t-rel">Lee y escribe</text>
+          <text x="668" y="160" text-anchor="middle" class="t-tech">[SQL / ORM]</text>
+          <line x1="430" y1="214" x2="430" y2="376" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arr)"/>
+          <text x="420" y="318" text-anchor="end" class="t-rel">Consulta posiciones</text>
+          <text x="420" y="334" text-anchor="end" class="t-tech">[REST]</text>
+          <path d="M595,214 V300 H715 V376" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+          <text x="725" y="318" class="t-rel">Envía avisos</text>
+          <text x="725" y="334" class="t-tech">[SMTP]</text>
+        </svg>
+      </div>
+      <div class="two">
+        <div class="panel">
+          <h3>El código donde vive la restricción</h3>
+          <p style="font-size:var(--s-sm)">Marcar una entrega como entregada. Es la operación más importante del sistema.</p>
+        </div>
+        <div class="panel">
+          <h3>Lo que hay hoy</h3>
+          <ul style="margin:0;padding-left:18px;font-size:var(--s-sm)">
+            <li>Un despliegue, un proceso, una base de datos.</li>
+            <li>40 vehículos y unas 300 entregas al día (cifras del caso).</li>
+            <li>Un equipo de 4 personas.</li>
+          </ul>
+        </div>
+      </div>
+<pre class="code" data-lang="py"># entregas/views.py
+def marcar_entregada(request, entrega_id):
+    entrega = Entrega.objects.select_related("vehiculo").get(pk=entrega_id)   # persistencia
+    if entrega.estado == "ENTREGADA":                                        # regla de negocio
+        return HttpResponseBadRequest("La entrega ya fue cerrada")
+    pos = requests.get(f"{TRACKPOINT_URL}/vehicles/{entrega.vehiculo.placa}/position",
+                       timeout=5).json()                                     # proveedor externo
+    entrega.estado = "ENTREGADA"
+    entrega.lat, entrega.lon = pos["lat"], pos["lon"]
+    entrega.save()                                                           # persistencia
+    send_mail("Tu pedido llegó", f"Entregado en {entrega.direccion}",
+              "avisos@fleetcore.co", [entrega.cliente_email])                # notificación
+    return redirect("panel:entregas")                                        # presentación</pre>
+      <div class="two">
+<pre class="tree">fleetcore/
+├── manage.py
+├── fleetcore/          <span class="c"># settings.py, urls.py</span>
+├── rutas/              <span class="c"># models, views, templates</span>
+├── vehiculos/
+├── entregas/
+│   ├── models.py       <span class="c"># Entrega(models.Model)</span>
+│   ├── views.py        <span class="c"># marcar_entregada</span>
+│   └── templates/
+└── avisos/</pre>
+        <div class="panel">
+          <h3>Pregunta para cerrar</h3>
+          <p>¿FleetCore v0 tiene estilo? Respondan las tres preguntas: organización del código, despliegue y comunicación. ¿Qué regla lo delata?</p>
+          <p class="muted" style="font-size:var(--s-sm)">La próxima sesión se abre el Sobre 1.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FICHAS -->
+    <section id="fichas" data-view hidden>
+      <div class="eyebrow">Referencia del bloque</div>
+      <h2>Fichas de estilo</h2>
+      <p class="lead">Cada estilo tiene una ficha con las mismas ocho preguntas. Se abre en su sesión. El monolito queda abierto desde hoy porque es el punto de partida de FleetCore.</p>
+      <div class="style-tabs" role="tablist" id="style-tabs"></div>
+      <div id="ficha"></div>
+      <div class="callout">
+        <span class="k">Lo que importa</span>
+        <p>El estilo es la regla, no la herramienta. La pestaña de herramientas muestra cómo cada framework abstrae la regla y dónde la deja escapar.</p>
+      </div>
+    </section>
+
+    <!-- 7. SOBRE 1 -->
+    <section id="sobre-1" data-view hidden>
+      <div class="eyebrow">Se abre al inicio de la sesión 2</div>
+      <h2>Sobre 1</h2>
+      <div data-seal="sobre1"></div>
+    </section>
+
+  </main>
+</div>
+
+<script type="application/json" id="blob-sobre1">{"salt":"tgrmME5ENrkT1NLeb6Zr1g==","iv":"UlMpjK3J0VSzq/hS","ct":"FbFTDKoQ6t/b464wAJG4a4kAHxJBXj55m1H/H0nZe8X6IKJDI2yMcX78sADLQitx9qud3mW56JG0aCdoTErKJtPCtA4t41Dkn+1QhhYEpBZqmZbJ/ziqIjJp6Zyb0dtvlKJ6Qwz+RVivOwzHQJeSnAK3Et7uSGx9r38GNHYRkc8ALKO1q6MAVxyWE8Tc9FiBZYd6/zPN+FYMbj2Vu3BFjpgT6OaEphv+Yl7C8tlJKyA8fMfGY0iWeDsHIAX93MkphPeuX9pfCxgD3ERbQuMSSnODc0hYxJloYINBVqSRtcLrJ2cBBf0hM+kY7DKe6sxhCBebPsCzCoeGUAfSW5KBaw/Uwfu8sIWKxuyhyWjhaLN8oaunx/O3jCJdVYrzmfQeDjBidByxVrBMAOnsmS14yCnrCy/XzbopnlSBPNd0KJfM1kDwSInyJ0XuUua+mal8oKdqju05TDZ93oT2ySadaGFnxpi1eDir1mUUrH8qnwVYKsK5C3KOjfNoDce9qHYTAnETx+aerK8zcoYE8NzxTVUHJ9QGhgazmGuClk6OW/6K/jQFgy+YJcI1I8KGSCC4RMlM02bJtmGU/eB9598XEo8d5ADjc4fDhz+rm5eA1shRzvWHRqapF3uaUtMsKe7KH8yxXllRPNY9jK1NnS0XP4DnV3Ra7uXTk0zws0sOX8EyFO9D186nmIoYFImVA8BhQOUni03NTkCjLek1vJhWfaP6qjRl4+34T+24VLySykCrA93Z9/Fg006LEh2gnBFUcFgyCPMSQoLHLsAXkz1VY2+m/Wr3wvmGN+rP6T06xq7hYQvwtl21dna+kRySXO8uCfLw4lY10EjCyOsxaUjffNmSKlN2qcOF+DSV41H+xJJLf/VDzuE02mjO84/rkULz95cYg9ykkdtt5mxyd2kz+6Fd/Loy9Kyta5dXrQ9+Am9rYUP+n34Kb24+AHvNSM3NWOyy+2WYHy9grQ/2WfKajw5FfKJeAmrcou67ByH4bC+nCEvyGVZItFXtzUDBFpknAFuYO4XKeL5ObwY/GTKGsTpUtTMNzmupWtomeZw3cfoYFsl1Jjf7c0aEuAF86B2VXmTzZ9qQcIZ+b0bTn7QkmWvMC6EunYW1JtPDFjDpsHxEjN2OkzqHOvjnYkRZ/zlNknK/W24AA400e6DZAg5c8RowfAnhzT/ZQ2ZxdUntYQyqIYBk8cZauCVVwMunbmnBcfg1hxdQl2R7/VTuRRE1kC0rj1y25GSpS5BEAzIK+k9pI2ztryBa/MnhSZOVxXSAqgEuUPmwuXf0Az9zsiwc69sbKcf5PkN9mX349AalIwolHxiZ9gSUR0hK0St0YYE+iGoARgGqJgEONsz6MWObJO/Eg/gilcBbK1yQvuEZaUsT7drropZNKMyLuuUs"}</script>
+
+
+<script>
+/* ---------- Rutas por hash ---------- */
+const views = [...document.querySelectorAll('[data-view]')];
+const navLinks = [...document.querySelectorAll('nav.tabs a, .agenda a')];
+function show() {
+  const id = (location.hash || '#provocacion').slice(1);
+  const target = views.find(v => v.id === id) || views[0];
+  views.forEach(v => { v.hidden = v !== target; });
+  navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + target.id ? 'true' : 'false'));
+  const t = document.querySelector('nav.tabs a[aria-current="true"]');
+  if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+window.addEventListener('hashchange', () => { show(); window.scrollTo(0, 0); });
+show();
+
+/* ---------- Almacenamiento local seguro ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+/* ---------- Votación ---------- */
+const voteColors = { v: 'var(--slate)', f: 'var(--accent)', d: 'var(--seal)' };
+let votes = store.get('b4s1-votes', { v: 0, f: 0, d: 0 });
+function renderVotes() {
+  document.querySelectorAll('#vote button[data-v]').forEach(b => b.querySelector('.n').textContent = votes[b.dataset.v]);
+  const total = votes.v + votes.f + votes.d, bar = document.getElementById('vote-bar');
+  bar.innerHTML = total ? ['v', 'f', 'd'].map(k => `<i style="width:${votes[k] / total * 100}%;background:${voteColors[k]}"></i>`).join('') : '';
+}
+document.querySelectorAll('#vote button[data-v]').forEach(b => b.addEventListener('click', () => { votes[b.dataset.v]++; store.set('b4s1-votes', votes); renderVotes(); }));
+document.getElementById('vote-reset').addEventListener('click', () => { votes = { v: 0, f: 0, d: 0 }; store.set('b4s1-votes', votes); renderVotes(); });
+document.getElementById('go-vote').addEventListener('click', () => { location.hash = 'provocacion'; });
+renderVotes();
+
+/* ---------- Derivación de REST (Fielding, cap. 5) ---------- */
+const rest = [
+  { c: 'Sistema sin reglas', v: 'Punto de partida', w: 'Cualquier componente puede comunicarse con cualquier otro, de cualquier forma.', g: '—', x: '—' },
+  { c: 'Cliente-servidor', v: 'Obliga', w: 'a separar quien muestra la información (cliente) de quien la guarda (servidor).', g: 'Cada lado evoluciona por separado y un mismo servidor atiende a muchos clientes.', x: 'Toda interacción pasa por la red.' },
+  { c: 'Sin estado', v: 'Prohíbe', w: 'que el servidor recuerde algo del cliente entre una petición y otra. Cada petición trae todo lo necesario.', g: 'Cualquier servidor puede atender cualquier petición: es más fácil escalar y recuperarse de fallos.', x: 'Se envían datos repetidos en cada petición.' },
+  { c: 'Caché', v: 'Obliga', w: 'a que cada respuesta diga si se puede reutilizar y por cuánto tiempo.', g: 'Menos peticiones al servidor y respuestas más rápidas.', x: 'El cliente puede ver datos desactualizados.' },
+  { c: 'Interfaz uniforme', v: 'Obliga', w: 'a que todos se comuniquen igual: recursos con dirección propia (URL) y un conjunto fijo de operaciones (GET, POST, PUT, DELETE).', g: 'Cualquiera entiende cualquier API, y cada componente cambia sin coordinarse con los demás.', x: 'La forma estándar no es la más eficiente para cada caso.' },
+  { c: 'Sistema en capas', v: 'Prohíbe', w: 'que el cliente sepa si habla con el servidor real o con un intermediario.', g: 'Se pueden agregar balanceadores, proxies o cachés sin tocar al cliente.', x: 'Cada intermediario agrega tiempo de respuesta.' },
+  { c: 'Código bajo demanda (opcional)', v: 'Permite', w: 'que el servidor envíe código para ejecutar en el cliente, por ejemplo JavaScript.', g: 'El cliente se extiende sin reinstalarse.', x: 'Es más difícil saber qué hace el sistema. Por eso Fielding la deja como opcional.' }
+];
+let restI = 0;
+const stepsEl = document.getElementById('rest-steps');
+stepsEl.innerHTML = rest.map((s, i) => `<li><button type="button" data-i="${i}"><span class="ix">${i}</span><span>${s.c}</span></button></li>`).join('');
+stepsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { restI = +b.dataset.i; renderRest(); } });
+document.getElementById('rest-next').addEventListener('click', () => { restI = Math.min(rest.length - 1, restI + 1); renderRest(); });
+document.getElementById('rest-prev').addEventListener('click', () => { restI = Math.max(0, restI - 1); renderRest(); });
+function renderRest() {
+  const s = rest[restI], last = rest.length - 1;
+  document.getElementById('rest-k').textContent = restI ? `Paso ${restI} · ${restI} regla${restI > 1 ? 's' : ''} acumulada${restI > 1 ? 's' : ''}` : 'Paso 0';
+  document.getElementById('rest-name').textContent = restI === last ? 'Con todas las reglas juntas: REST' : restI === 0 ? 'Todavía no hay estilo' : 'Todavía sin nombre';
+  document.getElementById('rest-verb').textContent = s.v;
+  document.getElementById('rest-what').textContent = s.w;
+  document.getElementById('rest-gain').textContent = s.g;
+  document.getElementById('rest-cost').textContent = s.x;
+  stepsEl.querySelectorAll('li').forEach((li, i) => { li.classList.toggle('on', i <= restI); li.classList.toggle('cur', i === restI); });
+  document.getElementById('rest-prev').disabled = restI === 0;
+  document.getElementById('rest-next').disabled = restI === last;
+}
+renderRest();
+
+/* ---------- Hoja de arqueología ---------- */
+const ORIG = ['', 'ADR (Bloque 2)', 'Táctica (Bloque 3)', 'Framework'];
+const PREG = ['', 'Código', 'Despliegue', 'Comunicación'];
+const blank = () => ({ ori: '', dec: '', res: '', eje: '' });
+let rows = store.get('b4s1-rows2', null) || [blank(), blank(), blank(), blank()];
+const rowsEl = document.getElementById('rows');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const opts = (list, v, ph) => list.map(a => `<option ${a === v ? 'selected' : ''} value="${a}">${a || ph}</option>`).join('');
+function renderRows() {
+  rowsEl.innerHTML = rows.map((r, i) => `<tr data-i="${i}">
+    <td><select id="ori-${i}" data-f="ori" aria-label="Origen">${opts(ORIG, r.ori, 'Elegir…')}</select></td>
+    <td><textarea id="dec-${i}" data-f="dec" aria-label="Decisión" placeholder="Qué decidieron">${esc(r.dec)}</textarea></td>
+    <td><textarea id="res-${i}" data-f="res" aria-label="Regla" placeholder="…ya no puede / siempre debe…">${esc(r.res)}</textarea></td>
+    <td><select id="eje-${i}" data-f="eje" aria-label="Pregunta">${opts(PREG, r.eje, 'Elegir…')}</select></td>
+    <td><button type="button" class="del" aria-label="Eliminar fila">×</button></td></tr>`).join('');
+}
+rowsEl.addEventListener('input', e => { const f = e.target.dataset.f, tr = e.target.closest('tr[data-i]'); if (f && tr) { rows[+tr.dataset.i][f] = e.target.value; store.set('b4s1-rows2', rows); } });
+rowsEl.addEventListener('click', e => { if (!e.target.closest('.del')) return; rows.splice(+e.target.closest('tr').dataset.i, 1); if (!rows.length) rows.push(blank()); store.set('b4s1-rows2', rows); renderRows(); });
+document.getElementById('row-add').addEventListener('click', () => { rows.push(blank()); store.set('b4s1-rows2', rows); renderRows(); });
+let portrait = store.get('b4s1-portrait', { codigo: '', despliegue: '', comunicacion: '' });
+['codigo', 'despliegue', 'comunicacion'].forEach(k => { const el = document.getElementById('p-' + k); el.value = portrait[k] || ''; el.addEventListener('input', () => { portrait[k] = el.value; store.set('b4s1-portrait', portrait); }); });
+async function copyText(md, toast) {
+  try { await navigator.clipboard.writeText(md); toast.textContent = 'Copiado'; }
+  catch { const ta = document.createElement('textarea'); ta.value = md; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast.textContent = 'Copiado'; } catch { toast.textContent = 'Seleccionen y copien manualmente'; } ta.remove(); }
+  setTimeout(() => toast.textContent = '', 2500);
+}
+document.getElementById('row-copy').addEventListener('click', () => {
+  const clean = s => String(s || '').replace(/\|/g, '/').replace(/\n/g, ' ');
+  const md = ['| Origen | Decisión | Regla: "desde entonces…" | Pregunta |', '|---|---|---|---|',
+    ...rows.filter(r => Object.values(r).some(Boolean)).map(r => `| ${clean(r.ori)} | ${clean(r.dec)} | ${clean(r.res)} | ${clean(r.eje)} |`),
+    '', '**Retrato del sistema**', `- Código: ${clean(portrait.codigo)}`, `- Despliegue: ${clean(portrait.despliegue)}`, `- Comunicación: ${clean(portrait.comunicacion)}`].join('\n');
+  copyText(md, document.getElementById('copy-toast'));
+});
+renderRows();
+
+/* ---------- Matriz de retratos ---------- */
+const mxBlank = n => ({ eq: 'Equipo ' + n, c: '', d: '', m: '' });
+let mx = store.get('b4s1-mx', null) || Array.from({ length: 10 }, (_, i) => mxBlank(i + 1));
+const mxEl = document.getElementById('mx');
+function renderMx() {
+  mxEl.innerHTML = mx.map((r, i) => `<tr data-i="${i}">${['eq', 'c', 'd', 'm'].map(f => `<td><input id="mx-${f}-${i}" data-f="${f}" value="${esc(r[f])}" aria-label="${f}"></td>`).join('')}<td><button type="button" class="del" aria-label="Eliminar equipo">×</button></td></tr>`).join('');
+}
+mxEl.addEventListener('input', e => { const f = e.target.dataset.f, tr = e.target.closest('tr[data-i]'); if (f && tr) { mx[+tr.dataset.i][f] = e.target.value; store.set('b4s1-mx', mx); } });
+mxEl.addEventListener('click', e => { if (!e.target.closest('.del')) return; mx.splice(+e.target.closest('tr').dataset.i, 1); store.set('b4s1-mx', mx); renderMx(); });
+document.getElementById('mx-add').addEventListener('click', () => { mx.push(mxBlank(mx.length + 1)); store.set('b4s1-mx', mx); renderMx(); });
+document.getElementById('mx-clear').addEventListener('click', () => { mx = Array.from({ length: 10 }, (_, i) => mxBlank(i + 1)); store.set('b4s1-mx', mx); renderMx(); });
+renderMx();
+
+/* ---------- Resaltado de código (estilo VS Code Dark+) ---------- */
+const KW = {
+  py: 'def class return if elif else for in while import from as with try except raise None True False and or not lambda pass async await self',
+  java: 'public private protected class interface record return if else new static final void import package extends implements this null true false var',
+  cs: 'public private protected class interface record return if else new static readonly void using namespace this null true false var async await',
+  ts: 'export import from class interface return if else new const let function async await this null true false type implements extends readonly constructor'
+};
+function highlight(pre) {
+  const lang = pre.dataset.lang, kws = new Set(KW[lang].split(' '));
+  const com = lang === 'py' ? '#[^\\n]*' : '\\/\\/[^\\n]*';
+  const re = new RegExp(`(${com})|(f?"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*')|(@\\w+)|(\\b\\d+(?:\\.\\d+)?\\b)|([A-Za-z_]\\w*)(?=\\s*\\()|([A-Za-z_]\\w*)`, 'g');
+  const src = pre.textContent; let out = '', last = 0, m;
+  const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  while ((m = re.exec(src))) {
+    out += e(src.slice(last, m.index)); last = re.lastIndex;
+    const [t, c, s, d, n, f, w] = m;
+    if (c) out += `<span class="${/persistencia|regla|proveedor|notificación|presentación/.test(c) ? 'hl' : 'c'}">${e(c)}</span>`;
+    else if (s) out += `<span class="s">${e(s)}</span>`;
+    else if (d) out += `<span class="d">${e(d)}</span>`;
+    else if (n) out += `<span class="n">${e(n)}</span>`;
+    else if (f) out += kws.has(f) ? `<span class="k">${e(f)}</span>` : `<span class="f">${e(f)}</span>`;
+    else if (w) out += kws.has(w) ? `<span class="${/^(return|if|elif|else|for|while|try|except|raise|import|from|await)$/.test(w) ? 'k' : 'kw'}">${e(w)}</span>` : /^[A-Z]/.test(w) && !/^[A-Z_]+$/.test(w) ? `<span class="t">${e(w)}</span>` : e(w);
+  }
+  pre.innerHTML = out + e(src.slice(last));
+}
+
+/* ---------- Fichas de estilo ---------- */
+const SECTIONS = ['Componentes principales', 'Qué va en cada pieza', 'Cómo se comunican', 'Cómo se ve en código', 'Estructura de carpetas', 'Cuándo escogerlo', 'Limitaciones', 'Herramientas'];
+const fichas = [
+  { id: 'monolito', name: 'Monolito', eje: 'Despliegue', open: true },
+  { id: 'capas', name: 'Capas', eje: 'Organización del código', when: 'sesión 2' },
+  { id: 'hexagonal', name: 'Hexagonal y limpia', eje: 'Organización del código', when: 'sesión 3' },
+  { id: 'servicios', name: 'Basada en servicios', eje: 'Despliegue', when: 'sesión 4' },
+  { id: 'micro', name: 'Microservicios', eje: 'Despliegue', when: 'sesión 5' },
+  { id: 'eventos', name: 'Orientada a eventos', eje: 'Comunicación', when: 'sesión 6' }
+];
+const tools = {
+  py: { label: 'Python', fw: 'Django · FastAPI', rows: [
+    ['Qué abstrae', 'Un proyecto Django es una sola unidad de despliegue; las <i>apps</i> son su forma de partir el código en módulos.'],
+    ['Forma típica', 'Un proyecto con varias apps (<code>rutas</code>, <code>entregas</code>), un <code>settings.py</code> y una base de datos en <code>DATABASES</code>. FastAPI, en cambio, no impone carpetas: la estructura queda por completo en manos del equipo.'],
+    ['Restricción que impone', 'Patrón MTV y Active Record: los modelos heredan de <code>models.Model</code>, así que la entidad y su persistencia son la misma clase.'],
+    ['Dónde deja escapar el estilo', '<span class="warn">Nada impide que una app importe los modelos de otra: la separación entre apps es solo una convención.</span> <code>import-linter</code> convierte esa convención en una regla que falla en la integración continua.']
+  ] },
+  java: { label: 'Java', fw: 'Spring Boot', rows: [
+    ['Qué abstrae', 'Empaqueta la aplicación en un único JAR ejecutable con el servidor web embebido.'],
+    ['Forma típica', 'Paquetes por capa o por funcionalidad, con los estereotipos <code>@Controller</code>, <code>@Service</code> y <code>@Repository</code>.'],
+    ['Restricción que impone', 'Los estereotipos sugieren capas, pero el contenedor de inyección permite que cualquier componente dependa de cualquier otro.'],
+    ['Dónde deja escapar el estilo', '<span class="warn">Por defecto, nada verifica qué paquete puede usar a cuál.</span> Spring Modulith y ArchUnit permiten escribir esas reglas como pruebas.']
+  ] },
+  cs: { label: 'C#', fw: 'ASP.NET Core', rows: [
+    ['Qué abstrae', 'Un host único con inyección de dependencias integrada; controladores o Minimal APIs.'],
+    ['Forma típica', 'Una solución con uno o varios proyectos. Separar en proyectos hace que el compilador controle qué puede referenciar a qué.'],
+    ['Restricción que impone', 'Si todo vive en un solo proyecto, la separación es solo de carpetas y espacios de nombres.'],
+    ['Dónde deja escapar el estilo', '<span class="warn">El <code>DbContext</code> de Entity Framework Core tiende a inyectarse en todas partes y se vuelve el punto de acoplamiento compartido.</span> NetArchTest verifica dependencias con pruebas.']
+  ] },
+  ts: { label: 'TypeScript', fw: 'NestJS', rows: [
+    ['Qué abstrae', 'Módulos (<code>@Module</code>) que agrupan controladores y providers, con inyección de dependencias.'],
+    ['Forma típica', 'Un módulo por funcionalidad (<code>EntregasModule</code>, <code>RutasModule</code>) importados por <code>AppModule</code>.'],
+    ['Restricción que impone', 'Un provider solo es visible fuera de su módulo si el módulo lo exporta: es una separación real en tiempo de ejecución.'],
+    ['Dónde deja escapar el estilo', '<span class="warn">Las dependencias circulares entre módulos se "resuelven" con <code>forwardRef</code> en lugar de corregir el diseño.</span> dependency-cruiser las detecta.']
+  ] }
+};
+const monolito = [
+  `<ul><li>Una sola unidad de despliegue: un proceso o un artefacto.</li><li>Módulos internos, con o sin una separación clara entre ellos.</li><li>Normalmente, una sola base de datos.</li></ul>`,
+  `<p>Todo: presentación, reglas de negocio e integración con externos viajan en el mismo artefacto. Cómo se organiza el código por dentro es otra pregunta (organización del código). Monolito describe la topología, no la calidad del código.</p>`,
+  `<p>Llamadas a función en memoria y transacciones locales de la base de datos. No hay red entre módulos, así que no hay latencia ni fallos parciales entre ellos.</p>`,
+  `<p>En FleetCore v0, una vista hace todo. Esto no es obligatorio en un monolito; es lo que pasa cuando nadie impone una organización interna.</p><pre class="code" data-lang="py">def marcar_entregada(request, entrega_id):
+    entrega = Entrega.objects.get(pk=entrega_id)      # persistencia
+    if entrega.estado == "ENTREGADA":                 # regla de negocio
+        return HttpResponseBadRequest("Ya cerrada")
+    ...
+    send_mail(...)                                    # notificación
+    return redirect("panel:entregas")                 # presentación</pre>`,
+  `<pre class="tree">fleetcore/
+├── manage.py
+├── fleetcore/       <span class="c"># configuración y urls</span>
+├── rutas/
+├── vehiculos/
+├── entregas/
+└── avisos/</pre><p class="muted" style="font-size:var(--s-sm)">Carpetas por funcionalidad. Que estén separadas no significa que estén desacopladas.</p>`,
+  `<ul><li>Equipo pequeño que despliega a un solo ritmo.</li><li>Dominio que todavía cambia: reorganizar el código dentro de un solo proceso es barato.</li><li>Carga que una instancia, o varias réplicas idénticas, puede atender.</li></ul>`,
+  `<ul><li>Escala como un todo: no se puede dar más recursos solo a la parte que los necesita.</li><li>Un fallo grave (memoria, bloqueo) afecta a todo el sistema.</li><li>Cualquier cambio exige desplegar todo.</li><li>Con varios equipos, la organización interna se degrada si nadie la verifica.</li></ul>`,
+  'TOOLS'
+];
+const stylesEl = document.getElementById('style-tabs'), fichaEl = document.getElementById('ficha');
+let fichaSel = 'monolito', toolSel = 'py';
+function renderFicha() {
+  stylesEl.innerHTML = fichas.map(f => `<button type="button" role="tab" aria-selected="${f.id === fichaSel}" data-id="${f.id}">${f.name}${f.open ? '' : '<span class="lock">sellada</span>'}</button>`).join('');
+  const f = fichas.find(x => x.id === fichaSel);
+  if (!f.open) {
+    fichaEl.innerHTML = `<div class="ficha locked"><p class="muted">Eje: ${f.eje}. Se abre en la ${f.when}.</p><dl>${SECTIONS.map(s => `<dt>${s}</dt><dd>Pendiente</dd>`).join('')}</dl></div>`;
+    return;
+  }
+  const t = tools[toolSel];
+  const toolsHtml = `<div class="tool-tabs" role="tablist">${Object.entries(tools).map(([k, v]) => `<button type="button" role="tab" aria-selected="${k === toolSel}" data-tool="${k}">${v.label}</button>`).join('')}</div>
+    <p class="mono" style="font-size:var(--s-sm);color:var(--accent)">${t.fw}</p>
+    <div class="tool-card">${t.rows.map(([a, b]) => `<b>${a}</b><div>${b}</div>`).join('')}</div>`;
+  fichaEl.innerHTML = `<div class="ficha"><p class="muted">Eje: ${f.eje}. Abierta desde la sesión 1.</p><dl>${SECTIONS.map((s, i) => `<dt>${s}</dt><dd>${monolito[i] === 'TOOLS' ? toolsHtml : monolito[i]}</dd>`).join('')}</dl></div>`;
+  fichaEl.querySelectorAll('pre.code').forEach(highlight);
+}
+stylesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fichaSel = b.dataset.id; renderFicha(); } });
+fichaEl.addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) { toolSel = b.dataset.tool; renderFicha(); } });
+renderFicha();
+document.querySelectorAll('main > section pre.code').forEach(highlight);
+
+/* ---------- Secciones selladas (AES-GCM con contraseña) ---------- */
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function openSeal(name, pass) {
+  const blob = JSON.parse(document.getElementById('blob-' + name).textContent);
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(blob.salt), iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(blob.iv) }, key, b64(blob.ct));
+  return new TextDecoder().decode(pt);
+}
+document.querySelectorAll('[data-seal]').forEach(box => {
+  const name = box.dataset.seal;
+  box.innerHTML = `<div class="seal"><p><b>Sección sellada.</b> El profesor da la contraseña en clase.</p>
+    <form><input type="password" id="pw-${name}" autocomplete="off" placeholder="Contraseña" aria-label="Contraseña"><button class="btn" type="submit">Abrir</button></form><p class="err" role="status"></p></div>`;
+  const form = box.querySelector('form'), err = box.querySelector('.err');
+  const tryOpen = async (pass, silent) => {
+    try { box.innerHTML = await openSeal(name, pass); try { sessionStorage.setItem('seal-' + name, pass); } catch {} }
+    catch { if (!silent) err.textContent = 'Contraseña incorrecta. Revisen mayúsculas y guiones.'; }
+  };
+  form.addEventListener('submit', e => { e.preventDefault(); tryOpen(document.getElementById('pw-' + name).value.trim(), false); });
+  try { const p = sessionStorage.getItem('seal-' + name); if (p) tryOpen(p, true); } catch {}
+});
+</script>
+
+</body></html>

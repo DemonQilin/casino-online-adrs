@@ -1,0 +1,1269 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Estilos · Sesión 5</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cuaderno de obra. Cabecera con la agenda a escala de tiempo, pestañas fijas por momento de clase, una columna de lectura con tablas y planos que pueden ensancharse. */
+:root {
+  --bg: #eef3f2; --surface: #ffffff; --ink: #16252a; --muted: #536569; --rule: #d3dedd;
+  --accent: #0f766e; --accent-ink: #ffffff; --accent-soft: #d9eeea;
+  --slate: #4b5d6b; --slate-soft: #e3e9ee; --seal: #a14d0b; --seal-soft: #f7e9db;
+  --ext: #64748b; --ext-ink: #ffffff; --person: #0b4f4a; --db: #134e4a;
+  --code-bg: #1e1e1e; --code-fg: #d4d4d4;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --s-xs: 12px; --s-sm: 13.5px; --s-md: 15.5px; --s-lg: 19px; --s-xl: 26px; --s-xxl: clamp(28px, 4.2vw, 40px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1518; --surface: #142126; --ink: #e1ebec; --muted: #94a8ac; --rule: #263a3f;
+    --accent: #2dd4bf; --accent-ink: #062421; --accent-soft: #123430;
+    --slate: #a3b4c2; --slate-soft: #1d2b33; --seal: #f4a259; --seal-soft: #33241a;
+    --ext: #94a3b8; --ext-ink: #0d1518; --person: #5eead4; --db: #2dd4bf;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1518; --surface: #142126; --ink: #e1ebec; --muted: #94a8ac; --rule: #263a3f;
+  --accent: #2dd4bf; --accent-ink: #062421; --accent-soft: #123430;
+  --slate: #a3b4c2; --slate-soft: #1d2b33; --seal: #f4a259; --seal-soft: #33241a;
+  --ext: #94a3b8; --ext-ink: #0d1518; --person: #5eead4; --db: #2dd4bf;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+main section > *, .panel > *, .opened > *, header.top > *, .wrap > * { min-width: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: var(--s-md); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 980px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--f-display); font-stretch: 85%; text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: var(--s-xxl); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: var(--s-xl); font-weight: 750; }
+h3 { font-size: var(--s-lg); font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+.eyebrow { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+
+/* Cabecera */
+header.top { padding-block: 28px 18px; display: grid; gap: 14px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: var(--s-sm); color: var(--muted); }
+.agenda { display: flex; gap: 3px; margin-top: 4px; min-height: 46px; }
+.agenda a { flex: var(--min) 1 0; min-width: 0; text-decoration: none; color: var(--ink); background: var(--surface);
+  border-top: 3px solid var(--rule); padding: 6px 8px; font-size: var(--s-xs); line-height: 1.3; }
+.agenda a b { display: block; font-family: var(--f-mono); font-weight: 500; color: var(--muted); }
+.agenda a span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agenda a[aria-current="true"] { border-top-color: var(--accent); background: var(--accent-soft); }
+
+/* Pestañas */
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule);
+  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+nav.tabs a { flex: none; padding: 11px 14px 10px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: var(--s-sm);
+  border-bottom: 2px solid transparent; white-space: nowrap; }
+nav.tabs a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+nav.tabs a.sealed-tab { color: var(--seal); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main section { padding-block: 26px 60px; display: grid; gap: 22px; }
+.lead { font-size: var(--s-lg); line-height: 1.5; max-width: 60ch; }
+
+/* Bloques */
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; min-width: 0; }
+.callout { border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--accent-soft); border-radius: 0 8px 8px 0; display: grid; gap: 4px; }
+.callout.hold { border-left-color: var(--seal); background: var(--seal-soft); }
+.callout .k { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.two > * { min-width: 0; }
+
+/* Provocación */
+.claim { font-family: var(--f-display); font-stretch: 80%; font-weight: 800; font-size: clamp(30px, 6vw, 54px); line-height: 1.02; letter-spacing: -0.02em; max-width: 18ch; }
+.vote { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.vote button { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 10px; align-items: baseline; }
+.vote button .n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--accent); min-width: 2ch; text-align: right; }
+.vote .reset { font-size: var(--s-sm); font-weight: 500; color: var(--muted); border-style: dashed; }
+.bar { height: 8px; border-radius: 4px; background: var(--slate-soft); display: flex; overflow: hidden; }
+.bar i { display: block; height: 100%; }
+
+/* REST */
+.rest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; }
+@media (max-width: 720px) { .rest { grid-template-columns: 1fr; } }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.steps li button { width: 100%; text-align: left; font: inherit; font-size: var(--s-sm); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 7px 10px; color: var(--muted); cursor: pointer; display: grid; grid-template-columns: 26px 1fr; gap: 6px; }
+.steps li button .ix { font-family: var(--f-mono); color: var(--muted); }
+.steps li.on button { color: var(--ink); }
+.steps li.on button .ix { color: var(--accent); }
+.steps li.cur button { background: var(--accent-soft); border-color: var(--accent); }
+.style-name { font-family: var(--f-mono); font-size: var(--s-lg); color: var(--accent); }
+.tradeoff { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tradeoff div { border-top: 2px solid var(--accent); padding-top: 6px; font-size: var(--s-sm); }
+.tradeoff div.cost { border-top-color: var(--seal); }
+.tradeoff b { display: block; font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.stepper { display: flex; gap: 8px; }
+.btn { font: inherit; font-size: var(--s-sm); font-weight: 600; padding: 8px 14px; border-radius: 7px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* Ejes */
+.axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .axes { grid-template-columns: 1fr; } }
+.axis { border-top: 4px solid var(--accent); background: var(--surface); padding: 14px 16px; border-radius: 0 0 10px 10px; display: grid; gap: 8px; align-content: start; }
+.axis .q { font-size: var(--s-sm); color: var(--muted); }
+.axis ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--f-mono); font-size: var(--s-xs); padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--rule); }
+.chip.base { background: transparent; border-style: dashed; color: var(--muted); }
+
+/* Tablas */
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: var(--s-sm); }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+
+/* Hoja de arqueología */
+.sheet table { min-width: 720px; }
+.sheet td { padding: 6px; }
+.sheet input, .sheet select, .sheet textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; }
+.sheet textarea { resize: vertical; min-height: 54px; }
+.sheet tr.example td { background: var(--slate-soft); }
+.sheet .del { background: transparent; border: 0; color: var(--muted); cursor: pointer; font: inherit; font-size: 18px; padding: 4px 8px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toast { font-size: var(--s-sm); color: var(--accent); }
+
+/* Código */
+pre.code { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+  font-family: var(--f-mono); font-size: 13px; line-height: 1.6; }
+pre.code .k { color: #c586c0; } pre.code .kw { color: #569cd6; } pre.code .s { color: #ce9178; }
+pre.code .c { color: #6a9955; } pre.code .n { color: #b5cea8; } pre.code .f { color: #dcdcaa; }
+pre.code .t { color: #4ec9b0; } pre.code .d { color: #dcdcaa; } pre.code .hl { color: #f4a259; font-weight: 500; }
+pre.tree { margin: 0; font-family: var(--f-mono); font-size: 13px; line-height: 1.6; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; overflow-x: auto; color: var(--ink); }
+pre.tree .c { color: var(--muted); }
+
+/* Diagrama */
+.figure { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px; overflow-x: auto; }
+.figure svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.t-name { font: 600 15px var(--f-body); } .t-kind { font: 11px var(--f-mono); } .t-desc { font: 12px var(--f-body); }
+.t-rel { font: 12px var(--f-body); fill: var(--ink); } .t-tech { font: 11px var(--f-mono); fill: var(--muted); }
+
+/* Fichas */
+.style-tabs, .tool-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.style-tabs button, .tool-tabs button { font: inherit; font-size: var(--s-sm); padding: 7px 12px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.style-tabs button[aria-selected="true"], .tool-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.style-tabs button .lock { font-family: var(--f-mono); font-size: 11px; color: var(--seal); }
+.ficha { display: grid; gap: 14px; }
+.ficha dl { margin: 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.ficha dt, .ficha dd { margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+.ficha dt { font-family: var(--f-mono); font-size: var(--s-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 15px; }
+.ficha dd { display: grid; gap: 8px; min-width: 0; }
+.ficha dt:nth-last-of-type(1), .ficha dd:last-of-type { border-bottom: 0; }
+.ficha dd ul { margin: 0; padding-left: 18px; }
+@media (max-width: 640px) { .ficha dl { grid-template-columns: 1fr; } .ficha dt { border-bottom: 0; padding-bottom: 0; } }
+.locked dd { color: var(--muted); font-style: italic; }
+.tool-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 14px; font-size: var(--s-sm); }
+.tool-card b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 2px; }
+.tool-card .warn { color: var(--seal); }
+@media (max-width: 640px) { .tool-card { grid-template-columns: 1fr; gap: 2px; } .tool-card b { padding-top: 8px; } }
+
+/* Sellos */
+.seal { border: 1px dashed var(--seal); background: var(--seal-soft); border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px; }
+.seal form { display: flex; flex-wrap: wrap; gap: 8px; }
+.seal input { font: inherit; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); min-width: 0; flex: 1 1 200px; max-width: 280px; }
+.seal .err { color: var(--seal); font-size: var(--s-sm); }
+.seal .btn { background: var(--seal); border-color: var(--seal); color: var(--surface); }
+.opened { display: grid; gap: 18px; }
+
+@media (prefers-reduced-motion: no-preference) { .steps li button, nav.tabs a, .agenda a { transition: background .15s, border-color .15s, color .15s; } }
+
+/* Ejercicio REST */
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .how { grid-template-columns: 1fr; } }
+.how div { display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: var(--s-sm); align-items: start; }
+.how b { font-family: var(--f-mono); color: var(--accent); font-weight: 500; }
+.rule { display: grid; gap: 2px; }
+.rule b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+
+/* Pasos de una dinámica */
+ol.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: paso; }
+ol.flow li { counter-increment: paso; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; }
+ol.flow li::before { content: counter(paso); grid-row: span 2; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; color: var(--accent); }
+ol.flow li b { font-weight: 600; }
+ol.flow li span { color: var(--muted); font-size: var(--s-sm); }
+
+/* Retrato */
+.portrait { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 720px) { .portrait { grid-template-columns: 1fr; } }
+.portrait > * { display: grid; gap: 4px; border-top: 3px solid var(--accent); padding-top: 8px; min-width: 0; }
+.portrait b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.portrait.example { background: var(--slate-soft); border-radius: 8px; padding: 10px; }
+.portrait.example span { font-size: var(--s-sm); }
+.portrait textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; min-height: 64px; resize: vertical; }
+
+/* Pistas plegables */
+details.hints summary { cursor: pointer; font-size: var(--s-md); }
+details.hints[open] summary { margin-bottom: 4px; }
+.sheet table.compact { min-width: 640px; }
+</style>
+<style>
+.view-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.view-tabs button { font: inherit; font-size: var(--s-sm); padding: 7px 12px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; }
+.view-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .side { grid-template-columns: 1fr; } }
+.side > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.side h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.side h3 .chip { font-weight: 400; }
+.seq-frame { width: 100%; height: 820px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); display: block; }
+.ws input, .ws textarea, .ws select { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; }
+.ws textarea { min-height: 56px; resize: vertical; }
+.ws label { display: grid; gap: 4px; font-size: var(--s-sm); font-weight: 600; }
+.ws label span { font-weight: 400; color: var(--muted); }
+.ws .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ws .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .ws .grid2, .ws .grid3 { grid-template-columns: 1fr; } }
+td.yes { color: var(--accent); font-weight: 600; white-space: nowrap; }
+td.no { color: var(--seal); font-weight: 600; white-space: nowrap; }
+td.same { color: var(--muted); }
+.ws .tbl td.mono { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+pre.code.plain { color: var(--code-fg); }
+.comp { cursor: pointer; }
+.comp:hover rect, .comp:hover path { stroke: var(--accent); stroke-width: 2.5; }
+.comp.sel rect, .comp.sel path { stroke: var(--seal); stroke-width: 3; }
+.comp-card { display: grid; gap: 10px; }
+.comp-card h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .comp-grid { grid-template-columns: 1fr; } }
+.comp-grid > div { min-width: 0; }
+.comp-grid b { display: block; font-size: var(--s-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 2px; }
+.verdict { font-weight: 600; white-space: nowrap; }
+.verdict.go { color: var(--accent); }
+.verdict.stop { color: var(--seal); }
+.kind { display: inline-block; font-size: var(--s-xs); padding: 2px 8px; border-radius: 10px; border: 1px solid var(--rule); white-space: nowrap; }
+.kind.c { border-color: var(--accent); color: var(--accent); }
+.kind.p { border-color: var(--seal); color: var(--seal); }
+.kind.r { border-color: var(--slate); color: var(--slate); }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Arquitectura de Software · Bloque 4 · Sesión 5</div>
+    <h1>Separar solo lo que tiene otra carga</h1>
+    <div class="meta-row">
+      <span>2 horas</span><span>FleetCore v3 → v4</span><span>Microservicios</span>
+    </div>
+    <div class="agenda" aria-label="Agenda de la sesión, a escala de tiempo">
+      <a href="#retomar" style="--min:5"><b>5</b><span>Retomar</span></a>
+      <a href="#sobre-4" style="--min:12"><b>12 min</b><span>Sobre 4</span></a>
+      <a href="#v4" style="--min:15"><b>15 min</b><span>FleetCore v4</span></a>
+      <a href="#anatomia" style="--min:25"><b>25 min</b><span>Anatomía</span></a>
+      <a href="#acl" style="--min:10"><b>10 min</b><span>Anticorrupción</span></a>
+      <a href="#saga" style="--min:25"><b>25 min</b><span>Sagas</span></a>
+      <a href="#falacias" style="--min:10"><b>10 min</b><span>Falacias</span></a>
+      <a href="#ficha" style="--min:5"><b>5</b><span>Fichas</span></a>
+      <a href="#proyecto" style="--min:8"><b>8</b><span>Proyecto</span></a>
+      <a href="#cierre" style="--min:5"><b>5</b><span>Cierre</span></a>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#retomar">Retomar</a>
+    <a href="#sobre-4" class="sealed-tab">Sobre 4</a>
+    <a href="#v4">FleetCore v4</a>
+    <a href="#anatomia">Anatomía</a>
+    <a href="#acl">Capa anticorrupción</a>
+    <a href="#saga">Sagas</a>
+    <a href="#falacias">Falacias</a>
+    <a href="#ficha">Fichas</a>
+    <a href="#proyecto">Su proyecto</a>
+    <a href="#cierre">Cierre</a>
+    <a href="#sobre-5" class="sealed-tab">Sobre 5</a>
+  </nav>
+
+  <main>
+    <!-- 1. RETOMAR -->
+    <section id="retomar" data-view>
+      <div class="eyebrow">Momento 1 · 5 min</div>
+      <h2>Despacho es un servicio grande</h2>
+      <p class="lead">Así quedó FleetCore. En v3 la columna de despliegue cambió por primera vez, empujada por una presión organizacional y no de rendimiento.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Versión</th><th>Código</th><th>Despliegue</th><th>Comunicación</th></tr></thead>
+        <tbody>
+          <tr><td>v2</td><td>Hexagonal en entregas</td><td>Una sola pieza</td><td>Pide y espera</td></tr>
+          <tr><td>v3a</td><td>Un estilo por módulo</td><td>Una sola pieza, en módulos</td><td>Pide y espera</td></tr>
+          <tr><td>v3</td><td>Un estilo por módulo</td><td>Tres servicios, una base con dueños</td><td>Pide y espera, por la red</td></tr>
+        </tbody>
+      </table></div>
+      <div class="two">
+        <div class="panel">
+          <h3>Pregunta que quedó abierta</h3>
+          <p>Si una sola parte de Despacho necesitara diez veces más capacidad que el resto, ¿qué habría que escalar?</p>
+        </div>
+        <div class="panel">
+          <h3>Sus diagramas C4</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li>¿Cada caja de nivel 2 es algo que se despliega por separado?</li>
+            <li>¿Cada flecha dice qué cruza y cómo?</li>
+            <li>¿Hay alguna caja que exista solo porque "así se hace"?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SOBRE 4 -->
+    <section id="sobre-4" data-view hidden>
+      <div class="eyebrow">Momento 2 · 12 min · Por equipo</div>
+      <h2>Sobre 4: la ingesta de GPS</h2>
+      <div data-seal="sobre4"></div>
+
+      <div class="panel ws">
+        <h3>La cadena de la sesión 4, aplicada a posiciones</h3>
+        <div class="grid3">
+          <label>Vehículos<input type="number" id="gp-veh" min="0" value="2000"></label>
+          <label>Cada cuántos segundos <span>envía una posición</span><input type="number" id="gp-int" min="1" value="5"></label>
+          <label>Factor de pico <span>reenvío en lote</span><input type="number" id="gp-pico" min="1" value="3"></label>
+          <label>Bytes por posición <span>guardada, sin índices</span><input type="number" id="gp-bytes" min="0" value="100"></label>
+          <label>Días que se guardan<input type="number" id="gp-dias" min="1" value="30"></label>
+        </div>
+        <div class="tbl"><table class="compact">
+          <tbody>
+            <tr><td>Posiciones por segundo, sostenidas</td><td class="mono" id="gp-seg"></td></tr>
+            <tr><td><b>En el pico</b></td><td class="mono"><b id="gp-max"></b></td></tr>
+            <tr><td>Posiciones al día</td><td class="mono" id="gp-dia"></td></tr>
+            <tr><td>Datos nuevos al día</td><td class="mono" id="gp-gb"></td></tr>
+            <tr><td>Datos guardados en total</td><td class="mono" id="gp-total"></td></tr>
+            <tr><td>Frente a toda la base actual de FleetCore <span class="muted">(2,1 GB)</span></td><td class="mono" id="gp-vs"></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="two">
+        <div class="panel">
+          <h3>¿Es mucho para un monolito?</h3>
+          <p>No: 400 por segundo es una sexta parte del promedio de Stack Overflow en 2016. El volumen de solicitudes no es el problema.</p>
+        </div>
+        <div class="panel">
+          <h3>Entonces, ¿qué es?</h3>
+          <p>Dos filas de "lo que sí limita a un monolito" de la sesión 4: <b>una parte que necesita mucha más capacidad que el resto</b> y <b>un fallo de una parte que tumba a todas</b>. La recepción comparte procesos con el panel del despachador. Y en datos, un solo día de posiciones pesa más que toda la base.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="k">Puente con el Bloque 3</span>
+        <p>Aislar una parte para que su falla no hunda a las demás es la táctica de compartimentos estancos (<i>bulkhead</i>), como los mamparos de un barco. Hoy la vamos a aplicar al despliegue.</p>
+      </div>
+    </section>
+
+    <!-- 3. V4 -->
+    <section id="v4" data-view hidden>
+      <div class="eyebrow">Momento 3 · 15 min</div>
+      <h2>FleetCore v4: Posiciones sale de Despacho</h2>
+      <p class="lead">Se extrae una sola pieza: la recepción de posiciones. Es un servicio pequeño, sin estado en memoria, con réplicas que crecen en el pico, y es dueño de sus datos. Lo demás queda como en v3.</p>
+      <div class="figure" id="dg-bulk"></div>
+      <p class="muted" style="font-size:var(--s-sm)">A la izquierda, v3: el pico de NavSat ocupa los mismos procesos que atienden el panel. A la derecha, v4: el pico solo lo absorbe Posiciones.</p>
+
+      <h3>Por qué esta vez sí hay una base propia</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Pregunta</th><th>Posiciones</th><th>Resto de FleetCore</th></tr></thead>
+        <tbody>
+          <tr><td>Volumen</td><td>Unos 3,5 GB nuevos al día</td><td>2,1 GB en total</td></tr>
+          <tr><td>Retención</td><td>30 días y se borra</td><td>Años: hay auditoría de pagos</td></tr>
+          <tr><td>Forma de escribir</td><td>Solo agrega, miles por segundo, nunca actualiza</td><td>Pocas escrituras, muchas actualizaciones</td></tr>
+          <tr><td>Consulta típica</td><td>"Última posición de cada vehículo" y rangos de tiempo</td><td>Por id, por conductor, por semana</td></tr>
+          <tr><td>Transacciones con otros</td><td>Ninguna</td><td>Las de siempre, dentro de cada servicio</td></tr>
+        </tbody>
+      </table></div>
+      <p>Por eso Posiciones usa TimescaleDB, una extensión de PostgreSQL para series de tiempo que parte la tabla por días y borra los días viejos completos. Ningún otro servicio lee sus tablas: piden por API.</p>
+
+      <h3>El código</h3>
+      <div class="side">
+<pre class="code" data-lang="py"># posiciones/entrada/navsat.py  (FastAPI)
+@router.post("/navsat/posiciones", status_code=202)
+async def recibir(request: Request):
+    cuerpo = await request.body()
+    verificar_firma(cuerpo, request.headers["X-Firma"])
+    lote = [traductor.traducir(p) for p in json.loads(cuerpo)]
+    await buffer.agregar([p for p in lote if p])  # ← en lote
+    return {"recibidas": len(lote)}   # 202: recibido, aún no guardado
+
+async def escritor():                 # corre en cada réplica
+    while True:
+        lote = await buffer.tomar(maximo=500, espera_s=0.2)
+        await db.copy_records_to_table("posicion", records=lote)</pre>
+<pre class="code" data-lang="py"># despacho/adaptadores/salida/posiciones.py
+# cumple el puerto ProveedorPosiciones
+class PosicionesHTTP:
+    def ultimas(self, vehiculos: list[int]) -> list[Posicion]:
+        r = self.http.get(f"{POSICIONES_URL}/ultimas",
+                          params={"vehiculos": vehiculos})
+        r.raise_for_status()
+        return [Posicion(**p) for p in r.json()]
+
+# En v3, Despacho guardaba las posiciones
+# en su propia tabla. El puerto no cambió:
+# solo el adaptador.</pre>
+      </div>
+      <div class="two">
+        <div class="panel">
+          <h3>Extraer por partes</h3>
+          <p>No se reescribe Despacho. Se pone el servicio nuevo al lado, se desvía el tráfico de NavSat hacia él y se borra el código viejo cuando ya nadie lo usa. A esta forma de migrar se le llama <b>estrangulamiento</b> (<i>strangler fig</i>, por la higuera que crece alrededor de un árbol hasta reemplazarlo).</p>
+        </div>
+        <div class="panel">
+          <h3>Pregunta</h3>
+          <p>El escritor guarda en lote lo que está en <code>buffer</code>, en memoria. Si una réplica se cae con 500 posiciones en el buffer, ¿qué pasa con ellas? Guarden la respuesta para la próxima sesión.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ANATOMÍA -->
+    <section id="anatomia" data-view hidden>
+      <div class="eyebrow">Momento 4 · 25 min</div>
+      <h2>Anatomía de una arquitectura de microservicios</h2>
+      <p class="lead">En v3 había tres servicios y cada uno resolvía por su cuenta la seguridad, los reintentos y los logs. Con más servicios eso se repite y se vuelve inconsistente, así que sale del código hacia piezas compartidas de la plataforma. Toquen cada pieza.</p>
+      <div class="view-tabs" role="tablist" id="comp-tabs"></div>
+      <div class="figure" id="dg-anat"></div>
+      <div class="panel comp-card" id="comp-card" aria-live="polite"></div>
+
+      <h3>Lo que sale del código</h3>
+      <p>En v3, <code>EntregasHTTP</code> tenía su timeout y su reintento escritos a mano. En v4, el service mesh los aplica a cualquier llamada entre servicios desde la configuración, y el gateway resuelve la entrada.</p>
+      <div class="side">
+        <div>
+<pre class="code plain" data-lang="yaml"># gateway: kong.yaml  (configuración declarativa)
+services:
+- name: despacho
+  url: http://despacho.fleetcore.svc:8000
+  routes: [{ name: panel, paths: [/api/panel] }]
+  plugins:
+  - name: jwt                    # valida el token del despachador
+  - name: rate-limiting
+    config: { minute: 600 }
+  - name: correlation-id         # un id por solicitud, para las trazas
+- name: posiciones
+  url: http://posiciones.fleetcore.svc:8000
+  routes: [{ name: navsat, paths: [/navsat] }]
+  plugins:
+  - name: ip-restriction         # solo las IP de NavSat
+    config: { allow: [203.0.113.0/24] }</pre>
+        </div>
+        <div>
+<pre class="code plain" data-lang="yaml"># mesh: virtualservice-ruteo.yaml  (Istio)
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata: { name: ruteo }
+spec:
+  hosts: [ruteo]
+  http:
+  - route: [{ destination: { host: ruteo } }]
+    timeout: 2s                  # antes: timeout=3 en el código
+    retries:
+      attempts: 2
+      perTryTimeout: 800ms
+      retryOn: 5xx,reset,connect-failure</pre>
+          <p style="font-size:var(--s-sm)">Lo que no sale del código: decidir si una operación se puede reintentar. Reintentar "reservar capacidad" sin una clave de idempotencia reserva dos veces. Eso lo sabe el negocio, no el mesh.</p>
+        </div>
+      </div>
+
+      <h3>Una traza distribuida</h3>
+      <p>El despachador abre el mapa. La solicitud pasa por el gateway, Despacho, Posiciones y Ruteo, y todos registran el mismo identificador de traza.</p>
+      <iframe class="seq-frame" src="traza-v4.html" title="Traza distribuida: el despachador abre el mapa" loading="lazy"></iframe>
+      <p class="muted" style="font-size:var(--s-sm)">Si la traza no carga aquí, <a href="traza-v4.html" target="_blank" rel="noopener">ábranla en otra pestaña</a>.</p>
+      <div class="callout">
+        <span class="k">Los tres pilares de la observabilidad</span>
+        <p><b>Logs</b>: qué pasó, con el identificador de traza en cada línea. <b>Métricas</b>: cuántas, qué tan rápido, cuántas fallan (tasa, errores y duración de cada servicio). <b>Trazas</b>: por dónde pasó una solicitud y cuánto tardó en cada parte. En un monolito un log basta. Con servicios, sin trazas no se sabe a quién culpar.</p>
+      </div>
+    </section>
+
+    <!-- 5. ACL -->
+    <section id="acl" data-view hidden>
+      <div class="eyebrow">Momento 5 · 10 min</div>
+      <h2>Capa anticorrupción: el modelo de NavSat se queda afuera</h2>
+      <p class="lead">NavSat habla su propio idioma: identifica equipos y no vehículos, manda la hora en segundos desde 1970, las coordenadas multiplicadas por 10 millones y la velocidad en nudos. Si ese modelo entra a FleetCore, cada servicio termina sabiendo de NavSat.</p>
+      <div class="side">
+        <div>
+          <h3>Lo que envía NavSat</h3>
+<pre class="code plain" data-lang="json">{ "dev": "NS-88812",
+  "ts": 1794916215,
+  "lat_e7": 62442210,
+  "lng_e7": -755812340,
+  "spd_kn": 21.6,
+  "fix": 3 }</pre>
+          <h3>Lo que ve el resto de FleetCore</h3>
+<pre class="code plain" data-lang="json">{ "vehiculo_id": 17,
+  "en": "2026-11-17T11:50:15Z",
+  "lat": 6.244221,
+  "lng": -75.581234,
+  "velocidad_kmh": 40.0 }</pre>
+        </div>
+        <div>
+<pre class="code" data-lang="py"># posiciones/anticorrupcion/navsat.py
+@dataclass(frozen=True)
+class Posicion:                          # el modelo de FleetCore
+    vehiculo_id: int
+    en: datetime
+    lat: float
+    lng: float
+    velocidad_kmh: float
+
+class TraductorNavSat:
+    def __init__(self, equipos: DirectorioEquipos):
+        self.equipos = equipos           # equipo de NavSat → vehículo
+
+    def traducir(self, p: dict) -> Posicion | None:
+        vehiculo = self.equipos.vehiculo_de(p["dev"])   # "NS-88812" → 17
+        if vehiculo is None or p["fix"] < 2:            # sin vehículo o sin señal
+            return None                                 # se descarta y se cuenta
+        return Posicion(vehiculo,
+                        datetime.fromtimestamp(p["ts"], tz=UTC),
+                        p["lat_e7"] / 1e7, p["lng_e7"] / 1e7,   # ← sus unidades
+                        p["spd_kn"] * 1.852)                    # ← nudos a km/h</pre>
+        </div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Adapter (Bloque 1)</th><th>Capa anticorrupción</th></tr></thead>
+        <tbody>
+          <tr><td>Qué traduce</td><td>Una interfaz: nombres de métodos y parámetros</td><td>Un modelo: identidades, unidades, significados y reglas de validez</td></tr>
+          <tr><td>Qué protege</td><td>Al cliente de una firma que no encaja</td><td>Al dominio propio de los conceptos de otro sistema</td></tr>
+          <tr><td>Tamaño</td><td>Una clase</td><td>De una clase a un servicio completo, si el otro sistema es grande o viejo</td></tr>
+          <tr><td>En FleetCore</td><td><code>EntregasHTTP</code> cumple el puerto <code>ProveedorEntregas</code></td><td><code>TraductorNavSat</code> y el directorio de equipos, en la entrada de Posiciones</td></tr>
+        </tbody>
+      </table></div>
+      <div class="two">
+        <div class="panel">
+          <h3>Pregunta 1</h3>
+          <p>NavSat anuncia su API v2: cambia <code>dev</code> por <code>device_id</code> y manda la velocidad en m/s. ¿Qué archivos de FleetCore cambian?</p>
+        </div>
+        <div class="panel">
+          <h3>Pregunta 2</h3>
+          <p>Entre dos servicios propios, como Despacho y Liquidación, ¿hace falta una capa anticorrupción? ¿Cuándo sí?</p>
+        </div>
+      </div>
+      <p class="muted" style="font-size:var(--s-sm)">El nombre viene del diseño guiado por el dominio (Eric Evans, 2003): cada contexto acotado protege su modelo en la frontera.</p>
+    </section>
+
+    <!-- 6. SAGAS -->
+    <section id="saga" data-view hidden>
+      <div class="eyebrow">Momento 6 · 25 min</div>
+      <h2>"Ya que estamos, separemos todo"</h2>
+      <div class="callout hold">
+        <span class="k">Afirmación para votar</span>
+        <p>"Si ya tenemos gateway, mesh y observabilidad, cada módulo de FleetCore debería ser un microservicio con su propia base."</p>
+      </div>
+      <p class="lead">Probemos con Vehículos. Es pequeño, tiene un dueño claro y es fácil de sacar. Veamos qué le pasa a la operación más común del despachador: asignar una entrega.</p>
+
+      <div class="side" style="grid-template-columns:1fr">
+        <div>
+          <h3>v3 · Vehículos dentro de Despacho <span class="chip base">una transacción</span></h3>
+<pre class="code" data-lang="py"># despacho/casos_de_uso/asignar.py
+@transaction.atomic                      # todo o nada, en una base
+def asignar(entrega_id, vehiculo_id):
+    v = Vehiculo.objects.select_for_update().get(pk=vehiculo_id)
+    v.reservar(entrega.cajas)            # falla si no cabe
+    a = Asignacion.objects.create(entrega_id=entrega_id, vehiculo=v)
+    ruteo.agregar_parada(vehiculo_id, entrega_id)   # el único paso remoto
+    return a                             # si algo falla, la base deshace todo</pre>
+          <p style="font-size:var(--s-sm)">Con un solo paso remoto, puesto de último, la base de Despacho deshace lo local si Ruteo falla.</p>
+        </div>
+        <div>
+          <h3>v4' · Vehículos con su propia base <span class="chip">una saga</span></h3>
+<pre class="code" data-lang="py"># despacho/sagas/asignar_entrega.py
+PASOS = [
+    Paso("reservar", vehiculos.reservar,     compensar=vehiculos.liberar),
+    Paso("parada",   ruteo.agregar_parada,   compensar=ruteo.quitar_parada),
+    Paso("confirmar", confirmar_y_notificar, pivote=True),
+    Paso("eta",      ruteo.recalcular_eta,   reintentable=True),
+]
+
+def ejecutar(self, asignacion):
+    asignacion.estado = "PENDIENTE"            # ← bloqueo semántico
+    self.repo.guardar(asignacion)
+    hechos = []
+    for paso in PASOS:
+        try:
+            paso.hacer(asignacion, clave=f"{asignacion.id}:{paso.nombre}")  # ← idempotencia
+            hechos.append(paso)
+            self.repo.registrar_paso(asignacion, paso)   # ← estado de la saga
+        except ErrorDefinitivo:
+            if paso.reintentable:
+                self.reintentar_luego(asignacion, paso)
+                continue
+            for previo in reversed(hechos):              # ← compensar en orden inverso
+                if previo.compensar:
+                    previo.compensar(asignacion, clave=f"{asignacion.id}:{previo.nombre}:comp")
+            asignacion.estado = "RECHAZADA"
+            self.repo.guardar(asignacion)
+            return</pre>
+        </div>
+      </div>
+
+      <h3>La saga cuando Ruteo falla</h3>
+      <iframe class="seq-frame" src="secuencia-v4-saga.html" title="Diagrama de secuencia: saga orquestada para asignar una entrega" loading="lazy"></iframe>
+      <p class="muted" style="font-size:var(--s-sm)">Si el diagrama no carga aquí, <a href="secuencia-v4-saga.html" target="_blank" rel="noopener">ábranlo en otra pestaña</a>.</p>
+
+      <h3>Una saga es una transacción sin aislamiento</h3>
+      <p>Una saga es una secuencia de transacciones locales, una por servicio. Si un paso falla, se ejecutan compensaciones de los pasos ya hechos, en orden inverso. Conserva atomicidad, consistencia y durabilidad, pero pierde la I de ACID: mientras corre, otros pueden ver o tocar los datos a medio camino. Cada paso se clasifica antes de escribir código:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Paso</th><th>Servicio</th><th>Tipo</th><th>Compensación</th></tr></thead>
+        <tbody>
+          <tr><td>1. Crear la asignación en PENDIENTE</td><td>Despacho</td><td><span class="kind c">compensable</span></td><td>Marcarla RECHAZADA</td></tr>
+          <tr><td>2. Reservar capacidad del vehículo</td><td>Vehículos</td><td><span class="kind c">compensable</span></td><td>Liberar la reserva</td></tr>
+          <tr><td>3. Agregar la parada a la ruta</td><td>Ruteo</td><td><span class="kind c">compensable</span></td><td>Quitar la parada</td></tr>
+          <tr><td>4. Confirmar y notificar al conductor</td><td>Despacho</td><td><span class="kind p">pivote</span></td><td>Ninguna: el conductor ya la vio. Desde aquí no se devuelve</td></tr>
+          <tr><td>5. Recalcular la hora estimada del cliente</td><td>Ruteo</td><td><span class="kind r">reintentable</span></td><td>No hace falta: se reintenta hasta que funcione</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Tácticas de compensación a nivel de datos</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Táctica</th><th>Qué hace</th><th>En FleetCore</th><th>Qué evita</th></tr></thead>
+        <tbody>
+          <tr><td><b>Transacción compensatoria</b></td><td>Deshace el efecto de un paso ya confirmado con otra operación de negocio. No borra: registra la reversa.</td><td><code>liberar(reserva)</code>, <code>quitar_parada</code>. Liquidación ya tenía <code>reversar</code> desde la sesión 4.</td><td>Datos a medias en varios servicios</td></tr>
+          <tr><td><b>Bloqueo semántico</b></td><td>Un estado intermedio visible que los demás respetan.</td><td>Una asignación PENDIENTE no aparece en la app y otro despachador no la puede tomar.</td><td>Lecturas sucias: actuar sobre algo que se va a deshacer</td></tr>
+          <tr><td><b>Clave de idempotencia</b></td><td>Repetir la misma solicitud no repite el efecto: el receptor guarda la clave y devuelve el resultado anterior.</td><td><code>881:reservar</code>. El reintento por timeout no reserva dos veces.</td><td>Duplicados por reintentos</td></tr>
+          <tr><td><b>Orden: pivote y reintentables</b></td><td>Lo que puede fallar va antes del paso irreversible; lo que va después debe poder reintentarse hasta que funcione.</td><td>Notificar al conductor va después de reservar y de agregar la parada.</td><td>Tener que compensar lo que no se puede compensar</td></tr>
+          <tr><td><b>Actualización conmutativa</b></td><td>Operaciones que dan lo mismo en cualquier orden: sumar y restar en vez de asignar un valor.</td><td><code>reservadas += 4</code> y no <code>reservadas = 12</code>.</td><td>Actualizaciones perdidas entre sagas concurrentes</td></tr>
+          <tr><td><b>Versión o relectura</b></td><td>Antes de escribir, se comprueba que el dato no cambió desde que se leyó (concurrencia optimista).</td><td>Si el vehículo pasó a "en taller" mientras corría la saga, la reserva falla con 409.</td><td>Decisiones con datos viejos</td></tr>
+          <tr><td><b>Estado de la saga persistido</b></td><td>El orquestador guarda en qué paso va, en la misma transacción local de cada paso.</td><td><code>registrar_paso</code> en el esquema de Despacho.</td><td>Sagas colgadas si el orquestador se reinicia</td></tr>
+          <tr><td><b>Conciliación periódica</b></td><td>Un proceso compara servicios y repara lo que se escapó a todo lo anterior.</td><td>Cada 15 min: reservas sin asignación confirmada se liberan.</td><td>Inconsistencias silenciosas que se acumulan</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="two">
+        <div class="panel">
+          <h3>Orquestada</h3>
+          <p>Un coordinador (aquí Despacho) llama a cada participante y decide qué compensar. El flujo se lee en un solo archivo y es fácil de auditar. El coordinador conoce a todos.</p>
+        </div>
+        <div class="panel">
+          <h3>Coreografiada</h3>
+          <p>No hay coordinador: cada servicio reacciona a lo que hicieron los otros. Necesita una forma de avisar sin llamar directamente. Es el tema de la próxima sesión.</p>
+        </div>
+      </div>
+
+      <h3>¿Vale la pena separar Vehículos?</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Criterio</th><th>Posiciones</th><th>Vehículos</th></tr></thead>
+        <tbody>
+          <tr><td>¿Carga distinta del resto, con cifra?</td><td class="yes">Sí: 400/s y 3,5 GB al día</td><td class="no">No: un CRUD</td></tr>
+          <tr><td>¿Su fallo debe aislarse?</td><td class="yes">Sí: tumbó el panel</td><td class="no">No hay evidencia</td></tr>
+          <tr><td>¿Transacciones con otros servicios?</td><td class="yes">Ninguna: solo agrega</td><td class="no">Sí: asignar exige una saga</td></tr>
+          <tr><td>¿Un equipo que lo necesite aparte?</td><td class="yes">Puede tenerlo</td><td class="no">Es el mismo equipo de Despacho</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout">
+        <span class="k">La idea que debe quedar</span>
+        <p>Se separa donde no hay transacciones con otros y sí hay una presión con cifra. Si separar obliga a escribir una saga para la operación más común, ese corte probablemente está mal puesto. Vehículos se queda en Despacho.</p>
+      </div>
+    </section>
+
+    <!-- 7. FALACIAS -->
+    <section id="falacias" data-view hidden>
+      <div class="eyebrow">Momento 7 · 10 min</div>
+      <h2>Las cinco falacias que faltaban</h2>
+      <p class="lead">En la sesión 4 vimos tres: la red es confiable, la latencia es cero y transportar no cuesta. Con más servicios, una pieza que recibe desde internet y réplicas que aparecen y desaparecen, salen las otras cinco. Cada una tiene una pieza de la anatomía que la responde.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Falacia</th><th>Dónde aparece en FleetCore v4</th><th>Qué la responde</th></tr></thead>
+        <tbody>
+          <tr><td><b>La red es segura</b></td><td>NavSat envía desde internet a <code>/navsat</code>. Adentro, cualquier contenedor comprometido podría llamar a Liquidación.</td><td>Gateway con firma HMAC e IP permitidas; tokens validados; mTLS del mesh entre servicios</td></tr>
+          <tr><td><b>La topología no cambia</b></td><td>Posiciones pasa de 2 a 8 réplicas en el pico y vuelve a 2. Las direcciones cambian cada vez.</td><td>Descubrimiento de servicios: se llama a <code>posiciones.fleetcore.svc</code>, nunca a una IP</td></tr>
+          <tr><td><b>Hay un solo administrador</b></td><td>NavSat opera su lado, el proveedor de nube la red y otro equipo la base. Cuando algo se pone lento, ¿de quién es?</td><td>Trazas y métricas por servicio; acuerdos de nivel de servicio con NavSat</td></tr>
+          <tr><td><b>El ancho de banda es infinito</b></td><td>El mapa trae 2.000 posiciones (unos 300 KB). Con 10 despachadores que lo refrescan cada 2 s: 1,5 MB/s, unos 65 GB en una jornada de 12 horas.</td><td>Mandar solo lo que cambió o solo el área visible. En la próxima sesión, avisar en vez de preguntar</td></tr>
+          <tr><td><b>La red es homogénea</b></td><td>NavSat con su formato y sus unidades; conductores en redes móviles que se cortan; servicios en Django y FastAPI.</td><td>Capa anticorrupción; contratos explícitos (OpenAPI); formatos estándar</td></tr>
+        </tbody>
+      </table></div>
+      <div class="panel">
+        <h3>El monolito distribuido</h3>
+        <p>Es lo que resulta cuando se paga el costo de la red y no se obtiene la independencia. Síntomas:</p>
+        <ul style="margin:0;padding-left:18px">
+          <li>Para sacar un cambio hay que desplegar varios servicios a la vez.</li>
+          <li>Una librería "común" con los modelos de todos.</li>
+          <li>Una pantalla que llama a cinco servicios en cadena y falla si cualquiera falla.</li>
+          <li>Servicios que escriben en las tablas de otros.</li>
+        </ul>
+        <p style="margin-top:8px"><b>Pregunta:</b> ¿cuál de estos síntomas tendría FleetCore si hubiera separado Vehículos?</p>
+      </div>
+    </section>
+
+    <!-- 8. FICHAS -->
+    <section id="ficha" data-view hidden>
+      <div class="eyebrow">Momento 8 · 5 min · Referencia</div>
+      <h2>Fichas: microservicios y saga</h2>
+      <p class="muted">Microservicios responde la pregunta de despliegue y también la de datos. La saga es el patrón que aparece en cuanto los datos se separan.</p>
+      <div class="style-tabs" role="tablist" id="ficha-tabs">
+        <button type="button" role="tab" data-f="micro">Microservicios</button>
+        <button type="button" role="tab" data-f="saga">Patrón saga</button>
+      </div>
+
+      <div class="ficha" data-ficha="micro"><dl>
+        <dt>Componentes principales</dt>
+        <dd><ul>
+          <li>Servicios pequeños, cada uno dueño de una capacidad del negocio y de sus datos, que se despliegan y escalan por separado.</li>
+          <li>Un almacén por servicio, incluso de tecnologías distintas.</li>
+          <li>Un API gateway o un BFF (<i>backend for frontend</i>, uno por tipo de cliente) delante.</li>
+          <li>Plataforma compartida: identidad, secretos, descubrimiento, observabilidad y, a menudo, un service mesh.</li>
+          <li>Un orquestador de contenedores que mantiene las réplicas vivas y las escala.</li>
+        </ul></dd>
+        <dt>Qué va en cada pieza</dt>
+        <dd><div class="tbl"><table>
+          <thead><tr><th>Pieza</th><th>Sí va</th><th>No va</th></tr></thead>
+          <tbody>
+            <tr><td>Servicio</td><td>Una capacidad completa: su API, su lógica, sus datos</td><td>Una sola tabla o una función suelta; lógica de otro servicio</td></tr>
+            <tr><td>Almacén propio</td><td>Los datos que solo él escribe y lee directamente</td><td>Acceso de otros servicios a sus tablas</td></tr>
+            <tr><td>API gateway / BFF</td><td>TLS, validación de tokens, límites de tasa, enrutamiento, correlación</td><td>Reglas de negocio, orquestar sagas</td></tr>
+            <tr><td>Service mesh</td><td>mTLS, timeouts, reintentos, circuit breaker, telemetría de red</td><td>Decidir si una operación se puede reintentar</td></tr>
+            <tr><td>Plataforma</td><td>Despliegue, réplicas, salud, secretos, descubrimiento</td><td>Configuración escrita a mano en cada servicio</td></tr>
+          </tbody>
+        </table></div></dd>
+        <dt>Cómo se comunican</dt>
+        <dd><p>Por la red y solo por API: HTTP con JSON, o gRPC entre servicios. Nunca leyendo la base de otro. Lo que antes era una transacción entre módulos pasa a ser una saga. Lo que antes era un JOIN pasa a ser una composición de llamadas o una copia local de datos ajenos. La comunicación por eventos, que reduce las esperas entre servicios, es el tema de la sesión 6.</p></dd>
+        <dt>Cómo se ve en código</dt>
+        <dd><p>Lo que lo delata: el servicio no tiene credenciales para ninguna base que no sea la suya, y lo que necesita de otros lo pide por un adaptador.</p>
+<pre class="code" data-lang="py"># posiciones/config.py
+DATABASE_URL = secreto("posiciones/db")     # solo su base; no conoce la de Despacho
+
+# despacho/adaptadores/salida/posiciones.py
+class PosicionesHTTP:                       # lo ajeno, siempre por API
+    def ultimas(self, vehiculos): ...</pre></dd>
+        <dt>Estructura de carpetas</dt>
+        <dd><pre class="tree">fleetcore/
+├── servicios/
+│   ├── despacho/          <span class="c"># Django · incluye vehículos</span>
+│   ├── ruteo/             <span class="c"># FastAPI</span>
+│   ├── liquidacion/       <span class="c"># Django · limpia</span>
+│   └── posiciones/        <span class="c"># FastAPI · TimescaleDB propia</span>
+│       ├── entrada/
+│       ├── anticorrupcion/
+│       └── almacen/
+├── contratos/             <span class="c"># OpenAPI de cada API</span>
+└── plataforma/
+    ├── gateway/kong.yaml
+    ├── mesh/              <span class="c"># VirtualService, políticas mTLS</span>
+    ├── observabilidad/    <span class="c"># colector, tableros, alertas</span>
+    └── k8s/               <span class="c"># un despliegue por servicio</span></pre></dd>
+        <dt>Cuándo escogerlo</dt>
+        <dd><ul>
+          <li>Una parte con carga muy distinta del resto, medida con cifras.</li>
+          <li>Una parte cuyo fallo no puede arrastrar a las demás.</li>
+          <li>Datos con necesidades propias: volumen, retención, tecnología.</li>
+          <li>Equipos autónomos que deben desplegar y operar por su cuenta.</li>
+          <li>Hay capacidad para operar la plataforma: sin ella, el costo se come el beneficio.</li>
+        </ul></dd>
+        <dt>Limitaciones</dt>
+        <dd><ul>
+          <li>Las ocho falacias, todas a la vez.</li>
+          <li>Consistencia eventual y sagas donde antes había transacciones.</li>
+          <li>Consultas cruzadas que pasan a ser composición de APIs o copias de datos.</li>
+          <li>Plataforma que hay que operar: gateway, mesh, observabilidad, identidad.</li>
+          <li>Pruebas de punta a punta difíciles; hacen falta pruebas de contrato.</li>
+          <li>Un mal corte produce un monolito distribuido, peor que el monolito original.</li>
+        </ul></dd>
+        <dt>Herramientas</dt>
+        <dd data-tools="micro"></dd>
+      </dl></div>
+
+      <div class="ficha" data-ficha="saga" hidden><dl>
+        <dt>Qué es</dt>
+        <dd><p>Una transacción de negocio que abarca varios servicios, hecha como una secuencia de transacciones locales. Si un paso falla, se ejecutan compensaciones de los pasos anteriores en orden inverso. El término viene de Hector Garcia-Molina y Kenneth Salem (1987), para transacciones largas en bases de datos.</p></dd>
+        <dt>Componentes</dt>
+        <dd><ul>
+          <li>Pasos, cada uno una transacción local en un servicio.</li>
+          <li>Una compensación por cada paso compensable.</li>
+          <li>Un estado de la saga persistido: en qué paso va y qué falta deshacer.</li>
+          <li>Un coordinador (orquestada) o un acuerdo de reacciones (coreografiada).</li>
+        </ul></dd>
+        <dt>Tipos de paso</dt>
+        <dd><div class="tbl"><table>
+          <thead><tr><th>Tipo</th><th>Significado</th><th>Regla</th></tr></thead>
+          <tbody>
+            <tr><td><span class="kind c">compensable</span></td><td>Se puede deshacer con otra operación</td><td>Va antes del pivote</td></tr>
+            <tr><td><span class="kind p">pivote</span></td><td>El punto de no retorno: si se confirma, la saga termina</td><td>Uno solo</td></tr>
+            <tr><td><span class="kind r">reintentable</span></td><td>No puede fallar de forma definitiva si se reintenta</td><td>Va después del pivote y es idempotente</td></tr>
+          </tbody>
+        </table></div></dd>
+        <dt>Cómo se ve en código</dt>
+        <dd><p>Lo que la delata: una lista de pasos con su compensación, un estado PENDIENTE visible y una clave de idempotencia en cada llamada.</p>
+<pre class="code" data-lang="py">Paso("reservar", vehiculos.reservar, compensar=vehiculos.liberar)
+vehiculos.reservar(asignacion, clave="881:reservar")</pre></dd>
+        <dt>Cuándo usarla</dt>
+        <dd><ul>
+          <li>Una operación del negocio tiene que cambiar datos en dos o más servicios con bases distintas.</li>
+          <li>Cada paso tiene una reversa con sentido de negocio.</li>
+          <li>El negocio acepta estados intermedios visibles durante segundos o minutos.</li>
+        </ul></dd>
+        <dt>Limitaciones</dt>
+        <dd><ul>
+          <li>Sin aislamiento: hay que diseñar contra lecturas sucias y actualizaciones perdidas.</li>
+          <li>Cada paso necesita su compensación, sus pruebas y su idempotencia.</li>
+          <li>Algunas acciones no se pueden deshacer (un correo enviado, un pago a un tercero).</li>
+          <li>Si muchas operaciones comunes exigen saga, las fronteras entre servicios probablemente están mal.</li>
+        </ul></dd>
+        <dt>Herramientas</dt>
+        <dd data-tools="saga"></dd>
+      </dl></div>
+    </section>
+
+    <!-- 9. PROYECTO -->
+    <section id="proyecto" data-view hidden>
+      <div class="eyebrow">Momento 9 · 8 min · Por equipo</div>
+      <h2>¿Alguna parte de su proyecto pasa el filtro?</h2>
+      <p class="lead">Una fila por cada parte que alguien del equipo quiera separar como microservicio. El veredicto sale de las respuestas. "Ninguna" es una respuesta válida y es la más común.</p>
+      <div class="panel ws sheet">
+        <div class="toolbar" style="justify-content:space-between">
+          <h3>Hoja del equipo</h3>
+          <div class="toolbar">
+            <button type="button" class="btn ghost" id="cand-add">Agregar parte</button>
+            <button type="button" class="btn" id="ws-copy">Copiar hoja</button>
+            <span class="toast" id="ws-toast" role="status"></span>
+          </div>
+        </div>
+        <div class="tbl">
+          <table class="compact">
+            <thead><tr><th style="width:16%">Parte</th><th style="width:22%">Carga distinta, con cifra</th><th>¿Su fallo debe aislarse?</th><th>¿Transacciones con otras partes?</th><th style="width:14%">Equipo dueño</th><th>Veredicto</th><th></th></tr></thead>
+            <tbody id="cand"></tbody>
+          </table>
+        </div>
+        <label>Nueva frase de "Despliegue" para su retrato<textarea id="ws-retrato" placeholder="Nuestro sistema se despliega como…"></textarea></label>
+        <p class="muted" style="font-size:var(--s-sm)">La primera fila es un ejemplo con Posiciones; reemplácenla. Se guarda solo en este navegador. Copien la hoja y péguenla en el canal del curso.</p>
+      </div>
+    </section>
+
+    <!-- 10. CIERRE -->
+    <section id="cierre" data-view hidden>
+      <div class="eyebrow">Momento 10 · 5 min</div>
+      <h2>Posiciones tiene nuevos interesados</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Versión</th><th>Código</th><th>Despliegue</th><th>Comunicación</th></tr></thead>
+        <tbody>
+          <tr><td>v3</td><td>Un estilo por módulo</td><td>Tres servicios, una base con dueños</td><td>Pide y espera, por la red</td></tr>
+          <tr><td>v4</td><td>Un estilo por módulo; anticorrupción en la entrada de NavSat</td><td><b>Tres servicios y un microservicio con datos propios, detrás de un gateway</b></td><td>Pide y espera; NavSat empuja</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout hold">
+        <span class="k">Todavía no se resuelve</span>
+        <p>Hoy cada servicio que quiere posiciones tiene que preguntarle a Posiciones, y si Posiciones quisiera avisar algo, tendría que llamar a cada interesado. ¿Qué pasa cuando aparecen cinco interesados más? ¿Y con las 500 posiciones del buffer de una réplica que se cae? La próxima sesión se abre el Sobre 5.</p>
+      </div>
+    </section>
+
+    <!-- 11. SOBRE 5 -->
+    <section id="sobre-5" data-view hidden>
+      <div class="eyebrow">Se abre al inicio de la sesión 6</div>
+      <h2>Sobre 5</h2>
+      <div data-seal="sobre5"></div>
+    </section>
+  </main>
+</div>
+
+<template id="tpl-sobre4">
+  <div class="opened">
+    <p class="lead">FleetCore firma con una cadena de supermercados y pasa de 120 a 2.000 vehículos. NavSat deja de responder consultas y ahora <b>envía</b> la posición de cada vehículo cada 5 segundos. La recepción de posiciones vive dentro del servicio de Despacho.</p>
+    <div class="panel">
+      <h3>Lo que pasó la semana pasada</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>2.000 vehículos cada 5 segundos son unas 400 posiciones por segundo, sostenidas.</li>
+        <li>En la hora de despacho, NavSat reenvía en lote lo que tenía retrasado y el ritmo se triplica: unas 1.200 por segundo.</li>
+        <li>En uno de esos picos, los procesos de Despacho se ocuparon recibiendo posiciones y el panel del despachador dejó de responder durante 12 minutos.</li>
+      </ul>
+    </div>
+    <div class="callout hold">
+      <span class="k">Restricción nueva</span>
+      <p>La recepción de posiciones debe poder crecer por su cuenta, y una falla o un pico en ella no puede dejar sin servicio al despachador.</p>
+    </div>
+    <div class="panel">
+      <h3>Preguntas para el equipo</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>¿Qué parte de Despacho necesita escalar? ¿Todo Despacho?</li>
+        <li>Si separan solo la recepción de posiciones, ¿dónde guarda los datos? ¿Quién es su dueño?</li>
+        <li>¿Qué cuesta tener un servicio más? Comparen con lo que vimos en la sesión 4.</li>
+      </ul>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-sobre5">
+  <div class="opened">
+    <p class="lead">Las posiciones se volvieron el dato más pedido de FleetCore. Tres áreas las quieren para cosas nuevas, y ninguna es parte de recibirlas.</p>
+    <div class="panel">
+      <h3>Lo que piden</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li><b>Despacho:</b> una alerta cuando un vehículo se sale más de 500 m de su ruta o se queda quieto más de 10 minutos.</li>
+        <li><b>Analítica:</b> todas las posiciones del día, para estimar mejor los tiempos de entrega.</li>
+        <li><b>Seguros:</b> un registro de cada vez que un vehículo pasa de 80 km/h.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Lo que pasó</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>El equipo de Posiciones agregó una llamada HTTP a Despacho por cada posición, para las alertas. En el siguiente pico de 1.200 por segundo, Despacho tardó en responder y la recepción se frenó.</li>
+        <li>Una réplica de Posiciones se reinició y se perdieron unos 40 segundos de posiciones que estaban en memoria.</li>
+      </ul>
+    </div>
+    <div class="callout hold">
+      <span class="k">Restricción nueva</span>
+      <p>Debe poderse agregar un interesado nuevo sin modificar ni desplegar Posiciones, y un interesado lento o caído no puede frenar la recepción ni hacer perder posiciones.</p>
+    </div>
+    <div class="panel">
+      <h3>Preguntas para el equipo</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>¿Quién debería conocer a quién: Posiciones a sus interesados, o al revés?</li>
+        <li>¿Dónde esperan las posiciones mientras un interesado está caído?</li>
+        <li>¿Qué cambia si Posiciones deja de preguntar "¿lo recibiste?" y solo avisa "pasó esto"?</li>
+      </ul>
+    </div>
+  </div>
+</template>
+
+<script>
+/* ---------- Rutas por hash ---------- */
+const views = [...document.querySelectorAll('[data-view]')];
+const navLinks = [...document.querySelectorAll('nav.tabs a, .agenda a')];
+function show() {
+  const id = (location.hash || '#retomar').slice(1);
+  const target = views.find(v => v.id === id) || views[0];
+  views.forEach(v => { v.hidden = v !== target; });
+  navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + target.id ? 'true' : 'false'));
+  const t = document.querySelector('nav.tabs a[aria-current="true"]');
+  if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+window.addEventListener('hashchange', () => { show(); window.scrollTo(0, 0); });
+show();
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- Calculadora de posiciones ---------- */
+const nf = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 1 });
+const GP = ['veh', 'int', 'pico', 'bytes', 'dias'];
+const gpSaved = store.get('b4s5-gp', null);
+if (gpSaved) GP.forEach(k => { if (gpSaved[k] !== undefined) document.getElementById('gp-' + k).value = gpSaved[k]; });
+function gps() {
+  const v = Object.fromEntries(GP.map(k => [k, Math.max(0, parseFloat(document.getElementById('gp-' + k).value) || 0)]));
+  store.set('b4s5-gp', v);
+  const seg = v.int ? v.veh / v.int : 0, dia = seg * 86400, gb = dia * v.bytes / 1e9, total = gb * Math.max(1, v.dias);
+  document.getElementById('gp-seg').textContent = nf.format(seg) + ' por segundo';
+  document.getElementById('gp-max').textContent = nf.format(seg * Math.max(1, v.pico)) + ' por segundo';
+  document.getElementById('gp-dia').textContent = nf.format(Math.round(dia));
+  document.getElementById('gp-gb').textContent = nf.format(gb) + ' GB';
+  document.getElementById('gp-total').textContent = nf.format(total) + ' GB';
+  document.getElementById('gp-vs').textContent = gb ? nf.format(gb / 2.1) + ' veces, cada día' : '—';
+}
+GP.forEach(k => document.getElementById('gp-' + k).addEventListener('input', gps));
+gps();
+
+/* ---------- Ayudas de dibujo ---------- */
+const T = (x, y, cls, fill, txt, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}" fill="${fill}">${txt}</text>`;
+function box(x, y, w, h, fill, ink, name, kind, lines = []) {
+  const cx = x + w / 2, top = lines.length ? y + 30 : y + h / 2 - 2;
+  let t = T(cx, top, 't-name', ink, name) + (kind ? T(cx, top + 18, 't-kind', ink, kind) : '');
+  lines.forEach((l, i) => t += T(cx, top + 42 + i * 16, 't-desc', ink, l));
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}"/>` + t;
+}
+function person(cx, y, name, line) {
+  return `<circle cx="${cx}" cy="${y - 20}" r="22" fill="var(--person)"/><rect x="${cx - 85}" y="${y}" width="170" height="90" rx="20" fill="var(--person)"/>` +
+    T(cx, y + 34, 't-name', 'var(--accent-ink)', name) + T(cx, y + 52, 't-kind', 'var(--accent-ink)', '[Persona]') + T(cx, y + 72, 't-desc', 'var(--accent-ink)', line);
+}
+let MK = 'arr';
+const arrow = (d, o = {}) => `<path d="${d}" fill="none" stroke="${o.color || 'var(--muted)'}" stroke-width="1.6" ${o.dash ? 'stroke-dasharray="6 4"' : ''} marker-end="url(#${MK})"/>`;
+const rel = (x, y, a, b, anchor = 'middle') => T(x, y, 't-rel', 'var(--ink)', a, anchor) + (b ? T(x, y + 15, 't-tech', 'var(--muted)', b, anchor) : '');
+const defs = () => `<defs><marker id="${MK}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>`;
+const cyl = (x, w, y, h) => `<path d="M${x},${y} a${w / 2},14 0 0,1 ${w},0 v${h} a${w / 2},14 0 0,1 -${w},0 z" fill="var(--db)"/><ellipse cx="${x + w / 2}" cy="${y}" rx="${w / 2}" ry="14" fill="none" stroke="var(--accent-ink)" stroke-opacity=".45"/>`;
+
+/* v3 frente a v4: compartimentos */
+function bulkhead() {
+  MK = 'arr-bulk';
+  let s = `<svg viewBox="0 0 1180 520" role="img" aria-label="La recepción de posiciones dentro de Despacho en v3 y separada en v4">` + defs();
+  s += T(40, 30, 't-name', 'var(--ink)', 'v3 · la recepción vive en Despacho', 'start');
+  s += `<rect x="40" y="50" width="480" height="340" rx="10" fill="var(--slate-soft)" stroke="var(--rule)"/>`;
+  s += T(280, 80, 't-name', 'var(--ink)', 'Servicio Despacho') + T(280, 98, 't-kind', 'var(--muted)', '[Django · 4 procesos compartidos]');
+  [['Panel del despachador', 70, 120], ['API app conductores', 290, 120], ['Entregas', 70, 196], ['Vehículos', 290, 196]].forEach(([n, x, y]) => s += box(x, y, 200, 56, 'var(--accent)', 'var(--accent-ink)', n, ''));
+  s += `<rect x="70" y="272" width="420" height="56" rx="8" fill="var(--seal-soft)" stroke="var(--seal)" stroke-width="2"/>` + T(280, 305, 't-name', 'var(--seal)', 'Recepción de posiciones');
+  s += T(300, 366, 't-desc', 'var(--muted)', 'comparten procesos, memoria y conexiones a la base');
+  s += box(40, 430, 200, 64, 'var(--ext)', 'var(--ext-ink)', 'NavSat', '[Sistema externo]');
+  s += arrow('M100,430 V332', { color: 'var(--seal)' }) + T(112, 414, 't-tech', 'var(--seal)', '1.200 posiciones/s en el pico', 'start');
+  s += `<line x1="590" y1="20" x2="590" y2="500" stroke="var(--rule)" stroke-dasharray="4 6"/>`;
+  s += T(640, 30, 't-name', 'var(--ink)', 'v4 · Posiciones, aparte', 'start');
+  s += `<rect x="640" y="50" width="260" height="250" rx="10" fill="var(--slate-soft)" stroke="var(--rule)"/>`;
+  s += T(770, 80, 't-name', 'var(--ink)', 'Servicio Despacho');
+  [['Panel del despachador', 110], ['API app conductores', 164], ['Entregas y vehículos', 218]].forEach(([n, y]) => s += box(660, y, 220, 44, 'var(--accent)', 'var(--accent-ink)', n, ''));
+  s += T(770, 284, 't-desc', 'var(--muted)', 'el pico ya no llega aquí');
+  s += box(950, 40, 200, 60, 'var(--ext)', 'var(--ext-ink)', 'NavSat', '[Sistema externo]');
+  s += `<rect x="956" y="186" width="210" height="130" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="948" y="178" width="210" height="130" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>`;
+  s += box(940, 170, 210, 130, 'var(--accent)', 'var(--accent-ink)', 'Servicio Posiciones', '[FastAPI · 2 a 8 réplicas]', ['recibe, traduce y', 'escribe en lote']);
+  s += arrow('M1050,100 V166') + T(1062, 138, 't-tech', 'var(--muted)', '1.200/s', 'start');
+  s += arrow('M900,236 H936') + T(918, 226, 't-tech', 'var(--muted)', 'últimas');
+  s += cyl(955, 190, 384, 64) + arrow('M1050,318 V368');
+  s += T(1050, 420, 't-name', 'var(--accent-ink)', 'TimescaleDB') + T(1050, 438, 't-kind', 'var(--accent-ink)', '[solo Posiciones · 30 días]');
+  return s + '</svg>';
+}
+document.getElementById('dg-bulk').innerHTML = bulkhead();
+
+/* ---------- Anatomía ---------- */
+const COMP = {
+  gateway: { n: 'API gateway', chip: 'la puerta de entrada',
+    res: 'Un solo punto de entrada desde afuera. Termina TLS, valida el token de cada solicitud, aplica límites de tasa, enruta hacia el servicio correcto y pone un identificador de correlación. Una variante es el BFF: un gateway por tipo de cliente (uno para el panel, otro para la app), cada uno con las respuestas que su pantalla necesita.',
+    no: 'Reglas de negocio, orquestar sagas o traducir modelos de dominio. Un gateway con lógica se vuelve un monolito nuevo en el borde.',
+    v3: 'Cada servicio validaba la sesión por su cuenta y la app conocía la dirección de Despacho.',
+    fc: '<code>/api/panel</code> y <code>/api/app</code> van a Despacho, <code>/api/nomina</code> a Liquidación y <code>/navsat</code> a Posiciones, este último solo desde las IP de NavSat.',
+    tools: 'Kong, NGINX, Envoy Gateway, Traefik; en la nube, AWS API Gateway o Azure API Management. Dentro del framework: Spring Cloud Gateway (Java) y YARP u Ocelot (.NET).' },
+  identidad: { n: 'Proveedor de identidad', chip: 'quién es quién',
+    res: 'Autentica a las personas y emite tokens firmados (OpenID Connect y OAuth 2.0). El gateway y los servicios solo verifican la firma con la llave pública; no guardan contraseñas.',
+    no: 'Una tabla de usuarios y contraseñas en cada servicio. Tampoco consultarlo en cada solicitud: el token se valida localmente.',
+    v3: 'El login de Django en Despacho; los otros servicios confiaban en él.',
+    fc: 'Despachadores, conductores y analistas de nómina inician sesión en el proveedor. El token lleva su rol, y Liquidación solo acepta el rol de nómina.',
+    tools: 'Keycloak (código abierto), Auth0, Microsoft Entra ID, Amazon Cognito.' },
+  mesh: { n: 'Service mesh', chip: 'la red entre servicios',
+    res: 'Un proxy al lado de cada servicio (sidecar) intercepta todo su tráfico. Cifra y autentica cada llamada con mTLS, aplica timeouts, reintentos y circuit breaker, y reporta métricas y trazas de red, todo desde configuración y sin tocar el código.',
+    no: 'Decidir si una operación es segura de reintentar, ni reglas de negocio. Tampoco hace falta con tres servicios: cuesta un proxy por réplica y un plano de control que operar.',
+    v3: 'El timeout y el reintento estaban escritos en <code>EntregasHTTP</code>, distintos en cada servicio.',
+    fc: 'Reintentos y timeout hacia Ruteo, mTLS obligatorio y una regla: solo Despacho puede llamar a Posiciones.',
+    tools: 'Istio (también en modo sin sidecar, "ambient") y Linkerd. Funcionan igual para cualquier lenguaje. Dapr ofrece algo parecido como sidecar de aplicación.' },
+  observabilidad: { n: 'Observabilidad', chip: 'saber qué pasa',
+    res: 'Un colector recibe de todos los servicios logs, métricas y trazas con un mismo identificador de traza (encabezado <code>traceparent</code> de W3C). Encima, tableros, alertas y objetivos de nivel de servicio.',
+    no: 'Logs en archivos dentro del contenedor: se pierden cuando la réplica muere.',
+    v3: 'Un log por servicio, y había que buscar a mano la misma hora en los tres.',
+    fc: 'Una alerta si la recepción de Posiciones supera 2 s de atraso o si el panel pasa de 1 s en el percentil 95.',
+    tools: 'OpenTelemetry (estándar, con SDK para Python, Java, .NET y Node) hacia Prometheus y Grafana para métricas, Loki o Elasticsearch para logs, y Jaeger o Tempo para trazas.' },
+  descubrimiento: { n: 'Descubrimiento de servicios', chip: 'dónde está cada uno',
+    res: 'Un nombre estable para cada servicio, que resuelve a las réplicas vivas en ese momento.',
+    no: 'IPs o puertos escritos en la configuración de cada servicio.',
+    v3: 'Tres direcciones fijas en variables de entorno.',
+    fc: '<code>posiciones.fleetcore.svc</code> apunta a 2 réplicas a las 3 a. m. y a 8 en la hora de despacho.',
+    tools: 'El DNS de Kubernetes; Consul; Eureka con Spring Cloud; la librería de descubrimiento de .NET Aspire.' },
+  secretos: { n: 'Secretos y configuración', chip: 'credenciales fuera del código',
+    res: 'Guarda credenciales de bases, llaves de firma y tokens de terceros; los entrega a cada servicio al arrancar y permite rotarlos.',
+    no: 'Contraseñas en el repositorio, en la imagen del contenedor o compartidas entre servicios.',
+    v3: 'Un archivo <code>.env</code> por servidor.',
+    fc: 'Posiciones recibe solo la credencial de su TimescaleDB y la llave para verificar las firmas de NavSat.',
+    tools: 'HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, Google Secret Manager, Kubernetes Secrets.' },
+  datos: { n: 'Almacén por servicio', chip: 'datos propios',
+    res: 'Cada microservicio es el único que lee y escribe su almacén. Los demás piden por API.',
+    no: 'Que otro servicio lea sus tablas "solo para un reporte".',
+    v3: 'Una base con un esquema por servicio: suficiente entonces.',
+    fc: 'Posiciones con TimescaleDB, porque su volumen, su retención y su forma de consulta son distintos. Los otros tres siguen en la base compartida con esquemas.',
+    tools: 'La tecnología que pida el dato: PostgreSQL, TimescaleDB, Redis, MongoDB. Cada una suma respaldos y monitoreo.' },
+  plataforma: { n: 'Orquestador de contenedores', chip: 'la plataforma',
+    res: 'Despliega cada servicio por separado, mantiene vivas las réplicas, revisa su salud, las reinicia y las escala según la carga.',
+    no: 'Scripts de despliegue a mano por servidor.',
+    v3: 'Tres pipelines que copiaban a servidores fijos.',
+    fc: 'Un autoescalador horizontal sube Posiciones de 2 a 8 réplicas cuando su CPU pasa del 60 %.',
+    tools: 'Kubernetes (EKS, AKS, GKE) o servicios administrados como AWS ECS, Azure Container Apps y Google Cloud Run.' }
+};
+const COMP_ORDER = ['gateway', 'identidad', 'mesh', 'observabilidad', 'descubrimiento', 'secretos', 'datos', 'plataforma'];
+function svc(x, y, name, tech, lines, stack) {
+  let s = '';
+  if (stack) s += `<rect x="${x + 16}" y="${y + 16}" width="220" height="120" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="${x + 8}" y="${y + 8}" width="220" height="120" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>`;
+  s += box(x, y, 220, 120, 'var(--accent)', 'var(--accent-ink)', name, tech, lines);
+  s += `<g class="comp" data-comp="mesh"><rect x="${x + 150}" y="${y + 106}" width="64" height="22" rx="4" fill="var(--surface)" stroke="var(--slate)"/>${T(x + 182, y + 121, 't-kind', 'var(--ink)', 'proxy')}</g>`;
+  return s;
+}
+function platBox(id, x, y, w, h, name, lines) {
+  let t = T(x + w / 2, y + 28, 't-name', 'var(--ink)', name);
+  lines.forEach((l, i) => t += T(x + w / 2, y + 50 + i * 17, 't-desc', 'var(--muted)', l));
+  return `<g class="comp" data-comp="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--slate-soft)" stroke="var(--slate)"/>${t}</g>`;
+}
+function anatomy() {
+  MK = 'arr-anat';
+  let s = `<svg viewBox="0 0 1200 760" role="img" aria-label="Anatomía de FleetCore v4: gateway, servicios con sus proxies, almacenes y plataforma">` + defs();
+  s += `<g class="comp" data-comp="plataforma"><rect x="390" y="30" width="790" height="600" rx="10" fill="none" stroke="var(--slate)" stroke-width="1.5" stroke-dasharray="7 5"/>${T(406, 616, 't-name', 'var(--ink)', 'Clúster Kubernetes', 'start')}${T(560, 616, 't-kind', 'var(--muted)', '[réplicas, salud, autoescalado]', 'start')}</g>`;
+  s += person(105, 80, 'Despachador', 'Panel web');
+  s += person(105, 260, 'Conductor', 'App móvil');
+  s += box(20, 440, 170, 80, 'var(--ext)', 'var(--ext-ink)', 'NavSat', '[Sistema externo]');
+  s += `<g class="comp" data-comp="gateway"><rect x="240" y="50" width="110" height="500" rx="8" fill="var(--accent)"/>${T(295, 280, 't-name', 'var(--accent-ink)', 'API')}${T(295, 298, 't-name', 'var(--accent-ink)', 'gateway')}${T(295, 318, 't-kind', 'var(--accent-ink)', '[Kong]')}</g>`;
+  s += arrow('M190,125 H236') + arrow('M190,305 H236') + arrow('M190,480 H236') + T(213, 500, 't-tech', 'var(--muted)', 'firmado');
+  s += `<g class="comp" data-comp="identidad"><rect x="210" y="650" width="170" height="90" rx="8" fill="var(--slate-soft)" stroke="var(--slate)"/>${T(295, 686, 't-name', 'var(--ink)', 'Identidad')}${T(295, 706, 't-kind', 'var(--muted)', '[Keycloak · OIDC]')}</g>`;
+  s += arrow('M295,646 V554', { dash: true }) + T(285, 600, 't-tech', 'var(--muted)', 'llaves públicas', 'end');
+  s += svc(420, 60, 'Despacho', '[Django]', ['Entregas, vehículos,', 'panel y API de la app']);
+  s += svc(700, 60, 'Ruteo', '[FastAPI]', ['Asignación de rutas']);
+  s += svc(420, 250, 'Liquidación', '[Django]', ['Pagos a conductores']);
+  s += svc(700, 250, 'Posiciones', '[FastAPI]', ['Recibe y traduce;', '2 a 8 réplicas'], true);
+  s += arrow('M350,110 H416') + arrow('M350,300 H416') + arrow('M350,225 H790 V246');
+  s += arrow('M640,95 H696') + arrow('M530,250 V184') + T(540, 222, 't-tech', 'var(--muted)', 'entregas', 'start');
+  s += arrow('M640,150 H670 V300 H696') + T(676, 205, 't-tech', 'var(--muted)', 'últimas', 'start');
+  s += cyl(420, 220, 450, 70) + T(530, 494, 't-name', 'var(--accent-ink)', 'PostgreSQL') + T(530, 512, 't-kind', 'var(--accent-ink)', '[un esquema por servicio]');
+  s += arrow('M530,372 V434') + arrow('M420,150 H404 V485 H416');
+  s += `<g class="comp" data-comp="datos">${cyl(700, 220, 450, 70)}${T(810, 494, 't-name', 'var(--accent-ink)', 'TimescaleDB')}${T(810, 512, 't-kind', 'var(--accent-ink)', '[solo Posiciones]')}</g>`;
+  s += arrow('M820,388 V434');
+  s += platBox('observabilidad', 960, 60, 200, 200, 'Observabilidad', ['Colector OpenTelemetry', 'recibe de todos', 'logs · métricas · trazas', 'tableros y alertas']);
+  s += platBox('descubrimiento', 960, 290, 200, 90, 'Descubrimiento', ['DNS del clúster']);
+  s += platBox('secretos', 960, 410, 200, 90, 'Secretos', ['credenciales y llaves']);
+  s += arrow('M920,120 H956', { dash: true });
+  return s + '</svg>';
+}
+document.getElementById('dg-anat').innerHTML = anatomy();
+let compSel = store.get('b4s5-comp', 'gateway');
+if (!COMP[compSel]) compSel = 'gateway';
+document.getElementById('comp-tabs').innerHTML = COMP_ORDER.map(k => `<button type="button" role="tab" data-comp-btn="${k}">${COMP[k].n}</button>`).join('');
+function renderComp() {
+  const c = COMP[compSel];
+  document.querySelectorAll('#dg-anat .comp').forEach(g => g.classList.toggle('sel', g.dataset.comp === compSel));
+  document.querySelectorAll('#comp-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.compBtn === compSel));
+  document.getElementById('comp-card').innerHTML = `<h3>${c.n} <span class="chip">${c.chip}</span></h3>
+    <div class="comp-grid">
+      <div><b>Qué resuelve</b>${c.res}</div>
+      <div><b>Qué no va aquí</b>${c.no}</div>
+      <div><b>Cómo era en v3</b>${c.v3}</div>
+      <div><b>En FleetCore v4</b>${c.fc}</div>
+    </div>
+    <div><b style="font-size:var(--s-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)">Herramientas típicas</b><p style="margin:2px 0 0">${c.tools}</p></div>`;
+  store.set('b4s5-comp', compSel);
+}
+document.getElementById('comp-tabs').addEventListener('click', e => { const b = e.target.closest('[data-comp-btn]'); if (b) { compSel = b.dataset.compBtn; renderComp(); } });
+document.getElementById('dg-anat').addEventListener('click', e => { const g = e.target.closest('.comp'); if (g) { compSel = g.dataset.comp; renderComp(); } });
+renderComp();
+
+/* ---------- Fichas y herramientas ---------- */
+const TOOLS = {
+  micro: {
+    py: { label: 'Python', fw: 'Django · FastAPI', rows: [
+      ['Gateway y BFF', 'Normalmente uno externo (Kong, NGINX, Traefik). Un BFF se escribe como una app FastAPI que compone llamadas a los servicios.'],
+      ['Resiliencia', '<code>httpx</code> con timeout explícito; reintentos con tenacity; circuit breaker con pybreaker o desde el mesh.'],
+      ['Identidad', 'Validar JWT con PyJWT o Authlib; en Django, mozilla-django-oidc o django-allauth contra Keycloak.'],
+      ['Observabilidad', 'OpenTelemetry con instrumentación automática para Django, FastAPI, httpx y psycopg; métricas con prometheus-client.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">Un mismo proyecto Django con varias apps que comparten <code>settings</code> y base, desplegado varias veces, parece microservicios y no lo es.</span>']
+    ] },
+    java: { label: 'Java', fw: 'Spring Boot · Spring Cloud', rows: [
+      ['Gateway y BFF', 'Spring Cloud Gateway, con filtros para tokens, límites de tasa y reescritura de rutas.'],
+      ['Resiliencia', 'Resilience4j: reintento, circuit breaker, bulkhead y limitador, con anotaciones.'],
+      ['Identidad', 'Spring Security OAuth2 Resource Server valida el JWT con la configuración de una línea del emisor.'],
+      ['Observabilidad', 'Micrometer Tracing y Actuator, exportando con OpenTelemetry; o el agente Java de OpenTelemetry sin tocar código.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">Spring Cloud trae su propio descubrimiento (Eureka) y configuración (Config Server); sobre Kubernetes duplican lo que la plataforma ya hace.</span>']
+    ] },
+    cs: { label: 'C#', fw: 'ASP.NET Core · .NET Aspire', rows: [
+      ['Gateway y BFF', 'YARP, el proxy inverso de Microsoft, como gateway o BFF dentro de un proyecto ASP.NET Core; Ocelot como alternativa.'],
+      ['Resiliencia', '<code>Microsoft.Extensions.Http.Resilience</code> (sobre Polly) agrega reintento, timeout y circuit breaker a cada cliente HTTP.'],
+      ['Identidad', '<code>AddAuthentication().AddJwtBearer()</code> contra el emisor OIDC.'],
+      ['Observabilidad', 'OpenTelemetry para .NET; .NET Aspire arma en desarrollo el panel de trazas, logs y métricas de todos los servicios.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">Una solución con un proyecto "Shared" de entidades y <code>DbContext</code> que todos referencian acopla los esquemas.</span>']
+    ] },
+    ts: { label: 'TypeScript', fw: 'NestJS', rows: [
+      ['Gateway y BFF', 'Una app Nest como BFF, o un gateway externo. Nest trae transportes de microservicios (TCP, gRPC, NATS).'],
+      ['Resiliencia', 'Timeout de axios en <code>HttpModule</code>; reintentos y circuit breaker con cockatiel u opossum.'],
+      ['Identidad', '<code>@nestjs/passport</code> con passport-jwt, validando contra las llaves públicas del emisor.'],
+      ['Observabilidad', '<code>@opentelemetry/auto-instrumentations-node</code>; métricas con prom-client.'],
+      ['Dónde deja escapar el estilo', '<span class="warn">En un monorepo de Nest, importar una librería con el código de otra app une sus despliegues sin que se note.</span>']
+    ] }
+  },
+  saga: {
+    py: { label: 'Python', fw: 'Django · FastAPI', rows: [
+      ['Orquestación', 'Temporal (SDK de Python): el flujo se escribe como código, el motor guarda el estado de cada paso y reintenta; las compensaciones se programan en el <code>except</code>.'],
+      ['Alternativas', 'Dapr Workflow; o a mano, como en FleetCore: una tabla de estado de la saga y un proceso que retoma las pendientes.'],
+      ['Lo que asume', 'Que cada participante acepta una clave de idempotencia.'],
+      ['Dónde deja escapar el patrón', '<span class="warn">Las cadenas de Celery encadenan tareas pero no compensan: si la tercera falla, las dos primeras quedan hechas.</span>']
+    ] },
+    java: { label: 'Java', fw: 'Spring Boot', rows: [
+      ['Orquestación', 'Temporal (SDK de Java) trae una clase <code>Saga</code> para registrar compensaciones; Camunda 8 modela la saga en BPMN, con eventos de compensación.'],
+      ['Alternativas', 'Eventuate Tram Sagas (de Chris Richardson) y Axon Framework, ambos sobre mensajería.'],
+      ['Lo que asume', 'Un motor o un broker que hay que operar.'],
+      ['Dónde deja escapar el patrón', '<span class="warn"><code>@Transactional</code> alrededor de una llamada HTTP no la deshace: solo cubre la base local.</span>']
+    ] },
+    cs: { label: 'C#', fw: 'ASP.NET Core', rows: [
+      ['Orquestación', 'MassTransit: máquinas de estado para sagas y <i>routing slips</i> (Courier) con una actividad de compensación por paso. Temporal tiene SDK de .NET.'],
+      ['Alternativas', 'NServiceBus Sagas; Dapr Workflow.'],
+      ['Lo que asume', 'Mensajería por debajo (RabbitMQ, Azure Service Bus): ya es terreno de la sesión 6.'],
+      ['Dónde deja escapar el patrón', '<span class="warn"><code>TransactionScope</code> no se extiende a otro servicio por HTTP.</span>']
+    ] },
+    ts: { label: 'TypeScript', fw: 'NestJS', rows: [
+      ['Orquestación', 'Temporal (SDK de TypeScript): flujos durables con reintentos y compensaciones en código.'],
+      ['Alternativas', 'Dapr Workflow para JavaScript; o a mano con una tabla de estado.'],
+      ['Lo que asume', 'Que cada paso sea idempotente: Temporal puede repetir una actividad.'],
+      ['Dónde deja escapar el patrón', '<span class="warn">Las "sagas" de <code>@nestjs/cqrs</code> convierten eventos en comandos dentro del mismo proceso: no guardan estado ni compensan. El nombre confunde.</span>']
+    ] }
+  }
+};
+const toolSel = { micro: 'py', saga: 'py' };
+function renderTools(kind) {
+  const el = document.querySelector(`[data-tools="${kind}"]`), t = TOOLS[kind][toolSel[kind]];
+  el.innerHTML = `<div class="tool-tabs" role="tablist">${Object.entries(TOOLS[kind]).map(([k, v]) => `<button type="button" role="tab" aria-selected="${k === toolSel[kind]}" data-tool="${k}">${v.label}</button>`).join('')}</div>
+    <p class="mono" style="font-size:var(--s-sm);color:var(--accent)">${t.fw}</p>
+    <div class="tool-card">${t.rows.map(([a, b]) => `<b>${a}</b><div>${b}</div>`).join('')}</div>`;
+}
+['micro', 'saga'].forEach(k => {
+  renderTools(k);
+  document.querySelector(`[data-tools="${k}"]`).addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) { toolSel[k] = b.dataset.tool; renderTools(k); } });
+});
+let fichaSel = 'micro';
+function renderFicha() {
+  document.querySelectorAll('[data-ficha]').forEach(f => f.hidden = f.dataset.ficha !== fichaSel);
+  document.querySelectorAll('#ficha-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.f === fichaSel));
+}
+document.getElementById('ficha-tabs').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { fichaSel = b.dataset.f; renderFicha(); } });
+renderFicha();
+
+/* ---------- Hoja del proyecto ---------- */
+const blankC = () => ({ n: '', cifra: '', aislar: '', tx: '', dueno: '' });
+const exampleC = () => ({ n: 'Ejemplo: Posiciones', cifra: '400/s sostenidas, 3,5 GB al día', aislar: 'si', tx: 'no', dueno: 'Equipo de Posiciones' });
+let cand = store.get('b4s5-cand', null) || [exampleC(), blankC()];
+const candEl = document.getElementById('cand');
+function verdict(r) {
+  if (!r.n.trim()) return ['', ''];
+  if (r.tx === 'si') return ['stop', 'No: exigiría sagas'];
+  if (!r.cifra.trim() && r.aislar !== 'si') return ['stop', 'No: sin presión con cifra'];
+  if (!r.dueno.trim()) return ['stop', 'Todavía no: sin dueño'];
+  if (r.tx !== 'no') return ['', 'Falta responder'];
+  return ['go', 'Candidato a separar'];
+}
+const sel = (f, i, v) => `<select id="cand-${f}-${i}" data-f="${f}" aria-label="${f}"><option value="">—</option><option value="si"${v === 'si' ? ' selected' : ''}>Sí</option><option value="no"${v === 'no' ? ' selected' : ''}>No</option></select>`;
+function renderCand() {
+  candEl.innerHTML = cand.map((r, i) => {
+    const [cls, txt] = verdict(r);
+    return `<tr data-i="${i}"><td><input id="cand-n-${i}" data-f="n" value="${esc(r.n)}" aria-label="Parte"></td><td><input id="cand-cifra-${i}" data-f="cifra" value="${esc(r.cifra)}" aria-label="Cifra"></td><td>${sel('aislar', i, r.aislar)}</td><td>${sel('tx', i, r.tx)}</td><td><input id="cand-dueno-${i}" data-f="dueno" value="${esc(r.dueno)}" aria-label="Dueño"></td><td><span class="verdict ${cls}" data-v>${txt}</span></td><td><button type="button" class="del" aria-label="Eliminar parte">×</button></td></tr>`;
+  }).join('');
+}
+function updRow(tr) { const [cls, txt] = verdict(cand[+tr.dataset.i]); const v = tr.querySelector('[data-v]'); v.className = 'verdict ' + cls; v.textContent = txt; }
+['input', 'change'].forEach(ev => candEl.addEventListener(ev, e => { const f = e.target.dataset.f, tr = e.target.closest('tr[data-i]'); if (f && tr) { cand[+tr.dataset.i][f] = e.target.value; store.set('b4s5-cand', cand); updRow(tr); } }));
+candEl.addEventListener('click', e => { if (!e.target.closest('.del')) return; cand.splice(+e.target.closest('tr').dataset.i, 1); if (!cand.length) cand.push(blankC()); store.set('b4s5-cand', cand); renderCand(); });
+document.getElementById('cand-add').addEventListener('click', () => { cand.push(blankC()); store.set('b4s5-cand', cand); renderCand(); });
+renderCand();
+const retr = document.getElementById('ws-retrato');
+retr.value = store.get('b4s5-retrato', '');
+retr.addEventListener('input', () => store.set('b4s5-retrato', retr.value));
+document.getElementById('ws-copy').addEventListener('click', async () => {
+  const c = s => String(s || '').replace(/\|/g, '/').replace(/\n/g, ' ').trim();
+  const yn = v => v === 'si' ? 'Sí' : v === 'no' ? 'No' : '—';
+  const out = ['| Parte | Carga distinta | ¿Aislar fallo? | ¿Transacciones con otras? | Dueño | Veredicto |', '|---|---|---|---|---|---|',
+    ...cand.filter(r => r.n.trim()).map(r => `| ${c(r.n)} | ${c(r.cifra)} | ${yn(r.aislar)} | ${yn(r.tx)} | ${c(r.dueno)} | ${verdict(r)[1]} |`), '',
+    `- Retrato, despliegue: ${c(retr.value)}`].join('\n');
+  const toast = document.getElementById('ws-toast');
+  try { await navigator.clipboard.writeText(out); toast.textContent = 'Copiado'; }
+  catch { const ta = document.createElement('textarea'); ta.value = out; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast.textContent = 'Copiado'; } catch { toast.textContent = 'Seleccionen y copien manualmente'; } ta.remove(); }
+  setTimeout(() => toast.textContent = '', 2500);
+});
+
+/* ---------- Resaltado de código (estilo VS Code Dark+) ---------- */
+const KW = 'def class return if elif else for in while import from as with try except raise None True False and or not lambda pass async await self continue is';
+function highlight(pre) {
+  const kws = new Set(KW.split(' '));
+  const re = /(#[^\n]*)|(f?"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(@[\w.]+)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)(?=\s*\()|([A-Za-z_]\w*)/g;
+  const src = pre.textContent; let out = '', last = 0, m;
+  const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  while ((m = re.exec(src))) {
+    out += e(src.slice(last, m.index)); last = re.lastIndex;
+    const [, c, s, d, n, f, w] = m;
+    if (c) out += `<span class="${c.includes('←') ? 'hl' : 'c'}">${e(c)}</span>`;
+    else if (s) out += `<span class="s">${e(s)}</span>`;
+    else if (d) out += `<span class="d">${e(d)}</span>`;
+    else if (n) out += `<span class="n">${e(n)}</span>`;
+    else if (f) out += kws.has(f) ? `<span class="k">${e(f)}</span>` : /^[A-Z]/.test(f) ? `<span class="t">${e(f)}</span>` : `<span class="f">${e(f)}</span>`;
+    else if (w) out += kws.has(w) ? `<span class="${/^(return|if|elif|else|for|while|try|except|raise|import|from|await|with|continue)$/.test(w) ? 'k' : 'kw'}">${e(w)}</span>` : /^[A-Z][a-z]/.test(w) ? `<span class="t">${e(w)}</span>` : e(w);
+  }
+  pre.innerHTML = out + e(src.slice(last));
+}
+function plain(pre) {
+  const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  pre.innerHTML = pre.textContent.split('\n').map(l => {
+    const i = l.search(/(^|\s)#\s/);
+    return i < 0 ? e(l) : e(l.slice(0, i)) + `<span class="c">${e(l.slice(i))}</span>`;
+  }).join('\n');
+}
+document.querySelectorAll('pre.code').forEach(p => p.dataset.lang === 'py' ? highlight(p) : plain(p));
+
+/* ---------- Sobres: se abren con un botón ---------- */
+document.querySelectorAll('[data-seal]').forEach(box => {
+  const name = box.dataset.seal, tpl = document.getElementById('tpl-' + name);
+  const open = () => { box.innerHTML = tpl.innerHTML; try { sessionStorage.setItem('open-' + name, '1'); } catch {} };
+  box.innerHTML = '<div class="seal"><p><b>Sobre cerrado.</b> Se abre en clase.</p><div><button class="btn" type="button">Abrir</button></div></div>';
+  box.querySelector('button').addEventListener('click', open);
+  try { if (sessionStorage.getItem('open-' + name)) open(); } catch {}
+});
+</script>
+
+</body></html>

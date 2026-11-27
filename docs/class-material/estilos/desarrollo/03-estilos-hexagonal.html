@@ -1,0 +1,964 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Estilos · Sesión 3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cuaderno de obra. Cabecera con la agenda a escala de tiempo, pestañas fijas por momento de clase, una columna de lectura con tablas y planos que pueden ensancharse. */
+:root {
+  --bg: #eef3f2; --surface: #ffffff; --ink: #16252a; --muted: #536569; --rule: #d3dedd;
+  --accent: #0f766e; --accent-ink: #ffffff; --accent-soft: #d9eeea;
+  --slate: #4b5d6b; --slate-soft: #e3e9ee; --seal: #a14d0b; --seal-soft: #f7e9db;
+  --ext: #64748b; --ext-ink: #ffffff; --person: #0b4f4a; --db: #134e4a;
+  --code-bg: #1e1e1e; --code-fg: #d4d4d4;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --s-xs: 12px; --s-sm: 13.5px; --s-md: 15.5px; --s-lg: 19px; --s-xl: 26px; --s-xxl: clamp(28px, 4.2vw, 40px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1518; --surface: #142126; --ink: #e1ebec; --muted: #94a8ac; --rule: #263a3f;
+    --accent: #2dd4bf; --accent-ink: #062421; --accent-soft: #123430;
+    --slate: #a3b4c2; --slate-soft: #1d2b33; --seal: #f4a259; --seal-soft: #33241a;
+    --ext: #94a3b8; --ext-ink: #0d1518; --person: #5eead4; --db: #2dd4bf;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1518; --surface: #142126; --ink: #e1ebec; --muted: #94a8ac; --rule: #263a3f;
+  --accent: #2dd4bf; --accent-ink: #062421; --accent-soft: #123430;
+  --slate: #a3b4c2; --slate-soft: #1d2b33; --seal: #f4a259; --seal-soft: #33241a;
+  --ext: #94a3b8; --ext-ink: #0d1518; --person: #5eead4; --db: #2dd4bf;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+main section > *, .panel > *, .opened > *, header.top > *, .wrap > * { min-width: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: var(--s-md); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 980px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--f-display); font-stretch: 85%; text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: var(--s-xxl); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: var(--s-xl); font-weight: 750; }
+h3 { font-size: var(--s-lg); font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+.eyebrow { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+
+/* Cabecera */
+header.top { padding-block: 28px 18px; display: grid; gap: 14px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: var(--s-sm); color: var(--muted); }
+.agenda { display: flex; gap: 3px; margin-top: 4px; min-height: 46px; }
+.agenda a { flex: var(--min) 1 0; min-width: 0; text-decoration: none; color: var(--ink); background: var(--surface);
+  border-top: 3px solid var(--rule); padding: 6px 8px; font-size: var(--s-xs); line-height: 1.3; }
+.agenda a b { display: block; font-family: var(--f-mono); font-weight: 500; color: var(--muted); }
+.agenda a span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agenda a[aria-current="true"] { border-top-color: var(--accent); background: var(--accent-soft); }
+
+/* Pestañas */
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule);
+  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+nav.tabs a { flex: none; padding: 11px 14px 10px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: var(--s-sm);
+  border-bottom: 2px solid transparent; white-space: nowrap; }
+nav.tabs a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+nav.tabs a.sealed-tab { color: var(--seal); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main section { padding-block: 26px 60px; display: grid; gap: 22px; }
+.lead { font-size: var(--s-lg); line-height: 1.5; max-width: 60ch; }
+
+/* Bloques */
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; min-width: 0; }
+.callout { border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--accent-soft); border-radius: 0 8px 8px 0; display: grid; gap: 4px; }
+.callout.hold { border-left-color: var(--seal); background: var(--seal-soft); }
+.callout .k { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.two > * { min-width: 0; }
+
+/* Provocación */
+.claim { font-family: var(--f-display); font-stretch: 80%; font-weight: 800; font-size: clamp(30px, 6vw, 54px); line-height: 1.02; letter-spacing: -0.02em; max-width: 18ch; }
+.vote { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.vote button { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 10px; align-items: baseline; }
+.vote button .n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--accent); min-width: 2ch; text-align: right; }
+.vote .reset { font-size: var(--s-sm); font-weight: 500; color: var(--muted); border-style: dashed; }
+.bar { height: 8px; border-radius: 4px; background: var(--slate-soft); display: flex; overflow: hidden; }
+.bar i { display: block; height: 100%; }
+
+/* REST */
+.rest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; }
+@media (max-width: 720px) { .rest { grid-template-columns: 1fr; } }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.steps li button { width: 100%; text-align: left; font: inherit; font-size: var(--s-sm); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 7px 10px; color: var(--muted); cursor: pointer; display: grid; grid-template-columns: 26px 1fr; gap: 6px; }
+.steps li button .ix { font-family: var(--f-mono); color: var(--muted); }
+.steps li.on button { color: var(--ink); }
+.steps li.on button .ix { color: var(--accent); }
+.steps li.cur button { background: var(--accent-soft); border-color: var(--accent); }
+.style-name { font-family: var(--f-mono); font-size: var(--s-lg); color: var(--accent); }
+.tradeoff { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tradeoff div { border-top: 2px solid var(--accent); padding-top: 6px; font-size: var(--s-sm); }
+.tradeoff div.cost { border-top-color: var(--seal); }
+.tradeoff b { display: block; font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.stepper { display: flex; gap: 8px; }
+.btn { font: inherit; font-size: var(--s-sm); font-weight: 600; padding: 8px 14px; border-radius: 7px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* Ejes */
+.axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .axes { grid-template-columns: 1fr; } }
+.axis { border-top: 4px solid var(--accent); background: var(--surface); padding: 14px 16px; border-radius: 0 0 10px 10px; display: grid; gap: 8px; align-content: start; }
+.axis .q { font-size: var(--s-sm); color: var(--muted); }
+.axis ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--f-mono); font-size: var(--s-xs); padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--rule); }
+.chip.base { background: transparent; border-style: dashed; color: var(--muted); }
+
+/* Tablas */
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: var(--s-sm); }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+
+/* Hoja de arqueología */
+.sheet table { min-width: 720px; }
+.sheet td { padding: 6px; }
+.sheet input, .sheet select, .sheet textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; }
+.sheet textarea { resize: vertical; min-height: 54px; }
+.sheet tr.example td { background: var(--slate-soft); }
+.sheet .del { background: transparent; border: 0; color: var(--muted); cursor: pointer; font: inherit; font-size: 18px; padding: 4px 8px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toast { font-size: var(--s-sm); color: var(--accent); }
+
+/* Código */
+pre.code { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+  font-family: var(--f-mono); font-size: 13px; line-height: 1.6; }
+pre.code .k { color: #c586c0; } pre.code .kw { color: #569cd6; } pre.code .s { color: #ce9178; }
+pre.code .c { color: #6a9955; } pre.code .n { color: #b5cea8; } pre.code .f { color: #dcdcaa; }
+pre.code .t { color: #4ec9b0; } pre.code .d { color: #dcdcaa; } pre.code .hl { color: #f4a259; font-weight: 500; }
+pre.tree { margin: 0; font-family: var(--f-mono); font-size: 13px; line-height: 1.6; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; overflow-x: auto; color: var(--ink); }
+pre.tree .c { color: var(--muted); }
+
+/* Diagrama */
+.figure { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px; overflow-x: auto; }
+.figure svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.t-name { font: 600 15px var(--f-body); } .t-kind { font: 11px var(--f-mono); } .t-desc { font: 12px var(--f-body); }
+.t-rel { font: 12px var(--f-body); fill: var(--ink); } .t-tech { font: 11px var(--f-mono); fill: var(--muted); }
+
+/* Fichas */
+.style-tabs, .tool-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.style-tabs button, .tool-tabs button { font: inherit; font-size: var(--s-sm); padding: 7px 12px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.style-tabs button[aria-selected="true"], .tool-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.style-tabs button .lock { font-family: var(--f-mono); font-size: 11px; color: var(--seal); }
+.ficha { display: grid; gap: 14px; }
+.ficha dl { margin: 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.ficha dt, .ficha dd { margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+.ficha dt { font-family: var(--f-mono); font-size: var(--s-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 15px; }
+.ficha dd { display: grid; gap: 8px; min-width: 0; }
+.ficha dt:nth-last-of-type(1), .ficha dd:last-of-type { border-bottom: 0; }
+.ficha dd ul { margin: 0; padding-left: 18px; }
+@media (max-width: 640px) { .ficha dl { grid-template-columns: 1fr; } .ficha dt { border-bottom: 0; padding-bottom: 0; } }
+.locked dd { color: var(--muted); font-style: italic; }
+.tool-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 14px; font-size: var(--s-sm); }
+.tool-card b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 2px; }
+.tool-card .warn { color: var(--seal); }
+@media (max-width: 640px) { .tool-card { grid-template-columns: 1fr; gap: 2px; } .tool-card b { padding-top: 8px; } }
+
+/* Sellos */
+.seal { border: 1px dashed var(--seal); background: var(--seal-soft); border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px; }
+.seal form { display: flex; flex-wrap: wrap; gap: 8px; }
+.seal input { font: inherit; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); min-width: 0; flex: 1 1 200px; max-width: 280px; }
+.seal .err { color: var(--seal); font-size: var(--s-sm); }
+.seal .btn { background: var(--seal); border-color: var(--seal); color: var(--surface); }
+.opened { display: grid; gap: 18px; }
+
+@media (prefers-reduced-motion: no-preference) { .steps li button, nav.tabs a, .agenda a { transition: background .15s, border-color .15s, color .15s; } }
+
+/* Ejercicio REST */
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .how { grid-template-columns: 1fr; } }
+.how div { display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: var(--s-sm); align-items: start; }
+.how b { font-family: var(--f-mono); color: var(--accent); font-weight: 500; }
+.rule { display: grid; gap: 2px; }
+.rule b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+
+/* Pasos de una dinámica */
+ol.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: paso; }
+ol.flow li { counter-increment: paso; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; }
+ol.flow li::before { content: counter(paso); grid-row: span 2; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; color: var(--accent); }
+ol.flow li b { font-weight: 600; }
+ol.flow li span { color: var(--muted); font-size: var(--s-sm); }
+
+/* Retrato */
+.portrait { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 720px) { .portrait { grid-template-columns: 1fr; } }
+.portrait > * { display: grid; gap: 4px; border-top: 3px solid var(--accent); padding-top: 8px; min-width: 0; }
+.portrait b { font-family: var(--f-mono); font-size: var(--s-xs); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.portrait.example { background: var(--slate-soft); border-radius: 8px; padding: 10px; }
+.portrait.example span { font-size: var(--s-sm); }
+.portrait textarea { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; min-height: 64px; resize: vertical; }
+
+/* Pistas plegables */
+details.hints summary { cursor: pointer; font-size: var(--s-md); }
+details.hints[open] summary { margin-bottom: 4px; }
+.sheet table.compact { min-width: 640px; }
+</style>
+<style>
+.view-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.view-tabs button { font: inherit; font-size: var(--s-sm); padding: 7px 12px; border-radius: 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; }
+.view-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.layer { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 14px; border-top: 1px solid var(--rule); padding-top: 14px; }
+.layer:first-child { border-top: 0; padding-top: 0; }
+.layer > header { display: grid; gap: 4px; align-content: start; }
+.layer > header b { font-family: var(--f-display); font-stretch: 85%; font-size: var(--s-lg); }
+.layer > header span { font-size: var(--s-sm); color: var(--muted); }
+.layer > div { display: grid; gap: 10px; min-width: 0; }
+@media (max-width: 640px) { .layer { grid-template-columns: 1fr; } }
+.vocab { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.vocab > div { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0 0 10px 10px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.vocab b { font-family: var(--f-display); font-stretch: 85%; font-size: var(--s-lg); }
+.vocab p { font-size: var(--s-sm); }
+.vocab .ex { font-family: var(--f-mono); font-size: var(--s-xs); color: var(--muted); }
+.seq-frame { width: 100%; height: 900px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); display: block; }
+.ws input, .ws textarea, .ws select { width: 100%; font: inherit; font-size: var(--s-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; }
+.ws textarea { min-height: 56px; resize: vertical; }
+.ws label { display: grid; gap: 4px; font-size: var(--s-sm); font-weight: 600; }
+.ws label span { font-weight: 400; color: var(--muted); }
+.ws .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .ws .grid2 { grid-template-columns: 1fr; } }
+td.zero { color: var(--accent); font-weight: 600; }
+td.many { color: var(--seal); font-weight: 600; }
+#dg-clean .t-kind { font-size: 13px; } #dg-clean .t-desc { font-size: 14px; } #dg-clean .t-rel { font-size: 14px; }
+.panel.top { align-content: start; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Arquitectura de Software · Bloque 4 · Sesión 3</div>
+    <h1>Hexagonal: que la flecha apunte hacia adentro</h1>
+    <div class="meta-row">
+      <span>2 horas</span><span>FleetCore v1 → v2</span><span>Limpia como refinamiento</span>
+    </div>
+    <div class="agenda" aria-label="Agenda de la sesión, a escala de tiempo">
+      <a href="#retomar" style="--min:10"><b>10 min</b><span>Retomar la trampa</span></a>
+      <a href="#sobre-2" style="--min:20"><b>20 min</b><span>Sobre 2</span></a>
+      <a href="#v2" style="--min:30"><b>30 min</b><span>FleetCore v2</span></a>
+      <a href="#limpia" style="--min:15"><b>15 min</b><span>Limpia</span></a>
+      <a href="#ficha" style="--min:20"><b>20 min</b><span>Ficha</span></a>
+      <a href="#proyecto" style="--min:15"><b>15 min</b><span>Su proyecto</span></a>
+      <a href="#cierre" style="--min:10"><b>10 min</b><span>¿En todo?</span></a>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#retomar">Retomar la trampa</a>
+    <a href="#sobre-2" class="sealed-tab">Sobre 2</a>
+    <a href="#v2">FleetCore v2</a>
+    <a href="#limpia">Limpia</a>
+    <a href="#ficha">Ficha: hexagonal y limpia</a>
+    <a href="#proyecto">Su proyecto</a>
+    <a href="#cierre">¿Hexagonal en todo?</a>
+    <a href="#sobre-3" class="sealed-tab">Sobre 3</a>
+  </nav>
+
+  <main>
+    <!-- 1. RETOMAR -->
+    <section id="retomar" data-view>
+      <div class="eyebrow">Momento 1 · 10 min</div>
+      <h2>La trampa de las capas</h2>
+      <p class="lead">FleetCore v1 resolvió el problema de los tres canales. Pero la capa de negocio empieza así:</p>
+<pre class="code" data-lang="py"># negocio/entregas.py  (FleetCore v1)
+from datos.repositorios import RepositorioEntregas    # ← el negocio conoce la base de datos
+from datos.trackpoint import ClienteTrackPoint        # ← el negocio conoce al proveedor de GPS
+from datos.correo import EnviadorAvisos               # ← el negocio conoce el correo</pre>
+      <div class="two">
+        <div class="panel">
+          <h3>La pregunta de hoy</h3>
+          <p>¿Quién debería definir cómo se ve "pedir la posición de un vehículo"? ¿El negocio, que es quien la necesita, o el proveedor, que es quien la sabe dar?</p>
+        </div>
+        <div class="panel">
+          <h3>Lo que ya saben del Bloque 1</h3>
+          <p><b>Principio de inversión de dependencias (DIP):</b> los módulos de alto nivel no deben depender de los de bajo nivel; ambos deben depender de abstracciones.</p>
+          <p class="muted" style="font-size:var(--s-sm)">En v1, el módulo de alto nivel (negocio) depende del de bajo nivel (datos). Hoy lo aplicamos a escala de sistema.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SOBRE 2 -->
+    <section id="sobre-2" data-view hidden>
+      <div class="eyebrow">Momento 2 · 20 min · Por equipo</div>
+      <h2>Sobre 2: cambio de proveedor de GPS</h2>
+      <div data-seal="sobre2"></div>
+      <div class="panel">
+        <h3>Lo que cada equipo entrega en 15 minutos</h3>
+        <ul style="margin:0;padding-left:18px">
+          <li>La lista de archivos de v1 que habría que tocar para migrar a NavSat.</li>
+          <li>Un dibujo: dónde pondrían la definición de "pedir una posición" y hacia dónde apuntan las flechas.</li>
+          <li>Una frase: qué tendría que recibir <code>ServicioEntregas</code> para probarlo con un GPS falso.</li>
+        </ul>
+        <p class="muted" style="font-size:var(--s-sm)">En los 5 minutos restantes, dos equipos muestran su dibujo. Luego se abre FleetCore v2 para comparar.</p>
+      </div>
+    </section>
+
+    <!-- 3. V2 -->
+    <section id="v2" data-view hidden>
+      <div class="eyebrow">Momento 3 · 30 min</div>
+      <h2>FleetCore v2: el negocio define, la tecnología cumple</h2>
+      <p class="lead">El equipo de FleetCore tomó la decisión del sobre: el dominio escribe la interfaz que necesita y cada tecnología se adapta a ella. El despliegue no cambió; cambió hacia dónde apuntan las dependencias dentro del código.</p>
+
+      <div class="view-tabs" role="tablist" id="dg-tabs">
+        <button type="button" role="tab" data-dg="flip">La flecha que se invierte</button>
+        <button type="button" role="tab" data-dg="hex">v2 · el hexágono</button>
+        <button type="button" role="tab" data-dg="v1">v1 · capas, para comparar</button>
+      </div>
+      <div class="figure" id="dg"></div>
+      <p class="muted" id="dg-cap" style="font-size:var(--s-sm)"></p>
+
+      <h3>El vocabulario</h3>
+      <div class="vocab">
+        <div><b>Dominio</b><p>Las entidades y reglas del negocio. No importa nada de Django, de la base de datos ni de ningún proveedor.</p><span class="ex">Entrega, ServicioEntregas</span></div>
+        <div><b>Puerto</b><p>Una interfaz escrita por el dominio, en el idioma del dominio. Dice qué necesita o qué ofrece, no cómo se hace.</p><span class="ex">ProveedorGPS, RepositorioEntregas</span></div>
+        <div><b>Adaptador</b><p>Traduce entre un puerto y una tecnología. Los <i>de entrada</i> llaman al dominio; los <i>de salida</i> cumplen lo que el dominio pide.</p><span class="ex">API JSON · NavSatGPS · RepositorioDjango</span></div>
+        <div><b>Raíz de composición</b><p>El único lugar que conoce a todos: decide qué adaptador concreto recibe el dominio al arrancar.</p><span class="ex">fleetcore/contenedor.py</span></div>
+      </div>
+
+      <h3>El código, de adentro hacia afuera</h3>
+      <div class="panel">
+        <div class="layer">
+          <header><b>Dominio</b><span>Nada de este archivo menciona Django, HTTP ni NavSat.</span></header>
+          <div>
+<pre class="code" data-lang="py"># dominio/entrega.py
+@dataclass
+class Entrega:                                  # ya no hereda de models.Model
+    id: int
+    placa: str
+    cliente_email: str
+    direccion: str
+    estado: str = "PENDIENTE"
+    lat: float | None = None
+    lon: float | None = None
+
+    def cerrar(self, pos: Posicion) -> None:
+        if self.estado == "ENTREGADA":          # ← la regla vive ahora en la entidad
+            raise EntregaYaCerrada(self.id)
+        self.estado, self.lat, self.lon = "ENTREGADA", pos.lat, pos.lon</pre>
+<pre class="code" data-lang="py"># dominio/puertos.py  (puertos de salida: lo que el dominio necesita del mundo)
+class Posicion(NamedTuple):
+    lat: float
+    lon: float
+
+class ProveedorGPS(Protocol):
+    def posicion(self, placa: str) -> Posicion: ...
+
+class RepositorioEntregas(Protocol):
+    def obtener(self, entrega_id: int) -> Entrega: ...
+    def guardar(self, entrega: Entrega) -> None: ...
+
+class Notificador(Protocol):
+    def entrega_cerrada(self, entrega: Entrega) -> None: ...</pre>
+<pre class="code" data-lang="py"># dominio/servicio.py  (puerto de entrada: lo que el mundo puede pedirle al dominio)
+class ServicioEntregas:
+    def __init__(self, repo: RepositorioEntregas, gps: ProveedorGPS, avisos: Notificador):
+        self.repo, self.gps, self.avisos = repo, gps, avisos   # ← recibe puertos, no clases concretas
+
+    def marcar_entregada(self, entrega_id: int) -> Entrega:
+        entrega = self.repo.obtener(entrega_id)
+        entrega.cerrar(self.gps.posicion(entrega.placa))
+        self.repo.guardar(entrega)
+        self.avisos.entrega_cerrada(entrega)
+        return entrega</pre>
+          </div>
+        </div>
+        <div class="layer">
+          <header><b>Adaptadores de salida</b><span>Cada uno traduce una tecnología al idioma del dominio.</span></header>
+          <div>
+<pre class="code" data-lang="py"># adaptadores/salida/navsat.py
+class NavSatGPS:                                 # cumple ProveedorGPS sin heredar de él
+    def __init__(self, token: str):
+        self.token = token
+
+    def posicion(self, placa: str) -> Posicion:
+        r = requests.get(f"{NAVSAT_URL}/v2/units/{placa}/location",
+                         headers={"Authorization": f"Bearer {self.token}"}, timeout=5)
+        loc = r.json()["location"]
+        return Posicion(lat=loc["latitude"], lon=loc["longitude"])   # ← traduce el formato de NavSat</pre>
+<pre class="code" data-lang="py"># adaptadores/salida/repositorio_django.py
+from adaptadores.salida.models import EntregaModel   # el ORM vive aquí, no en el dominio
+
+class RepositorioDjango:
+    def obtener(self, entrega_id: int) -> Entrega:
+        m = EntregaModel.objects.select_related("vehiculo").get(pk=entrega_id)
+        return Entrega(id=m.id, placa=m.vehiculo.placa, cliente_email=m.cliente_email,
+                       direccion=m.direccion, estado=m.estado, lat=m.lat, lon=m.lon)   # ← traduce fila a entidad
+
+    def guardar(self, e: Entrega) -> None:
+        EntregaModel.objects.filter(pk=e.id).update(estado=e.estado, lat=e.lat, lon=e.lon)</pre>
+          </div>
+        </div>
+        <div class="layer">
+          <header><b>Raíz de composición</b><span>El único archivo que cambia al migrar de proveedor.</span></header>
+          <div>
+<pre class="code" data-lang="py"># fleetcore/contenedor.py
+def servicio_entregas() -> ServicioEntregas:
+    return ServicioEntregas(
+        repo=RepositorioDjango(),
+        gps=NavSatGPS(token=settings.NAVSAT_TOKEN),   # ← antes: TrackPointGPS()
+        avisos=NotificadorSMTP(),
+    )</pre>
+            <p class="muted" style="font-size:var(--s-sm)">Los adaptadores de entrada (vista web, API JSON, comando nocturno) no cambian respecto a v1: siguen llamando a <code>servicio_entregas().marcar_entregada(id)</code>.</p>
+          </div>
+        </div>
+        <div class="layer">
+          <header><b>Prueba</b><span>Otra forma de "usar" el dominio: con adaptadores falsos.</span></header>
+          <div>
+<pre class="code" data-lang="py"># pruebas/test_entregas.py  (sin Django, sin base de datos, sin internet)
+class GPSFalso:
+    def posicion(self, placa): return Posicion(6.2442, -75.5812)    # Medellín
+
+class RepoEnMemoria:
+    def __init__(self, *entregas): self.datos = {e.id: e for e in entregas}
+    def obtener(self, i): return self.datos[i]
+    def guardar(self, e): self.datos[e.id] = e
+
+class AvisosEspia:
+    def __init__(self): self.enviados = []
+    def entrega_cerrada(self, e): self.enviados.append(e.id)
+
+def test_no_cierra_dos_veces():
+    repo, avisos = RepoEnMemoria(Entrega(42, "ABC123", "c@correo.co", "Cra 70 #1-10")), AvisosEspia()
+    servicio = ServicioEntregas(repo, GPSFalso(), avisos)
+    servicio.marcar_entregada(42)
+    with pytest.raises(EntregaYaCerrada):
+        servicio.marcar_entregada(42)
+    assert avisos.enviados == [42]                 # ← el segundo intento no avisa</pre>
+          </div>
+        </div>
+      </div>
+
+      <h3>Lo que la prueba recorre</h3>
+      <p>El mismo servicio que usa la app, ejecutado solo con adaptadores falsos. El diagrama es interactivo.</p>
+      <iframe class="seq-frame" src="secuencia-v2.html" title="Diagrama de secuencia: prueba de la regla con adaptadores falsos" loading="lazy"></iframe>
+      <p class="muted" style="font-size:var(--s-sm)">Si el diagrama no carga aquí, <a href="secuencia-v2.html" target="_blank" rel="noopener">ábranlo en otra pestaña</a>.</p>
+
+      <h3>¿Qué cambia al migrar a NavSat?</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Archivo</th><th>FleetCore v1 (capas)</th><th>FleetCore v2 (hexagonal)</th></tr></thead>
+        <tbody>
+          <tr><td>Cliente del proveedor</td><td>Se reescribe <code>datos/trackpoint.py</code></td><td>Se agrega <code>adaptadores/salida/navsat.py</code>; el de TrackPoint queda intacto por si se vuelve</td></tr>
+          <tr><td>Servicio de negocio</td><td>Cambia el <code>import</code> y el tipo del constructor; si NavSat devuelve otro formato, también el código que lo lee</td><td class="zero">No cambia</td></tr>
+          <tr><td>Entidad y regla</td><td>Es un modelo de Django: cambia si cambia la base de datos</td><td class="zero">No cambia</td></tr>
+          <tr><td>Raíz de composición</td><td>No existe: cada vista arma sus dependencias</td><td>Cambia una línea</td></tr>
+          <tr><td>Pruebas de la regla</td><td class="many">Necesitan base de datos y red, o parchear clases concretas</td><td class="zero">No cambian y corren en milisegundos</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>La frontera, ahora sí cerrada</h2>
+      <p>En la sesión 2 vimos que toda frontera responde dos preguntas. En v1 la dirección estaba bien, pero el contenido no: el objeto del ORM cruzaba hacia el negocio. En v2 las dos quedan resueltas.</p>
+      <div class="two">
+        <div class="panel">
+          <h3>Dirección</h3>
+          <p>Todas las dependencias del código apuntan hacia el dominio. El dominio no importa nada de afuera.</p>
+          <p class="muted" style="font-size:var(--s-sm)">En ejecución, el servicio sigue llamando al GPS (el control va hacia afuera). Lo que se invirtió es quién depende de quién en el código.</p>
+        </div>
+        <div class="panel">
+          <h3>Contenido</h3>
+          <p>Por los puertos solo cruzan tipos del dominio: <code>Entrega</code>, <code>Posicion</code>, <code>int</code>. El <code>EntregaModel</code> de Django y el JSON de NavSat se quedan en su adaptador.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="k">Puente con los bloques anteriores</span>
+        <p>Bloque 1: un puerto es DIP a escala de sistema y cada adaptador de salida es un patrón Adapter. Bloque 3: es la táctica de modificabilidad "restringir dependencias", y la raíz de composición aplica "diferir el enlace": el adaptador concreto se elige al arrancar, no al escribir el dominio.</p>
+      </div>
+    </section>
+
+    <!-- 4. LIMPIA -->
+    <section id="limpia" data-view hidden>
+      <div class="eyebrow">Momento 4 · 15 min</div>
+      <h2>Limpia: estructura dentro del hexágono</h2>
+      <p class="lead">Hexagonal (Alistair Cockburn, 2005), cebolla (Jeffrey Palermo, 2008) y limpia (Robert C. Martin, 2012) son la misma familia: las tres aplican una regla de dependencia hacia el centro. La diferencia está en qué definen. <b>Hexagonal solo define el borde</b>: qué está adentro, qué está afuera y por dónde se cruza; no dice cómo se organiza el interior. <b>Limpia define también el interior</b>: separa entidades de casos de uso y dice cómo entra y sale cada caso de uso. Esa estructura se justifica cuando resuelve un problema concreto, como este:</p>
+      <div class="callout hold">
+        <span class="k">Una presión pequeña</span>
+        <p>Una revisión de datos personales encuentra que la API de la app responde con la entrega completa, así que el teléfono del conductor recibe el correo del cliente. El conductor solo necesita el número y el estado. En Colombia, la Ley 1581 de 2012 obliga a limitar el tratamiento de datos personales a lo necesario para su finalidad.</p>
+      </div>
+      <div class="two">
+        <div class="figure" id="dg-clean"></div>
+        <div class="panel top">
+          <h3>La regla de dependencia</h3>
+          <p>El código de un círculo solo puede depender de círculos más internos. Nada de un círculo interno puede nombrar algo de uno externo.</p>
+          <ul style="margin:0;padding-left:18px;font-size:var(--s-sm)">
+            <li><b>Entidades:</b> reglas que existirían aunque no hubiera software.</li>
+            <li><b>Casos de uso:</b> una clase por cosa que el sistema hace, con sus propios datos de entrada y salida.</li>
+            <li><b>Adaptadores de interfaz:</b> controladores, presentadores, repositorios.</li>
+            <li><b>Frameworks y drivers:</b> Django, PostgreSQL, NavSat, SMTP.</li>
+          </ul>
+        </div>
+      </div>
+      <h3>El mismo cambio, con un caso de uso</h3>
+<pre class="code" data-lang="py"># casos_de_uso/marcar_entregada.py
+@dataclass(frozen=True)
+class EntregaMarcada:                            # ← dato de salida del caso de uso, no la entidad
+    id: int
+    estado: str
+
+class MarcarEntregada:                           # una clase por caso de uso
+    def __init__(self, repo: RepositorioEntregas, gps: ProveedorGPS, avisos: Notificador): ...
+
+    def ejecutar(self, entrega_id: int) -> EntregaMarcada:
+        entrega = self.repo.obtener(entrega_id)
+        entrega.cerrar(self.gps.posicion(entrega.placa))
+        self.repo.guardar(entrega)
+        self.avisos.entrega_cerrada(entrega)
+        return EntregaMarcada(entrega.id, entrega.estado)   # ← la entidad no sale del centro</pre>
+      <h3>Equivalencias</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Idea</th><th>Hexagonal</th><th>Limpia</th><th>En FleetCore</th></tr></thead>
+        <tbody>
+          <tr><td>El centro</td><td>La aplicación (dominio)</td><td>Entidades + casos de uso</td><td><code>Entrega</code>, <code>MarcarEntregada</code></td></tr>
+          <tr><td>Lo que el centro pide afuera</td><td>Puerto de salida</td><td>Interfaz en el círculo de casos de uso</td><td><code>ProveedorGPS</code></td></tr>
+          <tr><td>Lo que el centro ofrece</td><td>Puerto de entrada</td><td>Caso de uso con su dato de entrada y de salida</td><td><code>MarcarEntregada.ejecutar</code></td></tr>
+          <tr><td>La pieza que traduce</td><td>Adaptador</td><td>Adaptador de interfaz</td><td><code>NavSatGPS</code>, vista de la API</td></tr>
+          <tr><td>La regla</td><td>Todo apunta al hexágono</td><td>Regla de dependencia: hacia adentro</td><td><code>dominio/</code> no importa nada externo</td></tr>
+          <tr><td>¿Organiza el interior?</td><td>No: un solo servicio con diez métodos sigue siendo hexagonal</td><td>Sí: entidades, casos de uso y, en la versión completa, presentadores que reciben el resultado por un puerto de salida</td><td>v2 tiene un <code>ServicioEntregas</code>; limpia pediría un caso de uso por operación</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout">
+        <span class="k">Borde frente a interior</span>
+        <p>Hexagonal protege al dominio de la tecnología. Limpia, además, organiza el dominio por lo que el sistema hace: una clase por caso de uso, con su propia entrada y salida. En su versión completa, el caso de uso no le devuelve el resultado al controlador: lo entrega a un presentador, que decide el formato. Ese costo solo se paga cuando hay muchos casos de uso o varias formas de presentar el mismo resultado.</p>
+      </div>
+      <div class="callout hold">
+        <span class="k">Lo vemos completo en la sesión 4</span>
+        <p>Entregas tiene pocos casos de uso y una sola respuesta: hexagonal le basta. En la sesión 4 aparece el módulo de Liquidación, con muchos casos de uso y tres formatos de salida para el mismo resultado. Ahí vamos a escribir el mismo caso de uso en hexagonal y en limpia, lado a lado.</p>
+      </div>
+    </section>
+
+    <!-- 5. FICHA -->
+    <section id="ficha" data-view hidden>
+      <div class="eyebrow">Momento 5 · 20 min · Referencia</div>
+      <h2>Ficha: hexagonal y limpia</h2>
+      <p class="muted">Pregunta que responde: organización del código. También se le dice "puertos y adaptadores".</p>
+      <div class="ficha"><dl>
+        <dt>Componentes principales</dt>
+        <dd><ul>
+          <li><b>Dominio:</b> entidades y reglas.</li>
+          <li><b>Puertos de entrada:</b> lo que el mundo puede pedirle al dominio (servicios o casos de uso).</li>
+          <li><b>Puertos de salida:</b> lo que el dominio necesita del mundo (interfaces).</li>
+          <li><b>Adaptadores de entrada:</b> web, API, comandos, pruebas.</li>
+          <li><b>Adaptadores de salida:</b> repositorios, clientes de proveedores, correo.</li>
+          <li><b>Raíz de composición:</b> conecta cada puerto con su adaptador.</li>
+        </ul></dd>
+        <dt>Qué va en cada pieza</dt>
+        <dd>
+          <div class="tbl"><table>
+            <thead><tr><th>Pieza</th><th>Sí va</th><th>No va</th></tr></thead>
+            <tbody>
+              <tr><td>Dominio</td><td>Entidades como clases simples, reglas, errores del negocio, puertos</td><td>Modelos del ORM, <code>request</code>, JSON, SQL, clientes HTTP, <code>settings</code></td></tr>
+              <tr><td>Adaptador de entrada</td><td>Leer la petición, llamar al puerto de entrada, traducir la respuesta y los errores</td><td>Reglas de negocio</td></tr>
+              <tr><td>Adaptador de salida</td><td>ORM, consultas, llamadas a APIs externas, traducción entre su formato y los tipos del dominio</td><td>Decidir si algo está permitido</td></tr>
+              <tr><td>Raíz de composición</td><td>Crear adaptadores y pasarlos al dominio</td><td>Lógica de cualquier tipo</td></tr>
+            </tbody>
+          </table></div>
+        </dd>
+        <dt>Cómo se comunican</dt>
+        <dd>
+          <p>En ejecución: adaptador de entrada → puerto de entrada → dominio → puerto de salida → adaptador de salida → tecnología. Son llamadas a función en memoria.</p>
+          <p>En el código: todas las dependencias apuntan al dominio. El dominio llama a un puerto de salida sin saber qué adaptador hay detrás; la raíz de composición se lo entrega al arrancar.</p>
+          <p>Por los puertos solo cruzan tipos del dominio. Cada adaptador traduce en su borde.</p>
+        </dd>
+        <dt>Cómo se ve en código</dt>
+        <dd>
+          <p>Lo que delata el estilo: el dominio solo importa de sí mismo, y su constructor recibe puertos.</p>
+<pre class="code" data-lang="py"># dominio/servicio.py
+from dominio.entrega import Entrega, EntregaYaCerrada        # mismo dominio: permitido
+from dominio.puertos import ProveedorGPS, RepositorioEntregas  # puertos del dominio: permitido
+# from adaptadores.salida.navsat import NavSatGPS            # adaptador: prohibido
+# from django.db import models                               # framework: prohibido</pre>
+        </dd>
+        <dt>Estructura de carpetas</dt>
+        <dd>
+          <div class="two">
+<pre class="tree"><span class="c"># Hexagonal (FleetCore v2)</span>
+fleetcore/
+├── dominio/
+│   ├── entrega.py        <span class="c"># Entrega, errores</span>
+│   ├── puertos.py        <span class="c"># ProveedorGPS, ...</span>
+│   └── servicio.py       <span class="c"># ServicioEntregas</span>
+├── adaptadores/
+│   ├── entrada/
+│   │   ├── web/
+│   │   ├── api/
+│   │   └── comandos/
+│   └── salida/
+│       ├── models.py     <span class="c"># ORM</span>
+│       ├── repositorio_django.py
+│       ├── navsat.py
+│       └── smtp.py
+├── fleetcore/
+│   ├── settings.py
+│   └── contenedor.py     <span class="c"># raíz de composición</span>
+└── pruebas/</pre>
+<pre class="tree"><span class="c"># Limpia</span>
+fleetcore/
+├── entidades/
+│   └── entrega.py
+├── casos_de_uso/
+│   ├── puertos.py
+│   ├── marcar_entregada.py
+│   └── asignar_ruta.py
+├── adaptadores/
+│   ├── controladores/
+│   ├── presentadores/
+│   ├── repositorios/
+│   └── gateways/         <span class="c"># NavSat, SMTP</span>
+├── frameworks/
+│   ├── django/           <span class="c"># settings, urls, models</span>
+│   └── contenedor.py
+└── pruebas/</pre>
+          </div>
+          <p class="muted" style="font-size:var(--s-sm)">En Django, los modelos y los comandos tienen que vivir dentro de una app registrada en <code>INSTALLED_APPS</code>: la carpeta de adaptadores de salida suele ser esa app.</p>
+        </dd>
+        <dt>Cuándo escogerlo</dt>
+        <dd><ul>
+          <li>Hay reglas de negocio que vale la pena proteger y probar sin infraestructura.</li>
+          <li>Las dependencias externas cambian o hay varias para lo mismo (proveedores, bases de datos, canales).</li>
+          <li>El sistema va a vivir años y la tecnología va a cambiar antes que las reglas.</li>
+          <li>Limpia, además: muchos casos de uso o canales que necesitan respuestas distintas del mismo caso de uso.</li>
+        </ul></dd>
+        <dt>Limitaciones</dt>
+        <dd><ul>
+          <li><b>Más piezas e indirección.</b> Para seguir una petición hay que pasar por puerto, adaptador y raíz de composición.</li>
+          <li><b>Traducción en cada borde.</b> Mapear entre el modelo del ORM y la entidad cuesta código, y se pierden comodidades del framework (en Django, el admin y los formularios trabajan sobre los modelos, no sobre las entidades).</li>
+          <li><b>Ceremonia en módulos simples.</b> En un CRUD sin reglas, los puertos solo reenvían llamadas.</li>
+          <li><b>Abstracciones prematuras.</b> Un puerto que solo tendrá un adaptador para siempre puede ser costo sin beneficio, salvo por las pruebas.</li>
+          <li><b>No cambia el despliegue.</b> Sigue siendo una sola pieza.</li>
+          <li><b>Se degrada si nadie lo verifica.</b> Basta un <code>import</code> del ORM en el dominio para perder el beneficio.</li>
+        </ul></dd>
+        <dt>Herramientas</dt>
+        <dd id="tools"></dd>
+      </dl></div>
+      <div class="callout">
+        <span class="k">Lo que importa</span>
+        <p>Hexagonal es una sola regla: las dependencias apuntan hacia el dominio y por los puertos solo cruzan tipos del dominio. Cada framework la facilita o la dificulta en un punto distinto, y en los cuatro se puede verificar con pruebas automáticas.</p>
+      </div>
+    </section>
+
+    <!-- 6. PROYECTO -->
+    <section id="proyecto" data-view hidden>
+      <div class="eyebrow">Momento 6 · 15 min · Por equipo</div>
+      <h2>Un puerto para su proyecto</h2>
+      <p class="lead">Escojan una dependencia externa de su proyecto y diseñen su puerto. No tienen que implementarlo: tienen que decidir si vale la pena. La respuesta va a su entrega del bloque.</p>
+      <ol class="flow">
+        <li><b>Escojan la dependencia</b><span>Base de datos, pasarela de pago, API de mapas, correo, almacenamiento de archivos, un modelo de IA.</span></li>
+        <li><b>Escriban el puerto en el idioma de su negocio</b><span>Nombre y métodos. Si el nombre del método menciona la tecnología (<code>enviar_smtp</code>, <code>query_sql</code>), todavía no es un puerto.</span></li>
+        <li><b>Nombren dos adaptadores</b><span>El real y uno falso para pruebas.</span></li>
+        <li><b>Decidan</b><span>¿Vale la pena en su proyecto? Una razón concreta, a favor o en contra.</span></li>
+      </ol>
+      <div class="panel ws sheet">
+        <div class="toolbar" style="justify-content:space-between">
+          <h3>Hoja del equipo</h3>
+          <div class="toolbar">
+            <button type="button" class="btn" id="ws-copy">Copiar hoja</button>
+            <span class="toast" id="ws-toast" role="status"></span>
+          </div>
+        </div>
+        <div class="grid2">
+          <label>Dependencia externa <span>Qué tecnología o proveedor</span><input id="ws-dep"></label>
+          <label>Nombre del puerto <span>En el idioma del negocio</span><input id="ws-puerto" placeholder="Ej.: ProveedorGPS"></label>
+        </div>
+        <label>Métodos del puerto <span>Firma y tipos que cruzan; solo tipos de su dominio</span><textarea id="ws-metodos" placeholder="posicion(placa: str) -> Posicion"></textarea></label>
+        <div class="grid2">
+          <label>Adaptador real<input id="ws-real"></label>
+          <label>Adaptador falso para pruebas<input id="ws-falso"></label>
+        </div>
+        <div class="grid2">
+          <label>¿Vale la pena?<select id="ws-vale"><option value="">Elegir…</option><option>Sí</option><option>No</option><option>Solo en una parte</option></select></label>
+          <label>Por qué <span>Una razón concreta</span><input id="ws-porque"></label>
+        </div>
+        <label>Nueva frase de "Código" para su retrato<textarea id="ws-retrato" placeholder="Por dentro, nuestro código…"></textarea></label>
+        <p class="muted" style="font-size:var(--s-sm)">Se guarda solo en este navegador. Copien la hoja y péguenla en el canal del curso.</p>
+      </div>
+    </section>
+
+    <!-- 7. CIERRE -->
+    <section id="cierre" data-view hidden>
+      <div class="eyebrow">Momento 7 · 10 min · Todo el grupo</div>
+      <h2>¿Hexagonal en todo FleetCore?</h2>
+      <p class="lead">El módulo de vehículos solo registra placa, modelo y capacidad. No tiene reglas. Hoy lo resuelve el admin de Django en pocas líneas.</p>
+<pre class="code" data-lang="py"># vehiculos/admin.py
+@admin.register(Vehiculo)
+class VehiculoAdmin(admin.ModelAdmin):
+    list_display = ("placa", "modelo", "capacidad_kg")
+    search_fields = ("placa",)</pre>
+      <div class="two">
+        <div class="panel">
+          <h3>Pregunta 1</h3>
+          <p>¿Lo pasamos a hexagonal? ¿Qué ganaríamos y qué perderíamos?</p>
+        </div>
+        <div class="panel">
+          <h3>Pregunta 2</h3>
+          <p>Si entregas es hexagonal y vehículos no, ¿FleetCore tiene un estilo o dos?</p>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="k">La idea que debe quedar</span>
+        <p>El estilo de organización del código se puede decidir módulo por módulo. Se paga la estructura donde hay reglas que proteger o tecnología que va a cambiar.</p>
+      </div>
+      <div class="callout hold">
+        <span class="k">Lo que viene</span>
+        <p>Hasta ahora todo ha pasado dentro de una sola pieza desplegable. La próxima sesión se abre el Sobre 3 y la presión ya no viene del código, sino de las personas.</p>
+      </div>
+    </section>
+
+    <!-- 8. SOBRE 3 -->
+    <section id="sobre-3" data-view hidden>
+      <div class="eyebrow">Se abre al inicio de la sesión 4</div>
+      <h2>Sobre 3</h2>
+      <div data-seal="sobre3"></div>
+    </section>
+  </main>
+</div>
+
+<script type="application/json" id="blob-sobre2">{"salt":"5EFW/9S6FI6EeAyAtQSeYg==","iv":"J+ZWEB/0iLSQ6SIo","ct":"mek3t0hPGoMd7iJc3TvWLSPyF9tSC6/+ebOQEWsa0bsbpcStdFYmnCy6dVE0RXjM80h6ampS6FgQ+63Ndzw2SYoSaI37aFBZxGFFg858nn6DPbiTBd2akgXGoyldy+iVZukiaz2DcUGgym4E+q/EbNrImf3jkJZfen2IH7aJDE/mAoDnR5Ye7LsN4/xtZm8ZY3RUlrHisdmnPKJd4f9Se9YxmQkU99qQRR20UL3ku4IxoCfPKcgPQB4Y+NO8SgbuqDtt0YAFdCYkt+ciGTasGONc9sUKyp8ruLjAa2h1BIcFtJYf0ol+OVRFNPEvQLNW4UYGcMKrlpKyfZr8x40COofHtBaCUJ4jz7cTqJxhU1qPuUiT10wHCBVnqwVwuD6aO9Toga2rVdwCBnzLRz5zX1qxrolS7RV+MGviPQKaxw/YZekx5xPA03MOFTlvwq0tQjwFbJHv6R7PpV4wLFf578TSF5q2Iqf7nFz6QYDIcI73+XfJ0APgeHnqdt1yLvuX+T0KjumDyZ2It2PtFQVjcfB3I8AwNoyK3JaFMNSeP93wIGwTFCnBeLgHPVM7fBIt81BSNV7XOMtcL+bqtyiUNeo2TxH8VWIj2+LPZPWUnxhc0af8uJUJCdWHfMQ5AvGS1c55i0jfSSiIs6OKEnSqln4YknMRVpl8CHeGe4MPlN2tRNxImCbNb6DLODyIfw+tXWp2YH0bc59RTfY55TuXaBbPQF9m6yK064zatPldMtEwPoKxtWx6x1qYswY5ekfU6XcZljuNwR8XsLObEKYX0joVSSdFBa0bgxAgtWhUxurkHUQWOhExib00NIYZuiKDve87FBxpxL6GdVxif8tpwUrsqu+ZKGjdpQePm9scCXF+FRrHdTvey3ce9PHvt/ltfebczy7YiKAfS2KBmYOJ+wBThhDFy3LNDWJMKsdpm6ytayomPaplJYz9NGmKSCgfTnszmVooMa6k+HSWIzE3gUb3+9IvPQyCbXT5mfNZ2pFGmrSw81SPvQ3NYOfj6otX4lgXON7ol7R0G/YD1Lc+4I2m5TCTPJndXHA6SjCX5agNtM9IrkNELt15dTqjXBOkNu6zlawjteZpjqvD9fsX6J5fzeYkpALDREUTTh4Y9AOzlphRyEJBYkhf+38/x/a/7Y+jx+YcL0DPpJwTeFlTl0LfzFKumhUZ09VYF/3i5U/Jheieaa3DKP/h7jJ1J6k+HzftvhX9GewF27KDaOh3/Aq7pFQhBBUenSjmo5ZNvKNu7By2J7d56ZvWiGiKdue0rgVGwCiO0KFdmH/vzQ6pbsGXA00rl9zLk0BPgFPD6N96jjr52gvjqNOmgju5oBxHpxeyatVo/fLGXr7miKsMHuezbwd9rVsUlH0ioHZ2VuV7lyaoObxsz3pz9JTm4s86MnRLrxH9ZliEwudCGFYCOtoHiAoDYw=="}</script>
+
+<script type="application/json" id="blob-sobre3">{"salt":"HYUHnQpNvqWuNZp4lrl5sA==","iv":"7JPIBnfRs1f6t4Aq","ct":"XX5RSA/xkNpjt1Y6LEY8Sw3QAGBb0gSPr3LE7QzZ8qRbK+UlwbOkP6R7hYN0PpyLziF/GFisK1+aPzF5y7e4yWPlhyz5rhqHZkzL5ozdxTrVTbA4tDLRfxT8+V9lApOtbcVLDd38x3Ayu66mm3OJobcdRbN3keD2F20gfpSbhGEosSXwGb5O1MO79nUj1xI8oa5PeSklYAreTsBNZ0hsli5/O8JWRgLkFT0JWBHcUSJkdpizujTg/qhlfB2xs330BG39hm4+XB6GtI10BCIgTeSn4DSUrJyiKIpoO8VQlKYJ+KJpiBqRVmu6zubEkzbzwDkY/E9vkxcxRRiFX6K+x6gpChw+Ueu4tkTop6Xiw+Va0M0jBWI060DG56h+OQX4UW8ZcgfI42kygwQxaXH04jsV3tqyiefSouORhV2Sva3pJrBQx9V9g5lwGOOWh/zfckzgZ51VUnLIkiHApLTz37rBnsYWUPdIo0PVmm3ZKq0kGj39rSonu9ZXLPhxzFBGrJifWVkPfb/UZZTGmL8WwwYFhnS++iIyBE41NmHHxnn0PkqRjtuk/SpZ7WDH/PdFEuiqOoCk8LFxKUuVma13sjNi7xU/WoxL3ApDMRIQ9vTROT7KazBkV8JK5y4J/7v/Vk9Mp54YhyTHrhOqrMOrh2VfbdPB2KoO/c42ga+uqfVGP44hD6z0BXrwVyNEZofklRbklqPq5Hrztoy+aQ/fMNK/CF4FUQOHZ7DL/Pz9Z5FDkmVyTGOrlLSvnbFj1SOehYBb3vQaj+C7ir1aIDtm5R3ZZd0FGYx7CL70V7zmWqZPnzO6L7E4EDcssFSuUlgKJMoqK45cJ0MQ8jUxOsDCwuShoqJEpIZV+/vBlelIaOjYJJSmHhel2UQ0o1QlMna83RGQPM5hUnDiPMxqUTAXKgwx4gDeN3w//xWYXXeCCaE0+79MUbm4IPwvpOHYJpaKaIcfyXPVEAQdSyy0/jaIaBp0tu6qP4X9O5fDVQq6khY1IIUDBoZpc0cusCuIjjxELG0nI9TUYU33vYzLohzCDQbINh+PvDxMZQScUOxdwCnbEuRMJU2uzGapoy2WO0F2cPXNAuokvq6MBMzrIlyRgQ4MF1bD96k6j8ClNYR1P/NT4w5aymZA7VcuvlCq8wIy8ddFMpmbZODXRmFu9aELkaR7qw+RaV5NPdoAhbMxWgoSNPmjaWh/z0ugSNxIwtJnApOwIpl7/3uTUWguu8sLwm5zzfaSUiJxE1VjVXasiVN219jd3pPnbwo0L+sz4vjWRxXAizyi5rFBcWr9BvnomFFbz4woUmuD2jK2ytZxA7WpIBIzM51sBf6dNcukaX2PneIJx8yLF8XQznwGOJuMBXkV9yASmuRAjStmyNgCeJBwhcrPyAvWWswMtVF0ZOOKfmg1iFgAvcgmQSuzgBIKd9vIrMe3y9psr7osAfoGX8jFmXqQwqjw+elS23ZMQtqaCox9yUiV/IQ6UL3Y4hQGYZ18YblhbG8Ffu1a4bFtVurr44Sxe5REjYHat4oy3dKVObZjIWdLKq6RW7tgKEvskSpHf1Cwck4S8IlZlpTZ1vnr3YTlDjHT2ZAsc0hYyJNp0I+DiBaF7FdXta5ewX6FtN8C8hlxwxg285dZrAWhutMWJVkuf3qWVe440rd86jkZ93xVeiCjsJXTU0M4CFPRKrbkwzPbAhspWcUyPKALzh40PINPBP6fNeIRvNI+sgCrnDPDqbywvFUlTmaJ4uX/NDSph4IhLt/uma1/x6mfyKFi03xSOrbyFE4rVPWw42Us3fMnYEbMh/p82frKVps4cbZghi3Gxvi0nQca+uIVjkNrfFvyw6xJyyUWnyK7Bf4pkdP3V5YgWooCxUgZnpIsKHeh975tCO3XSVZbEa+C3TWz/zcxTFN6djrGNOcsGS1MqV4HT6D88u80Z7fxg6a7QaS9FwuH+efVU333+jYGR1jIMBpzOw=="}</script>
+
+<script>
+/* ---------- Rutas por hash ---------- */
+const views = [...document.querySelectorAll('[data-view]')];
+const navLinks = [...document.querySelectorAll('nav.tabs a, .agenda a')];
+function show() {
+  const id = (location.hash || '#retomar').slice(1);
+  const target = views.find(v => v.id === id) || views[0];
+  views.forEach(v => { v.hidden = v !== target; });
+  navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + target.id ? 'true' : 'false'));
+  const t = document.querySelector('nav.tabs a[aria-current="true"]');
+  if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+window.addEventListener('hashchange', () => { show(); window.scrollTo(0, 0); });
+show();
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+/* ---------- Ayudas de dibujo ---------- */
+const T = (x, y, cls, fill, txt, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}" fill="${fill}">${txt}</text>`;
+function box(x, y, w, h, fill, ink, name, kind, lines = [], opts = {}) {
+  const cx = x + w / 2, top = lines.length ? y + 30 : y + h / 2 - 2;
+  let t = T(cx, top, 't-name', ink, name) + (kind ? T(cx, top + 18, 't-kind', ink, kind) : '');
+  lines.forEach((l, i) => t += T(cx, top + 40 + i * 16, 't-desc', ink, l));
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" ${opts.stroke ? `stroke="${opts.stroke}" stroke-width="1.5"` : ''} ${opts.dash ? 'stroke-dasharray="5 4"' : ''}/>` + t;
+}
+function cyl(x, y, w, h, name, kind) {
+  const rx = w / 2;
+  return `<path d="M${x},${y + 14} a${rx},14 0 0,1 ${w},0 v${h - 28} a${rx},14 0 0,1 -${w},0 z" fill="var(--db)"/><ellipse cx="${x + rx}" cy="${y + 14}" rx="${rx}" ry="14" fill="none" stroke="var(--accent-ink)" stroke-opacity=".45"/>` + T(x + rx, y + h / 2 + 4, 't-name', 'var(--accent-ink)', name) + T(x + rx, y + h / 2 + 22, 't-kind', 'var(--accent-ink)', kind);
+}
+const arrow = (d, o = {}) => `<path d="${d}" fill="none" stroke="${o.color || 'var(--muted)'}" stroke-width="1.6" ${o.dash ? 'stroke-dasharray="6 4"' : ''} marker-end="url(#${o.imp ? 'imp' : 'arr'})"/>`;
+const defs = `<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+  <marker id="imp" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 z" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.3"/></marker>
+</defs>`;
+const port = (x, y, w, h, name) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>` + T(x + w / 2, y + h / 2 - 5, 't-kind', 'var(--muted)', '«puerto»') + T(x + w / 2, y + h / 2 + 12, 't-desc', 'var(--ink)', name);
+
+/* La flecha que se invierte */
+function flip() {
+  let s = `<svg viewBox="0 0 1000 420" role="img" aria-label="Dirección de las dependencias en v1 y en v2">` + defs;
+  s += T(30, 30, 't-kind', 'var(--muted)', 'V1 · CAPAS', 'start') + T(520, 30, 't-kind', 'var(--muted)', 'V2 · HEXAGONAL', 'start');
+  s += `<line x1="490" y1="20" x2="490" y2="400" stroke="var(--rule)"/>`;
+  // v1
+  s += `<rect x="30" y="50" width="430" height="120" rx="10" fill="var(--slate-soft)"/>` + T(46, 72, 't-kind', 'var(--muted)', 'NEGOCIO', 'start');
+  s += box(135, 85, 220, 66, 'var(--accent)', 'var(--accent-ink)', 'ServicioEntregas', '[Python]');
+  s += `<rect x="30" y="250" width="430" height="120" rx="10" fill="var(--slate-soft)"/>` + T(46, 272, 't-kind', 'var(--muted)', 'DATOS', 'start');
+  s += box(135, 285, 220, 66, 'var(--ext)', 'var(--ext-ink)', 'ClienteTrackPoint', '[requests]');
+  s += arrow('M245,151 V281') + T(256, 222, 't-rel', 'var(--ink)', 'import', 'start');
+  s += T(245, 400, 't-desc', 'var(--seal)', 'El negocio depende del proveedor');
+  // v2
+  s += `<rect x="520" y="50" width="450" height="140" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>` + T(536, 72, 't-kind', 'var(--accent)', 'DOMINIO', 'start');
+  s += box(540, 95, 190, 66, 'var(--accent)', 'var(--accent-ink)', 'ServicioEntregas', '[Python]');
+  s += port(770, 95, 180, 66, 'ProveedorGPS');
+  s += arrow('M730,128 H766') + T(748, 120, 't-tech', 'var(--muted)', 'usa');
+  s += box(530, 285, 135, 66, 'var(--ext)', 'var(--ext-ink)', 'NavSatGPS', '[adaptador]');
+  s += box(682, 285, 135, 66, 'var(--ext)', 'var(--ext-ink)', 'TrackPointGPS', '[adaptador]', [], { dash: true, stroke: 'var(--surface)' });
+  s += box(834, 285, 135, 66, 'var(--ext)', 'var(--ext-ink)', 'GPSFalso', '[pruebas]');
+  s += `<path d="M597,285 V230 M750,285 V230 M901,285 V230 M597,230 H901" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4"/>` + arrow('M860,230 V165', { dash: true, imp: true });
+  s += T(612, 222, 't-rel', 'var(--ink)', 'implementa', 'start');
+  s += T(745, 400, 't-desc', 'var(--accent)', 'Los adaptadores dependen del dominio');
+  return s + '</svg>';
+}
+
+/* El hexágono */
+function hex() {
+  const cx = 560, cy = 330, r = 270;
+  const pts = [30, 90, 150, 210, 270, 330].map(a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)].map(Math.round).join(',')).join(' ');
+  let s = `<svg viewBox="0 0 1120 660" role="img" aria-label="FleetCore v2 como hexágono: dominio, puertos y adaptadores">` + defs;
+  s += `<polygon points="${pts}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>`;
+  s += T(cx, 165, 't-kind', 'var(--accent)', 'DOMINIO · no importa nada de afuera');
+  s += box(480, 215, 160, 64, 'var(--accent)', 'var(--accent-ink)', 'Entrega', '[entidad]');
+  s += box(480, 330, 160, 64, 'var(--accent)', 'var(--accent-ink)', 'ServicioEntregas', '[servicio]');
+  s += arrow('M560,330 V283');
+  s += port(330, 330, 130, 64, 'marcar_entregada');
+  s += port(664, 205, 130, 56, 'RepositorioEntregas') + port(664, 302, 130, 56, 'ProveedorGPS') + port(664, 399, 130, 56, 'Notificador');
+  s += arrow('M460,362 H476');
+  s += arrow('M640,350 H652 V233 H660') + arrow('M640,362 H652 V330 H660') + arrow('M640,374 H652 V427 H660');
+  // entrada
+  s += T(130, 112, 't-kind', 'var(--muted)', 'ADAPTADORES DE ENTRADA');
+  const ins = [['Vistas web', '[Django views]'], ['API JSON', '[Django views]'], ['Comando nocturno', '[management cmd]'], ['Pruebas', '[pytest]']];
+  ins.forEach(([n, k], i) => { const y = 130 + i * 110; s += box(40, y, 180, 70, 'var(--ext)', 'var(--ext-ink)', n, k); s += arrow(`M220,${y + 35} L326,${348 + i * 9}`); });
+  // salida
+  s += T(990, 150, 't-kind', 'var(--muted)', 'ADAPTADORES DE SALIDA');
+  const outs = [['RepositorioDjango', '[ORM → PostgreSQL]', 233], ['NavSatGPS', '[REST → NavSat]', 330], ['NotificadorSMTP', '[SMTP]', 427]];
+  outs.forEach(([n, k, y]) => { s += box(900, y - 35, 180, 70, 'var(--ext)', 'var(--ext-ink)', n, k); s += arrow(`M900,${y} H798`, { dash: true, imp: true }); });
+  s += box(900, 500, 180, 60, 'var(--ext)', 'var(--ext-ink)', 'GPSFalso', '[pruebas]', [], { dash: true, stroke: 'var(--surface)' });
+  s += arrow('M900,530 H850 V350 H798', { dash: true, imp: true });
+  s += T(849, 222, 't-tech', 'var(--muted)', 'implementa');
+  s += T(cx, 640, 't-desc', 'var(--ink)', 'Todas las flechas apuntan hacia el hexágono. Línea continua: llama. Línea punteada con triángulo: implementa el puerto.');
+  return s + '</svg>';
+}
+
+/* v1 en capas (igual que la sesión 2) */
+function layers() {
+  let s = `<svg viewBox="0 0 980 560" role="img" aria-label="FleetCore v1 en capas">` + defs;
+  const band = (y, h, name) => `<rect x="20" y="${y}" width="940" height="${h}" rx="10" fill="var(--slate-soft)"/>` + T(36, y + 22, 't-kind', 'var(--muted)', name.toUpperCase(), 'start');
+  s += band(20, 130, 'Capa de presentación') + band(190, 130, 'Capa de negocio') + band(360, 130, 'Capa de datos');
+  s += box(60, 45, 240, 80, 'var(--accent)', 'var(--accent-ink)', 'Vistas web', '[Django views]');
+  s += box(370, 45, 240, 80, 'var(--accent)', 'var(--accent-ink)', 'API JSON', '[Django views]');
+  s += box(680, 45, 240, 80, 'var(--accent)', 'var(--accent-ink)', 'Comando nocturno', '[management cmd]');
+  s += box(370, 215, 240, 80, 'var(--accent)', 'var(--accent-ink)', 'ServicioEntregas', '[Python]');
+  s += box(60, 385, 240, 80, 'var(--accent)', 'var(--accent-ink)', 'RepositorioEntregas', '[ORM de Django]');
+  s += box(370, 385, 240, 80, 'var(--accent)', 'var(--accent-ink)', 'ClienteTrackPoint', '[requests]');
+  s += box(680, 385, 240, 80, 'var(--accent)', 'var(--accent-ink)', 'EnviadorAvisos', '[SMTP]');
+  s += arrow('M180,125 V170 H450 V211') + arrow('M490,125 V211') + arrow('M800,125 V170 H530 V211');
+  s += arrow('M430,295 V340 H180 V381') + arrow('M490,295 V381') + arrow('M550,295 V340 H800 V381');
+  s += `<text x="560" y="334" class="t-tech" style="fill:var(--seal)">importa clases concretas</text>`;
+  s += T(490, 530, 't-desc', 'var(--ink)', 'Todas las flechas bajan: el negocio depende de la tecnología.');
+  return s + '</svg>';
+}
+
+/* Círculos de limpia */
+function clean() {
+  const c = 280;
+  let s = `<svg viewBox="0 0 560 560" role="img" aria-label="Círculos de la arquitectura limpia" style="min-width:320px">` + defs;
+  const ring = (r, op) => `<circle cx="${c}" cy="${c}" r="${r}" fill="var(--accent)" fill-opacity="${op}" stroke="var(--accent)" stroke-opacity=".5"/>`;
+  s += ring(268, .08) + ring(200, .16) + ring(132, .28) + `<circle cx="${c}" cy="${c}" r="66" fill="var(--accent)"/>`;
+  s += T(c, 36, 't-kind', 'var(--ink)', 'FRAMEWORKS Y DRIVERS') + T(c, 54, 't-desc', 'var(--muted)', 'Django · PostgreSQL · NavSat · SMTP');
+  s += T(c, 104, 't-kind', 'var(--ink)', 'ADAPTADORES DE INTERFAZ') + T(c, 122, 't-desc', 'var(--muted)', 'Controladores · Repositorios');
+  s += T(c, 172, 't-kind', 'var(--ink)', 'CASOS DE USO') + T(c, 190, 't-desc', 'var(--muted)', 'MarcarEntregada');
+  s += T(c, c - 4, 't-kind', 'var(--accent-ink)', 'ENTIDADES') + T(c, c + 14, 't-desc', 'var(--accent-ink)', 'Entrega.cerrar()');
+  s += `<path d="M${c - 262},${c + 60} L${c - 74},${c + 18}" stroke="var(--seal)" stroke-width="2.5" marker-end="url(#arr)"/>`;
+  s += T(c - 215, c + 100, 't-rel', 'var(--ink)', 'Las dependencias', 'start') + T(c - 215, c + 120, 't-rel', 'var(--ink)', 'solo apuntan hacia adentro', 'start');
+  return s + '</svg>';
+}
+
+const DG = {
+  flip: [flip(), 'Mismo GPS, flecha invertida. En v1 el negocio importa al cliente del proveedor. En v2 el dominio define ProveedorGPS y cada adaptador lo implementa: TrackPoint queda disponible (punteado) y el falso sirve para las pruebas.'],
+  hex: [hex(), 'C4 nivel 3 de la aplicación en forma de hexágono. Los adaptadores de entrada llaman al puerto de entrada; los de salida implementan los puertos de salida. El despliegue sigue siendo una sola pieza.'],
+  v1: [layers(), 'FleetCore v1, para comparar: las mismas piezas, pero el negocio depende de clases concretas de la capa de datos.']
+};
+let dgSel = 'flip';
+function renderDg() {
+  document.getElementById('dg').innerHTML = DG[dgSel][0];
+  document.getElementById('dg-cap').textContent = DG[dgSel][1];
+  document.querySelectorAll('#dg-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.dg === dgSel));
+}
+document.getElementById('dg-tabs').addEventListener('click', e => { const b = e.target.closest('[data-dg]'); if (b) { dgSel = b.dataset.dg; renderDg(); } });
+renderDg();
+document.getElementById('dg-clean').innerHTML = clean();
+
+/* ---------- Herramientas de la ficha ---------- */
+const tools = {
+  py: { label: 'Python', fw: 'Django · FastAPI', rows: [
+    ['Qué abstrae', 'Nada específico de hexagonal. Python ofrece <code>typing.Protocol</code>: una clase cumple el puerto si tiene los métodos, sin heredar de él. También sirve <code>abc.ABC</code> si se quiere herencia explícita.'],
+    ['Forma típica', 'Dominio en paquetes de Python puro, adaptadores en una app de Django, y una función o módulo como raíz de composición. En FastAPI, los adaptadores se entregan a cada ruta con <code>Depends()</code>.'],
+    ['Restricción que impone', 'Django es Active Record: <code>models.Model</code> une entidad y persistencia. Para hexagonal hay que mantener dos clases (la entidad y el modelo) y traducir entre ellas en el repositorio.'],
+    ['Dónde deja escapar el estilo', '<span class="warn">La tentación es usar el modelo de Django como entidad "para no duplicar", y el ORM vuelve a entrar al dominio.</span> import-linter con un contrato <code>forbidden</code> hace fallar la integración continua si <code>dominio</code> importa <code>django</code> o <code>adaptadores</code>.']
+  ] },
+  java: { label: 'Java', fw: 'Spring Boot', rows: [
+    ['Qué abstrae', 'Los puertos son <code>interface</code> de Java; Spring busca la implementación y la inyecta. La raíz de composición es el propio contenedor de Spring.'],
+    ['Forma típica', 'Paquetes <code>domain</code>, <code>application</code> y <code>adapter.in</code> / <code>adapter.out</code>. Los adaptadores llevan <code>@Component</code> o <code>@Repository</code>; el dominio no lleva anotaciones de Spring.'],
+    ['Restricción que impone', 'JPA pide anotar clases con <code>@Entity</code>. Para un dominio limpio se mantienen entidades JPA en el adaptador y se traducen a las del dominio, a mano o con un generador de mapeos.'],
+    ['Dónde deja escapar el estilo', '<span class="warn">Poner <code>@Entity</code> y <code>@Transactional</code> en el dominio "porque es más rápido" lo ata a JPA y a Spring.</span> ArchUnit trae una regla predefinida, <code>onionArchitecture()</code>, para declarar dominio, servicios de aplicación y adaptadores y verificarlos en una prueba.']
+  ] },
+  cs: { label: 'C#', fw: 'ASP.NET Core', rows: [
+    ['Qué abstrae', 'Interfaces de C# como puertos y el contenedor de dependencias de ASP.NET Core como raíz de composición (<code>builder.Services.AddScoped&lt;IProveedorGps, NavSatGps&gt;()</code>).'],
+    ['Forma típica', 'Proyectos separados: <code>Domain</code>, <code>Application</code>, <code>Infrastructure</code> y <code>Web</code>. <code>Infrastructure</code> referencia a <code>Application</code>, nunca al revés: el compilador hace cumplir la regla de dependencia.'],
+    ['Restricción que impone', 'Entity Framework Core puede mapear clases del dominio sin atributos (configuración fluida en el adaptador), así que no obliga a duplicar entidades como JPA o Django.'],
+    ['Dónde deja escapar el estilo', '<span class="warn">Plantillas populares de Clean Architecture para .NET exponen una interfaz del <code>DbContext</code> en la capa de aplicación: es práctico, pero deja que los casos de uso armen consultas de EF Core.</span> NetArchTest permite verificar que <code>Domain</code> no dependa de nada más.']
+  ] },
+  ts: { label: 'TypeScript', fw: 'NestJS', rows: [
+    ['Qué abstrae', 'Providers inyectables y módulos. El puerto es una <code>interface</code> o una clase abstracta.'],
+    ['Forma típica', 'Dentro de cada módulo: <code>domain/</code>, <code>application/</code> e <code>infrastructure/</code>. El módulo registra el adaptador con <code>{ provide: PROVEEDOR_GPS, useClass: NavSatGps }</code>.'],
+    ['Restricción que impone', 'Las interfaces de TypeScript desaparecen al compilar, así que Nest no puede inyectar por interfaz: hay que usar un token (símbolo o texto) con <code>@Inject(PROVEEDOR_GPS)</code>, o una clase abstracta como token.'],
+    ['Dónde deja escapar el estilo', '<span class="warn">Los decoradores de TypeORM (<code>@Entity</code>, <code>@Column</code>) sobre las clases del dominio lo atan a la base de datos.</span> dependency-cruiser puede prohibir que <code>domain/</code> importe <code>@nestjs/*</code>, <code>typeorm</code> o <code>infrastructure/</code>.']
+  ] }
+};
+let toolSel = 'py';
+function renderTools() {
+  const t = tools[toolSel];
+  document.getElementById('tools').innerHTML = `<div class="tool-tabs" role="tablist">${Object.entries(tools).map(([k, v]) => `<button type="button" role="tab" aria-selected="${k === toolSel}" data-tool="${k}">${v.label}</button>`).join('')}</div>
+    <p class="mono" style="font-size:var(--s-sm);color:var(--accent)">${t.fw}</p>
+    <div class="tool-card">${t.rows.map(([a, b]) => `<b>${a}</b><div>${b}</div>`).join('')}</div>`;
+}
+document.getElementById('tools').addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) { toolSel = b.dataset.tool; renderTools(); } });
+renderTools();
+
+/* ---------- Hoja del proyecto ---------- */
+const wsFields = ['dep', 'puerto', 'metodos', 'real', 'falso', 'vale', 'porque', 'retrato'];
+let ws = store.get('b4s3-ws', {});
+wsFields.forEach(k => { const el = document.getElementById('ws-' + k); el.value = ws[k] || ''; el.addEventListener('input', () => { ws[k] = el.value; store.set('b4s3-ws', ws); }); el.addEventListener('change', () => { ws[k] = el.value; store.set('b4s3-ws', ws); }); });
+document.getElementById('ws-copy').addEventListener('click', async () => {
+  const c = s => String(s || '').trim();
+  const md = ['**Puerto para nuestro proyecto**', `- Dependencia externa: ${c(ws.dep)}`, `- Puerto: ${c(ws.puerto)}`, `- Métodos: ${c(ws.metodos).replace(/\n/g, '; ')}`,
+    `- Adaptador real: ${c(ws.real)}`, `- Adaptador falso: ${c(ws.falso)}`, `- ¿Vale la pena?: ${c(ws.vale)}. ${c(ws.porque)}`, `- Retrato, código: ${c(ws.retrato)}`].join('\n');
+  const toast = document.getElementById('ws-toast');
+  try { await navigator.clipboard.writeText(md); toast.textContent = 'Copiado'; }
+  catch { const ta = document.createElement('textarea'); ta.value = md; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast.textContent = 'Copiado'; } catch { toast.textContent = 'Seleccionen y copien manualmente'; } ta.remove(); }
+  setTimeout(() => toast.textContent = '', 2500);
+});
+
+/* ---------- Resaltado de código (estilo VS Code Dark+) ---------- */
+const KW = 'def class return if elif else for in while import from as with try except raise None True False and or not lambda pass async await self';
+function highlight(pre) {
+  const kws = new Set(KW.split(' '));
+  const re = /(#[^\n]*)|(f?"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(@[\w.]+)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)(?=\s*\()|([A-Za-z_]\w*)/g;
+  const src = pre.textContent; let out = '', last = 0, m;
+  const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  while ((m = re.exec(src))) {
+    out += e(src.slice(last, m.index)); last = re.lastIndex;
+    const [, c, s, d, n, f, w] = m;
+    if (c) out += `<span class="${c.includes('←') || /prohibido/.test(c) ? 'hl' : 'c'}">${e(c)}</span>`;
+    else if (s) out += `<span class="s">${e(s)}</span>`;
+    else if (d) out += `<span class="d">${e(d)}</span>`;
+    else if (n) out += `<span class="n">${e(n)}</span>`;
+    else if (f) out += kws.has(f) ? `<span class="k">${e(f)}</span>` : /^[A-Z]/.test(f) ? `<span class="t">${e(f)}</span>` : `<span class="f">${e(f)}</span>`;
+    else if (w) out += kws.has(w) ? `<span class="${/^(return|if|elif|else|for|while|try|except|raise|import|from|await|with)$/.test(w) ? 'k' : 'kw'}">${e(w)}</span>` : /^[A-Z][a-z]/.test(w) ? `<span class="t">${e(w)}</span>` : e(w);
+  }
+  pre.innerHTML = out + e(src.slice(last));
+}
+document.querySelectorAll('pre.code').forEach(highlight);
+
+/* ---------- Secciones selladas ---------- */
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function openSeal(name, pass) {
+  const blob = JSON.parse(document.getElementById('blob-' + name).textContent);
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(blob.salt), iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(blob.iv) }, key, b64(blob.ct)));
+}
+document.querySelectorAll('[data-seal]').forEach(box => {
+  const name = box.dataset.seal;
+  box.innerHTML = `<div class="seal"><p><b>Sección sellada.</b> El profesor da la contraseña en clase.</p>
+    <form><input type="password" id="pw-${name}" autocomplete="off" placeholder="Contraseña" aria-label="Contraseña"><button class="btn" type="submit">Abrir</button></form><p class="err" role="status"></p></div>`;
+  const form = box.querySelector('form'), err = box.querySelector('.err');
+  const tryOpen = async (pass, silent) => {
+    try { box.innerHTML = await openSeal(name, pass); try { sessionStorage.setItem('seal-' + name, pass); } catch {} }
+    catch { if (!silent) err.textContent = 'Contraseña incorrecta. Revisen mayúsculas y guiones.'; }
+  };
+  form.addEventListener('submit', e => { e.preventDefault(); tryOpen(document.getElementById('pw-' + name).value.trim(), false); });
+  try { const p = sessionStorage.getItem('seal-' + name); if (p) tryOpen(p, true); } catch {}
+});
+</script>
+
+</body></html>
